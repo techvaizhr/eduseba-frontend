@@ -5,6 +5,11 @@ use App\Http\Controllers\LandingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingController::class, 'index'])->name('home');
+Route::get('/robots.txt', [LandingController::class, 'robotsTxt'])->name('seo.robots');
+Route::get('/sitemap.xml', [LandingController::class, 'sitemapXml'])->name('seo.sitemap');
+Route::get('/{filename}', [LandingController::class, 'googleVerificationFile'])
+    ->where('filename', '^google[a-zA-Z0-9]+\.html$')
+    ->name('seo.google-verify');
 Route::post('/lead', [LandingController::class, 'submitLead'])->name('lead.submit');
 
 Route::get('/zhadmin/login', [AdminController::class, 'showLogin'])->name('login');

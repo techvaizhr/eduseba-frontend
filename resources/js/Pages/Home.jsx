@@ -348,11 +348,10 @@ export default function Home({ settings = {} }) {
                                         key={i}
                                         type="button"
                                         onClick={() => setActiveShowcase(i)}
-                                        className={`px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition ${
-                                            activeShowcase === i
-                                                ? 'bg-white text-slate-900 shadow-sm'
-                                                : 'bg-white/10 text-indigo-100 hover:bg-white/20'
-                                        }`}
+                                        className={`px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition ${activeShowcase === i
+                                            ? 'bg-white text-slate-900 shadow-sm'
+                                            : 'bg-white/10 text-indigo-100 hover:bg-white/20'
+                                            }`}
                                     >
                                         {t.title}
                                     </button>
@@ -548,11 +547,10 @@ export default function Home({ settings = {} }) {
                                 return (
                                     <div
                                         key={idx}
-                                        className={`rounded-3xl p-6 sm:p-7 border flex flex-col justify-between transition ${
-                                            p.highlighted
-                                                ? 'bg-slate-900 text-white border-indigo-500 shadow-xl scale-[1.02]'
-                                                : 'bg-slate-50 text-slate-900 border-slate-200'
-                                        }`}
+                                        className={`rounded-3xl p-6 sm:p-7 border flex flex-col justify-between transition ${p.highlighted
+                                            ? 'bg-slate-900 text-white border-indigo-500 shadow-xl scale-[1.02]'
+                                            : 'bg-slate-50 text-slate-900 border-slate-200'
+                                            }`}
                                     >
                                         <div className="space-y-4">
                                             <div className="flex items-center justify-between gap-2">
@@ -582,11 +580,10 @@ export default function Home({ settings = {} }) {
                                         <button
                                             type="button"
                                             onClick={() => openBooking(tr(p.name_bn, p.name_en))}
-                                            className={`mt-6 w-full py-3 rounded-2xl font-extrabold text-xs transition ${
-                                                p.highlighted
-                                                    ? 'bg-indigo-600 hover:bg-indigo-500 text-white'
-                                                    : 'bg-slate-900 hover:bg-slate-800 text-white'
-                                            }`}
+                                            className={`mt-6 w-full py-3 rounded-2xl font-extrabold text-xs transition ${p.highlighted
+                                                ? 'bg-indigo-600 hover:bg-indigo-500 text-white'
+                                                : 'bg-slate-900 hover:bg-slate-800 text-white'
+                                                }`}
                                         >
                                             {tr('এই প্যাকেজটি বুক করুন', 'Book This Plan')}
                                         </button>
