@@ -339,9 +339,9 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                 <div><label className={labelCls}>প্রাইমারি কালার</label><input type="color" value={form.primary_color} onChange={(e) => setForm({ ...form, primary_color: e.target.value })} className="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl p-1" /></div>
                                 <div><label className={labelCls}>অ্যাক্সেন্ট কালার</label><input type="color" value={form.accent_color} onChange={(e) => setForm({ ...form, accent_color: e.target.value })} className="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl p-1" /></div>
                                 <div>
-                                    <label className={labelCls}>লোগো আপলোড</label>
+                                    <label className={labelCls}>লোগো আপলোড (প্রস্তাবিত সাইজ: 360×90 px বা 400×100 px PNG)</label>
                                     <input type="file" accept="image/*" onChange={(e) => setLogoFile(e.target.files?.[0] || null)} className={inputCls} />
-                                    {settings.brand_logo && <img src={settings.brand_logo} alt="Logo" className="mt-2 h-10 rounded-lg border border-slate-200 bg-white p-1 object-contain" />}
+                                    {settings.brand_logo && <img src={settings.brand_logo} alt="Logo" className="mt-2 h-12 w-auto max-w-[200px] rounded-lg border border-slate-200 bg-white p-1 object-contain" />}
                                 </div>
                                 <div>
                                     <label className={labelCls}>ফেভিকন আপলোড</label>

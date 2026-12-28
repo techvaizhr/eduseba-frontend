@@ -197,20 +197,26 @@ export default function Home({ settings = {} }) {
             {/* Sticky Navbar — NO Login button */}
             <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
                 <div className="container mx-auto px-3 sm:px-4 max-w-7xl h-16 flex items-center justify-between gap-2">
-                    <a href="#" className="flex items-center gap-2 min-w-0">
+                    <a href="#" className="flex items-center gap-2 min-w-0 shrink-0">
                         {settings.brand_logo ? (
-                            <img src={settings.brand_logo} alt={brandName} className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-contain bg-white border border-slate-200 p-0.5 shrink-0" />
+                            <img
+                                src={settings.brand_logo}
+                                alt={brandName}
+                                className="h-11 sm:h-13 w-auto max-w-[170px] sm:max-w-[230px] object-contain"
+                            />
                         ) : (
-                            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl text-white flex items-center justify-center shrink-0 shadow-xs" style={{ backgroundColor: primaryColor }}>
-                                <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />
-                            </div>
+                            <>
+                                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl text-white flex items-center justify-center shrink-0 shadow-xs" style={{ backgroundColor: primaryColor }}>
+                                    <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />
+                                </div>
+                                <div className="min-w-0">
+                                    <span className="font-black text-base sm:text-lg tracking-tight text-slate-900 block leading-none truncate">{brandName}</span>
+                                    <span className="text-[10px] font-bold text-slate-500 hidden sm:block truncate max-w-[220px]">
+                                        {tr(settings.brand_tagline_bn, settings.brand_tagline_en)}
+                                    </span>
+                                </div>
+                            </>
                         )}
-                        <div className="min-w-0">
-                            <span className="font-black text-base sm:text-lg tracking-tight text-slate-900 block leading-none truncate">{brandName}</span>
-                            <span className="text-[10px] font-bold text-slate-500 hidden sm:block truncate max-w-[220px]">
-                                {tr(settings.brand_tagline_bn, settings.brand_tagline_en)}
-                            </span>
-                        </div>
                     </a>
 
                     <nav className="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-700">
