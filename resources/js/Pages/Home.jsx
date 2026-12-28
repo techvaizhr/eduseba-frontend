@@ -86,7 +86,7 @@ export default function Home({ settings = {} }) {
     const accentColor = settings.accent_color || '#0d9488';
     const demoUrl = settings.demo_url || '#contact';
     const whatsappClean = String(settings.whatsapp_number || '8801700000000').replace(/[^\d]/g, '');
-    const whatsappUrl = `https://wa.me/${whatsappClean}?text=${encodeURIComponent(settings.whatsapp_default_msg || 'Hello EduSheba')}`;
+    const whatsappUrl = `https://wa.me/${whatsappClean}?text=${encodeURIComponent(settings.whatsapp_default_msg || `Hello ${brandName}`)}`;
     const phoneHref = `tel:${String(settings.contact_phone || '').replace(/\s+/g, '')}`;
     const youtubeId = extractYoutubeId(settings.youtube_video_url);
     const mainVideoFile = settings.main_video_file || '';
@@ -608,7 +608,7 @@ export default function Home({ settings = {} }) {
                         {tr('কেন পরিবর্তন জরুরি?', 'Why Upgrade Now?')}
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-                        {tr('আগের ম্যানুয়াল ঝামেলা বনাম EduSheba স্মার্ট সলিউশন', 'Manual Hassle vs EduSheba Smart Automation')}
+                        {tr(`আগের ম্যানুয়াল ঝামেলা বনাম ${brandName} স্মার্ট সলিউশন`, `Manual Hassle vs ${brandName} Smart Automation`)}
                     </h2>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
