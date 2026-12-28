@@ -221,18 +221,38 @@ export default function Home({ settings = {} }) {
                         {settings.show_faq !== '0' && <a href="#faq" className="hover:text-indigo-600 transition">{tr('প্রশ্নোত্তর', 'FAQ')}</a>}
                     </nav>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            title="WhatsApp"
+                            className="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-xs transition"
+                        >
+                            <MessageCircle className="w-4 h-4 shrink-0" />
+                            <span className="hidden md:inline">WhatsApp</span>
+                        </a>
+                        {settings.contact_phone && (
+                            <a
+                                href={phoneHref}
+                                title={settings.contact_phone}
+                                className="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition"
+                            >
+                                <Phone className="w-4 h-4 text-indigo-600 shrink-0" />
+                                <span className="hidden md:inline font-mono">{tr('কল:', 'Call:')} {settings.contact_phone}</span>
+                            </a>
+                        )}
                         <button
                             type="button"
                             onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
-                            className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition"
+                            className="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition"
                         >
                             {lang === 'bn' ? 'EN' : 'বাংলা'}
                         </button>
                         <button
                             type="button"
                             onClick={() => openBooking()}
-                            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition"
+                            className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition"
                         >
                             <CalendarCheck className="w-3.5 h-3.5" />
                             <span>{tr('ডেমো বুক করুন', 'Book Demo')}</span>
@@ -241,10 +261,10 @@ export default function Home({ settings = {} }) {
                             href={demoUrl}
                             target={demoUrl.startsWith('http') ? '_blank' : undefined}
                             rel={demoUrl.startsWith('http') ? 'noreferrer' : undefined}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-white text-xs font-extrabold shadow-sm hover:opacity-95 transition"
+                            className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-white text-xs font-extrabold shadow-sm hover:opacity-95 transition"
                             style={{ backgroundColor: primaryColor }}
                         >
-                            <ExternalLink className="w-3.5 h-3.5" />
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                             <span>{tr(settings.demo_btn_bn || 'লাইভ ডেমো', settings.demo_btn_en || 'Live Demo')}</span>
                         </a>
                         <button
