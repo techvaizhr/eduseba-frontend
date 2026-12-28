@@ -52,6 +52,13 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
         hero_title_en: settings.hero_title_en || '',
         hero_subtitle_bn: settings.hero_subtitle_bn || '',
         hero_subtitle_en: settings.hero_subtitle_en || '',
+        youtube_video_url: settings.youtube_video_url || '',
+        video_title_bn: settings.video_title_bn || '',
+        video_title_en: settings.video_title_en || '',
+        video_subtitle_bn: settings.video_subtitle_bn || '',
+        video_subtitle_en: settings.video_subtitle_en || '',
+        video_autoplay: settings.video_autoplay ?? '1',
+        show_video: settings.show_video ?? '1',
         footer_text_bn: settings.footer_text_bn || '',
         footer_text_en: settings.footer_text_en || '',
         seo_title: settings.seo_title || '',
@@ -94,7 +101,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
         if (faviconFile) payload.brand_favicon = faviconFile;
         if (heroFile) payload.hero_image = heroFile;
 
-        router.post('/admin/settings', payload, {
+        router.post('/zhadmin/settings', payload, {
             forceFormData: true,
             preserveScroll: true,
             onFinish: () => setSaving(false),
@@ -133,7 +140,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                         </a>
                         <button
                             type="button"
-                            onClick={() => router.post('/logout')}
+                            onClick={() => router.post('/zhadmin/logout')}
                             className="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs flex items-center gap-1.5"
                         >
                             <LogOut className="w-3.5 h-3.5" />
@@ -228,7 +235,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                             </a>
                                             <select
                                                 value={l.status}
-                                                onChange={(e) => router.put(`/admin/leads/${l.id}`, { status: e.target.value, notes: l.notes || '' }, { preserveScroll: true })}
+                                                onChange={(e) => router.put(`/zhadmin/leads/${l.id}`, { status: e.target.value, notes: l.notes || '' }, { preserveScroll: true })}
                                                 className="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 font-bold"
                                             >
                                                 <option value="new">New</option>
@@ -238,7 +245,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                             </select>
                                             <button
                                                 type="button"
-                                                onClick={() => router.delete(`/admin/leads/${l.id}`, { preserveScroll: true })}
+                                                onClick={() => router.delete(`/zhadmin/leads/${l.id}`, { preserveScroll: true })}
                                                 className="p-2 rounded-xl text-rose-600 hover:bg-rose-50"
                                             >
                                                 <Trash2 className="w-4 h-4" />
@@ -339,8 +346,39 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                             </div>
                         </div>
 
+                        <div className="pt-4 border-t border-slate-100 space-y-3">
+                            <h3 className="font-extrabold text-sm text-indigo-700">YouTube ভিডিও প্রেজেন্টেশন সেটআপ</h3>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className="sm:col-span-2">
+                                    <label className="block font-bold text-slate-700 mb-1">YouTube ভিডিও লিংক (URL)</label>
+                                    <input type="text" value={form.youtube_video_url} onChange={(e) => setForm({ ...form, youtube_video_url: e.target.value })} placeholder="https://www.youtube.com/watch?v=..." className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-mono font-semibold" />
+                                </div>
+                                <div>
+                                    <label className="block font-bold text-slate-700 mb-1">ভিডিও শিরোনাম (বাংলা)</label>
+                                    <input type="text" value={form.video_title_bn} onChange={(e) => setForm({ ...form, video_title_bn: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-bold" />
+                                </div>
+                                <div>
+                                    <label className="block font-bold text-slate-700 mb-1">Video Title (English)</label>
+                                    <input type="text" value={form.video_title_en} onChange={(e) => setForm({ ...form, video_title_en: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-bold" />
+                                </div>
+                                <div>
+                                    <label className="block font-bold text-slate-700 mb-1">ভিডিও সাবটাইটেল (বাংলা)</label>
+                                    <input type="text" value={form.video_subtitle_bn} onChange={(e) => setForm({ ...form, video_subtitle_bn: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2" />
+                                </div>
+                                <div>
+                                    <label className="block font-bold text-slate-700 mb-1">Video Subtitle (English)</label>
+                                    <input type="text" value={form.video_subtitle_en} onChange={(e) => setForm({ ...form, video_subtitle_en: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2" />
+                                </div>
+                            </div>
+                            <label className="inline-flex items-center gap-2 font-bold cursor-pointer">
+                                <input type="checkbox" checked={form.video_autoplay !== '0'} onChange={(e) => setForm({ ...form, video_autoplay: e.target.checked ? '1' : '0' })} className="rounded" />
+                                <span>পেজে ঢোকার সাথে সাথে ভিডিও অটো-প্লে হবে (Muted Autoplay)</span>
+                            </label>
+                        </div>
+
                         <div className="flex flex-wrap gap-4 pt-2 border-t border-slate-100 font-bold">
                             {[
+                                { k: 'show_video', l: 'ভিডিও সেকশন দেখান' },
                                 { k: 'show_features', l: 'ফিচার সেকশন দেখান' },
                                 { k: 'show_pricing', l: 'প্যাকেজ সেকশন দেখান' },
                                 { k: 'show_testimonials', l: 'মতামত সেকশন দেখান' },
@@ -478,7 +516,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                     <form
                         onSubmit={(e) => {
                             e.preventDefault();
-                            router.post('/admin/account', accountForm, { preserveScroll: true });
+                            router.post('/zhadmin/account', accountForm, { preserveScroll: true });
                         }}
                         className="bg-white rounded-3xl p-6 border border-slate-200 max-w-lg space-y-4"
                     >

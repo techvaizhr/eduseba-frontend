@@ -23,6 +23,11 @@ import {
     Mail,
     MapPin,
     ArrowRight,
+    Play,
+    Rocket,
+    CalendarCheck,
+    Users,
+    Zap,
 } from 'lucide-react';
 
 const ICON_MAP = {
@@ -38,6 +43,17 @@ const ICON_MAP = {
     GraduationCap,
 };
 
+const FEATURE_GRADIENTS = [
+    'from-indigo-500 to-violet-600',
+    'from-emerald-500 to-teal-600',
+    'from-amber-500 to-orange-600',
+    'from-sky-500 to-blue-600',
+    'from-rose-500 to-pink-600',
+    'from-purple-500 to-fuchsia-600',
+    'from-cyan-500 to-indigo-600',
+    'from-teal-500 to-emerald-600',
+];
+
 const safeJson = (raw, fallback = []) => {
     try {
         const parsed = JSON.parse(raw || '[]');
@@ -47,11 +63,19 @@ const safeJson = (raw, fallback = []) => {
     }
 };
 
+const extractYoutubeId = (url) => {
+    if (!url) return null;
+    const match = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+    return match ? match[1] : null;
+};
+
 export default function Home({ settings = {} }) {
     const { flash = {}, errors = {} } = usePage().props;
     const [lang, setLang] = useState('bn');
     const [mobileMenu, setMobileMenu] = useState(false);
     const [openFaq, setOpenFaq] = useState(0);
+    const [activeShowcase, setActiveShowcase] = useState(0);
+    const [bookModalOpen, setBookModalOpen] = useState(false);
     const [submitting, setSubmitting] = useState(false);
     const [submittedSuccess, setSubmittedSuccess] = useState(false);
 
@@ -64,12 +88,65 @@ export default function Home({ settings = {} }) {
     const whatsappClean = String(settings.whatsapp_number || '8801700000000').replace(/[^\d]/g, '');
     const whatsappUrl = `https://wa.me/${whatsappClean}?text=${encodeURIComponent(settings.whatsapp_default_msg || 'Hello EduSheba')}`;
     const phoneHref = `tel:${String(settings.contact_phone || '').replace(/\s+/g, '')}`;
+    const youtubeId = extractYoutubeId(settings.youtube_video_url);
+    const autoplayParam = settings.video_autoplay === '0' ? '0' : '1';
 
     const stats = safeJson(settings.stats_json, []);
     const features = safeJson(settings.features_json, []);
     const plans = safeJson(settings.plans_json, []);
     const faqs = safeJson(settings.faqs_json, []);
     const testimonials = safeJson(settings.testimonials_json, []);
+
+    const showcaseTabs = [
+        {
+            title: tr('অটো রুটিন', 'Auto Routine'),
+            badge: tr('০% কনফ্লিক্ট', '0% Conflict'),
+            headline: tr('১ ক্লিকেই সম্পূর্ণ প্রতিষ্ঠানের ক্লাস ও টিফিন রুটিন', '1-Click Conflict-Free Class & Tiffin Routine'),
+            desc: tr('শিক্ষক, শাখা, শিফট ও রুম অনুযায়ী স্বয়ংক্রিয় পিরিয়ড বণ্টন, ড্র্যাগ-ড্রপ এডিট এবং লক সিস্টেম।', 'Automatic period scheduling by teacher, section, shift & room with drag-drop editing and period locking.'),
+            metrics: [
+                { label: tr('রুটিন জেনারেশন', 'Generation'), val: '1.2 Sec' },
+                { label: tr('টিচার-রুম কনফ্লিক্ট', 'Conflicts'), val: '0' },
+                { label: tr('ডিজিটাল পোর্টাল', 'Portal Sync'), val: 'Live' },
+            ],
+            color: 'from-indigo-600 to-violet-600',
+        },
+        {
+            title: tr('ZKTeco ও SMS হাজিরা', 'ZKTeco & SMS'),
+            badge: tr('রিয়েল-টাইম ক্লাউড', 'Real-time Cloud'),
+            headline: tr('বায়োমেট্রিক পাঞ্চ হওয়ার সাথে সাথে অভিভাবকের ফোনে SMS', 'Instant Guardian SMS on Every Biometric Punch'),
+            desc: tr('ZKTeco ADMS ক্লাউড কানেকশন, মোবাইল কিয়স্ক সিমুলেটর এবং শিক্ষক-স্টাফদের WiFi IP হাজিরা।', 'Direct ZKTeco ADMS cloud push, mobile kiosk simulator, and WiFi IP locked staff self-attendance.'),
+            metrics: [
+                { label: tr('Check-In / Out', 'Check-In / Out'), val: 'Auto' },
+                { label: tr('অভিভাবক এলার্ট', 'SMS Alert'), val: '< 3 Sec' },
+                { label: tr('সিমুলেটর সাপোর্ট', 'Simulator'), val: 'Built-in' },
+            ],
+            color: 'from-emerald-600 to-teal-600',
+        },
+        {
+            title: tr('অনলাইন ফি ও ভর্তি', 'Online Fees'),
+            badge: tr('৫টি গেটওয়ে', '5 BD Gateways'),
+            headline: tr('bKash, SSLCommerz, shurjoPay, aamarPay ও EPS পেমেন্ট', 'Accept Fees Online via All Major BD Gateways'),
+            desc: tr('অনলাইন ভর্তি ফরম পূরণ করে পেমেন্ট করলেই স্বয়ংক্রিয় রোল ও ভর্তি নিশ্চিত; সাথে স্টুডেন্ট পোর্টাল ফি পরিশোধ।', 'Instant student roll generation on verified admission payment plus student dashboard due payment.'),
+            metrics: [
+                { label: tr('পেমেন্ট গেটওয়ে', 'Gateways'), val: '5 Active' },
+                { label: tr('সার্ভিস চার্জ', 'Service Fee'), val: 'Optional %' },
+                { label: tr('ডিজিটাল রসিদ', 'Receipts'), val: 'Instant' },
+            ],
+            color: 'from-amber-500 to-orange-600',
+        },
+        {
+            title: tr('এআই ও Google ব্যাকআপ', 'AI & Cloud Backup'),
+            badge: tr('১০০% নিরাপদ', '100% Secure'),
+            headline: tr('এআই প্রশ্ন তৈরি ও Google Drive-এ অটোমেটিক ফুল ব্যাকআপ', 'AI Question Builder & Scheduled Google Drive Backup'),
+            desc: tr('অধ্যায় অনুযায়ী প্রশ্নপত্র তৈরি এবং প্রতিদিন নির্ধারিত সময়ে ছবিসহ সম্পূর্ণ ডাটাবেজ ব্যাকআপ।', 'Generate syllabus-aligned questions and auto-sync full database + media to Google Drive.'),
+            metrics: [
+                { label: tr('ডাটাবেজ', 'Database'), val: 'Dedicated' },
+                { label: tr('ক্লাউড সিঙ্ক', 'Cloud Sync'), val: 'Google Drive' },
+                { label: tr('রিস্টোর', 'Restore'), val: '1-Click ZIP' },
+            ],
+            color: 'from-sky-600 to-indigo-600',
+        },
+    ];
 
     const [leadForm, setLeadForm] = useState({
         name: '',
@@ -88,6 +165,7 @@ export default function Home({ settings = {} }) {
             preserveScroll: true,
             onSuccess: () => {
                 setSubmittedSuccess(true);
+                setBookModalOpen(false);
                 setLeadForm({
                     name: '',
                     institution_name: '',
@@ -102,16 +180,18 @@ export default function Home({ settings = {} }) {
         });
     };
 
-    const selectPlan = (planName) => {
-        setLeadForm((prev) => ({ ...prev, plan_interest: planName }));
-        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    const openBooking = (planName = '') => {
+        if (planName) {
+            setLeadForm((prev) => ({ ...prev, plan_interest: planName }));
+        }
+        setBookModalOpen(true);
     };
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900">
             <Head title={`${brandName} — ${tr(settings.brand_tagline_bn, settings.brand_tagline_en)}`} />
 
-            {/* Sticky Navbar */}
+            {/* Sticky Navbar — NO Login button */}
             <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
                 <div className="container mx-auto px-4 max-w-7xl h-16 flex items-center justify-between gap-3">
                     <a href="#" className="flex items-center gap-2.5 min-w-0">
@@ -132,7 +212,8 @@ export default function Home({ settings = {} }) {
 
                     <nav className="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-700">
                         {settings.show_features !== '0' && <a href="#features" className="hover:text-indigo-600 transition">{tr('ফিচারসমূহ', 'Features')}</a>}
-                        {settings.show_pricing !== '0' && <a href="#pricing" className="hover:text-indigo-600 transition">{tr('প্যাকেজ ও মূল্য', 'Pricing')}</a>}
+                        {youtubeId && settings.show_video !== '0' && <a href="#video-tour" className="hover:text-indigo-600 transition">{tr('ভিডিও ডেমো', 'Video Tour')}</a>}
+                        {settings.show_pricing !== '0' && <a href="#pricing" className="hover:text-indigo-600 transition">{tr('প্যাকেজ', 'Pricing')}</a>}
                         {settings.show_faq !== '0' && <a href="#faq" className="hover:text-indigo-600 transition">{tr('প্রশ্নোত্তর', 'FAQ')}</a>}
                         {settings.show_contact !== '0' && <a href="#contact" className="hover:text-indigo-600 transition">{tr('যোগাযোগ', 'Contact')}</a>}
                     </nav>
@@ -145,15 +226,14 @@ export default function Home({ settings = {} }) {
                         >
                             {lang === 'bn' ? 'EN' : 'বাংলা'}
                         </button>
-                        {settings.contact_phone && (
-                            <a
-                                href={phoneHref}
-                                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-800 transition"
-                            >
-                                <Phone className="w-3.5 h-3.5 text-indigo-600" />
-                                <span>{settings.contact_phone}</span>
-                            </a>
-                        )}
+                        <button
+                            type="button"
+                            onClick={() => openBooking()}
+                            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition"
+                        >
+                            <CalendarCheck className="w-3.5 h-3.5" />
+                            <span>{tr('ডেমো বুক করুন', 'Book Demo')}</span>
+                        </button>
                         <a
                             href={demoUrl}
                             target={demoUrl.startsWith('http') ? '_blank' : undefined}
@@ -177,22 +257,27 @@ export default function Home({ settings = {} }) {
                 {mobileMenu && (
                     <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-bold text-slate-700">
                         {settings.show_features !== '0' && <a href="#features" onClick={() => setMobileMenu(false)} className="block py-1.5">{tr('ফিচারসমূহ', 'Features')}</a>}
-                        {settings.show_pricing !== '0' && <a href="#pricing" onClick={() => setMobileMenu(false)} className="block py-1.5">{tr('প্যাকেজ ও মূল্য', 'Pricing')}</a>}
+                        {youtubeId && settings.show_video !== '0' && <a href="#video-tour" onClick={() => setMobileMenu(false)} className="block py-1.5">{tr('ভিডিও ডেমো', 'Video Tour')}</a>}
+                        {settings.show_pricing !== '0' && <a href="#pricing" onClick={() => setMobileMenu(false)} className="block py-1.5">{tr('প্যাকেজ', 'Pricing')}</a>}
                         {settings.show_faq !== '0' && <a href="#faq" onClick={() => setMobileMenu(false)} className="block py-1.5">{tr('প্রশ্নোত্তর', 'FAQ')}</a>}
-                        {settings.show_contact !== '0' && <a href="#contact" onClick={() => setMobileMenu(false)} className="block py-1.5">{tr('যোগাযোগ', 'Contact')}</a>}
+                        <button type="button" onClick={() => { setMobileMenu(false); openBooking(); }} className="block w-full text-left py-1.5 text-indigo-600">{tr('ডেমো বুক করুন', 'Book Demo')}</button>
                     </div>
                 )}
             </header>
 
-            {/* Hero Section */}
-            <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white py-14 sm:py-20">
-                <div className="container mx-auto px-4 max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
-                        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-indigo-200 text-xs font-bold">
+            {/* Colorful Animated Hero Section */}
+            <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950 text-white py-14 sm:py-20">
+                {/* Ambient Glowing Blobs */}
+                <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-indigo-500/25 blur-3xl animate-pulse" />
+                <div className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-teal-400/20 blur-3xl animate-pulse" />
+
+                <div className="container mx-auto px-4 max-w-7xl relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
+                        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-indigo-200 text-xs font-bold backdrop-blur-xs">
                             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                             <span>{tr(settings.hero_badge_bn, settings.hero_badge_en)}</span>
                         </span>
-                        <h1 className="text-3xl sm:text-5xl font-black leading-tight tracking-tight">
+                        <h1 className="text-3xl sm:text-5xl font-black leading-tight tracking-tight bg-gradient-to-r from-white via-indigo-100 to-teal-200 bg-clip-text text-transparent">
                             {tr(settings.hero_title_bn, settings.hero_title_en)}
                         </h1>
                         <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
@@ -204,12 +289,20 @@ export default function Home({ settings = {} }) {
                                 href={demoUrl}
                                 target={demoUrl.startsWith('http') ? '_blank' : undefined}
                                 rel={demoUrl.startsWith('http') ? 'noreferrer' : undefined}
-                                className="px-6 py-3.5 rounded-2xl text-white font-extrabold text-sm shadow-lg flex items-center gap-2 hover:scale-[1.02] transition"
+                                className="px-6 py-3.5 rounded-2xl text-white font-extrabold text-sm shadow-lg shadow-indigo-950/50 flex items-center gap-2 hover:scale-[1.03] transition"
                                 style={{ backgroundColor: primaryColor }}
                             >
                                 <ExternalLink className="w-4 h-4" />
                                 <span>{tr(settings.demo_btn_bn || 'লাইভ ডেমো দেখুন', settings.demo_btn_en || 'View Live Demo')}</span>
                             </a>
+                            <button
+                                type="button"
+                                onClick={() => openBooking()}
+                                className="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-extrabold text-sm shadow-lg flex items-center gap-2 hover:scale-[1.03] transition"
+                            >
+                                <Rocket className="w-4 h-4" />
+                                <span>{tr('ডেমো বুক করুন / অর্ডার দিন', 'Book Demo / Get Started')}</span>
+                            </button>
                             <a
                                 href={whatsappUrl}
                                 target="_blank"
@@ -217,59 +310,56 @@ export default function Home({ settings = {} }) {
                                 className="px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-lg flex items-center gap-2 transition"
                             >
                                 <MessageCircle className="w-4 h-4" />
-                                <span>{tr('WhatsApp-এ কথা বলুন', 'Chat on WhatsApp')}</span>
-                            </a>
-                            <a
-                                href="#contact"
-                                className="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm flex items-center gap-2 transition"
-                            >
-                                <span>{tr('ডেমো রিকোয়েস্ট করুন', 'Request Callback')}</span>
-                                <ArrowRight className="w-4 h-4" />
+                                <span>WhatsApp</span>
                             </a>
                         </div>
                     </div>
 
-                    <div className="lg:col-span-5">
-                        {settings.hero_image ? (
-                            <img
-                                src={settings.hero_image}
-                                alt={brandName}
-                                className="w-full rounded-3xl shadow-2xl border border-white/15 object-cover"
-                            />
-                        ) : (
-                            <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
-                                <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                                    <div className="flex items-center gap-2">
-                                        <span className="w-3 h-3 rounded-full bg-rose-400" />
-                                        <span className="w-3 h-3 rounded-full bg-amber-400" />
-                                        <span className="w-3 h-3 rounded-full bg-emerald-400" />
-                                    </div>
-                                    <span className="text-[11px] font-mono text-indigo-200">{brandName} Cloud Suite</span>
-                                </div>
-                                <div className="grid grid-cols-2 gap-3 text-xs">
-                                    <div className="p-3.5 rounded-2xl bg-white/10 border border-white/10">
-                                        <p className="text-indigo-200 font-bold">{tr('অটো রুটিন', 'Auto Routine')}</p>
-                                        <p className="text-lg font-black mt-1 text-white">100% Conflict-Free</p>
-                                    </div>
-                                    <div className="p-3.5 rounded-2xl bg-white/10 border border-white/10">
-                                        <p className="text-emerald-200 font-bold">{tr('ক্লাউড হাজিরা', 'Cloud Attendance')}</p>
-                                        <p className="text-lg font-black mt-1 text-white">ZKTeco + SMS</p>
-                                    </div>
-                                    <div className="p-3.5 rounded-2xl bg-white/10 border border-white/10">
-                                        <p className="text-amber-200 font-bold">{tr('পেমেন্ট গেটওয়ে', 'Payment Gateways')}</p>
-                                        <p className="text-lg font-black mt-1 text-white">bKash, SSL, shurjoPay</p>
-                                    </div>
-                                    <div className="p-3.5 rounded-2xl bg-white/10 border border-white/10">
-                                        <p className="text-sky-200 font-bold">{tr('অটো ব্যাকআপ', 'Auto Backup')}</p>
-                                        <p className="text-lg font-black mt-1 text-white">Google Drive Sync</p>
-                                    </div>
-                                </div>
-                                <div className="p-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-between text-xs">
-                                    <span className="font-bold text-emerald-200">{tr('প্রতিটি প্রতিষ্ঠানের জন্য আলাদা ডাটাবেজ', 'Dedicated Database Per Institution')}</span>
-                                    <ShieldCheck className="w-5 h-5 text-emerald-300 shrink-0" />
-                                </div>
+                    {/* Right Side: Interactive Graphical Showcase OR Video / Hero Image */}
+                    <div className="lg:col-span-6">
+                        <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4">
+                            {/* Interactive Module Tabs */}
+                            <div className="flex flex-wrap gap-1.5 pb-3 border-b border-white/10">
+                                {showcaseTabs.map((t, i) => (
+                                    <button
+                                        key={i}
+                                        type="button"
+                                        onClick={() => setActiveShowcase(i)}
+                                        className={`px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition ${
+                                            activeShowcase === i
+                                                ? 'bg-white text-slate-900 shadow-sm'
+                                                : 'bg-white/10 text-indigo-100 hover:bg-white/20'
+                                        }`}
+                                    >
+                                        {t.title}
+                                    </button>
+                                ))}
                             </div>
-                        )}
+
+                            {(() => {
+                                const current = showcaseTabs[activeShowcase];
+                                return (
+                                    <div className="space-y-4">
+                                        <div className={`rounded-2xl p-4 sm:p-5 bg-gradient-to-br ${current.color} shadow-lg space-y-2 transition-all duration-300`}>
+                                            <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-white font-bold text-[10px]">
+                                                {current.badge}
+                                            </span>
+                                            <h3 className="text-base sm:text-lg font-black text-white leading-snug">{current.headline}</h3>
+                                            <p className="text-xs text-white/90 leading-relaxed">{current.desc}</p>
+                                        </div>
+
+                                        <div className="grid grid-cols-3 gap-2.5 text-center">
+                                            {current.metrics.map((m, mi) => (
+                                                <div key={mi} className="p-3 rounded-2xl bg-white/10 border border-white/10">
+                                                    <p className="text-sm sm:text-base font-black text-teal-300">{m.val}</p>
+                                                    <p className="text-[10px] sm:text-[11px] font-bold text-slate-300 mt-0.5">{m.label}</p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                );
+                            })()}
+                        </div>
                     </div>
                 </div>
             </section>
@@ -291,6 +381,36 @@ export default function Home({ settings = {} }) {
                 </section>
             )}
 
+            {/* Embedded Auto-Play YouTube Video Walkthrough */}
+            {youtubeId && settings.show_video !== '0' && (
+                <section id="video-tour" className="py-12 sm:py-16 container mx-auto px-4 max-w-5xl">
+                    <div className="bg-gradient-to-br from-indigo-50 via-white to-teal-50 rounded-3xl p-5 sm:p-8 border border-indigo-100 shadow-xl space-y-6">
+                        <div className="text-center max-w-2xl mx-auto space-y-2">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-extrabold text-xs">
+                                <Play className="w-3.5 h-3.5 fill-current" />
+                                <span>{tr('সফটওয়্যার ভিডিও প্রেজেন্টেশন', 'Video Walkthrough')}</span>
+                            </span>
+                            <h2 className="text-xl sm:text-3xl font-black text-slate-900">
+                                {tr(settings.video_title_bn, settings.video_title_en)}
+                            </h2>
+                            <p className="text-xs sm:text-sm text-slate-600">
+                                {tr(settings.video_subtitle_bn, settings.video_subtitle_en)}
+                            </p>
+                        </div>
+
+                        <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-900">
+                            <iframe
+                                className="w-full h-full"
+                                src={`https://www.youtube.com/embed/${youtubeId}?autoplay=${autoplayParam}&mute=1&rel=0&modestbranding=1`}
+                                title={`${brandName} Video Presentation`}
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowFullScreen
+                            />
+                        </div>
+                    </div>
+                </section>
+            )}
+
             {/* Features Section */}
             {settings.show_features !== '0' && features.length > 0 && (
                 <section id="features" className="py-14 sm:py-20 container mx-auto px-4 max-w-7xl">
@@ -299,7 +419,7 @@ export default function Home({ settings = {} }) {
                             {tr('সকল প্রয়োজনীয় মডিউল', 'Complete Feature Suite')}
                         </span>
                         <h2 className="text-2xl sm:text-4xl font-black text-slate-900">
-                            {tr('কেন আপনার প্রতিষ্ঠানের জন্য EduSheba সেরা?', `Why Choose ${brandName}?`)}
+                            {tr(`কেন আপনার প্রতিষ্ঠানের জন্য ${brandName} সেরা?`, `Why Choose ${brandName}?`)}
                         </h2>
                         <p className="text-xs sm:text-sm text-slate-500">
                             {tr('ভর্তি থেকে শুরু করে রুটিন, হাজিরা, পরীক্ষা, হিসাব ও ওয়েবসাইট — সবকিছুই একসাথে।', 'From admission to routine, attendance, exams, accounts & website — everything in one place.')}
@@ -309,9 +429,10 @@ export default function Home({ settings = {} }) {
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                         {features.map((f, idx) => {
                             const Icon = ICON_MAP[f.icon] || Sparkles;
+                            const grad = FEATURE_GRADIENTS[idx % FEATURE_GRADIENTS.length];
                             return (
-                                <div key={idx} className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 space-y-3">
-                                    <div className="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                                <div key={idx} className="group bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 space-y-3">
+                                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform`}>
                                         <Icon className="w-5 h-5" />
                                     </div>
                                     <h3 className="font-extrabold text-base text-slate-900">{tr(f.title_bn, f.title_en)}</h3>
@@ -323,9 +444,37 @@ export default function Home({ settings = {} }) {
                 </section>
             )}
 
+            {/* 3-Step Onboarding Banner */}
+            <section className="py-12 bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 text-white">
+                <div className="container mx-auto px-4 max-w-6xl">
+                    <div className="text-center mb-8">
+                        <h2 className="text-xl sm:text-3xl font-black">{tr('মাত্র ৩টি ধাপে আপনার প্রতিষ্ঠান ডিজিটাল করুন', 'Go Digital in Just 3 Simple Steps')}</h2>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-center">
+                        {[
+                            { icon: Zap, step: '01', t: tr('ডেমো দেখুন ও বুক করুন', 'View & Book Demo'), d: tr('লাইভ ডেমো দেখে অথবা ফর্ম পূরণ করে আপনার চাহিদা জানান।', 'Explore the live demo or submit your institution details.') },
+                            { icon: Users, step: '02', t: tr('আলাদা ডাটাবেজ ও সেটআপ', 'Dedicated Setup'), d: tr('আপনার প্রতিষ্ঠানের ডোমেইন ও আলাদা ডাটাবেজে সিস্টেম সেটআপ হবে।', 'We deploy on your domain with a dedicated isolated database.') },
+                            { icon: Rocket, step: '03', t: tr('২৪ ঘণ্টায় লাইভ চালু', 'Launch in 24 Hours'), d: tr('স্টাফ ট্রেনিং ও ২৪/৭ সাপোর্টসহ সাথে সাথেই ব্যবহার শুরু করুন।', 'Start operating immediately with training & 24/7 support.') },
+                        ].map((st, idx) => {
+                            const Icon = st.icon;
+                            return (
+                                <div key={idx} className="bg-white/10 backdrop-blur-xs border border-white/20 rounded-3xl p-6 space-y-2.5">
+                                    <div className="w-11 h-11 mx-auto rounded-2xl bg-white/20 flex items-center justify-center font-black">
+                                        <Icon className="w-5 h-5" />
+                                    </div>
+                                    <span className="text-[11px] font-mono font-bold text-amber-300">STEP {st.step}</span>
+                                    <h3 className="text-base font-extrabold">{st.t}</h3>
+                                    <p className="text-xs text-white/85">{st.d}</p>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            </section>
+
             {/* Pricing Section */}
             {settings.show_pricing !== '0' && plans.length > 0 && (
-                <section id="pricing" className="py-14 sm:py-20 bg-white border-y border-slate-200/80">
+                <section id="pricing" className="py-14 sm:py-20 bg-white border-b border-slate-200/80">
                     <div className="container mx-auto px-4 max-w-6xl">
                         <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
                             <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-extrabold text-xs">
@@ -344,7 +493,7 @@ export default function Home({ settings = {} }) {
                                         key={idx}
                                         className={`rounded-3xl p-6 sm:p-7 border flex flex-col justify-between transition ${
                                             p.highlighted
-                                                ? 'bg-slate-900 text-white border-indigo-500 shadow-xl scale-[1.01]'
+                                                ? 'bg-slate-900 text-white border-indigo-500 shadow-xl scale-[1.02]'
                                                 : 'bg-slate-50 text-slate-900 border-slate-200'
                                         }`}
                                     >
@@ -375,14 +524,14 @@ export default function Home({ settings = {} }) {
 
                                         <button
                                             type="button"
-                                            onClick={() => selectPlan(tr(p.name_bn, p.name_en))}
+                                            onClick={() => openBooking(tr(p.name_bn, p.name_en))}
                                             className={`mt-6 w-full py-3 rounded-2xl font-extrabold text-xs transition ${
                                                 p.highlighted
                                                     ? 'bg-indigo-600 hover:bg-indigo-500 text-white'
                                                     : 'bg-slate-900 hover:bg-slate-800 text-white'
                                             }`}
                                         >
-                                            {tr('এই প্যাকেজটি নিতে যোগাযোগ করুন', 'Select This Plan')}
+                                            {tr('এই প্যাকেজটি বুক করুন', 'Book This Plan')}
                                         </button>
                                     </div>
                                 );
@@ -445,19 +594,19 @@ export default function Home({ settings = {} }) {
                 </section>
             )}
 
-            {/* Contact & Lead Form Section */}
+            {/* Contact & Demo Booking Section */}
             {settings.show_contact !== '0' && (
                 <section id="contact" className="py-14 sm:py-20 bg-slate-900 text-white">
                     <div className="container mx-auto px-4 max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                         <div className="lg:col-span-5 space-y-5">
                             <span className="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-bold">
-                                {tr('সরাসরি যোগাযোগ ও ডেমো', 'Direct Contact & Demo')}
+                                {tr('ডেমো বুকিং ও যোগাযোগ', 'Demo Booking & Contact')}
                             </span>
                             <h2 className="text-2xl sm:text-3xl font-black leading-snug">
-                                {tr('আপনার প্রতিষ্ঠানের জন্য আজই ফ্রি ডেমো বা পরামর্শ নিন', 'Get a Free Live Demo for Your Institution Today')}
+                                {tr('আপনার প্রতিষ্ঠানের জন্য আজই ডেমো বুক করুন', 'Book a Dedicated Demo for Your Institution')}
                             </h2>
                             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                {tr('নিচের ফর্মটি পূরণ করুন অথবা সরাসরি WhatsApp ও ফোনে আমাদের সাথে কথা বলুন।', 'Fill out the form or reach out directly via WhatsApp or phone call.')}
+                                {tr('প্রতিষ্ঠানের তথ্য দিয়ে ফর্মটি জমা দিন অথবা সরাসরি WhatsApp ও ফোনে কথা বলুন।', 'Submit your institution info or reach out directly via WhatsApp or phone call.')}
                             </p>
 
                             <div className="space-y-3 text-xs sm:text-sm">
@@ -493,14 +642,14 @@ export default function Home({ settings = {} }) {
                         </div>
 
                         <div className="lg:col-span-7 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl">
-                            <h3 className="text-lg font-extrabold mb-4">{tr('ডেমো / কোটেশন রিকোয়েস্ট ফর্ম', 'Request Demo / Consultation')}</h3>
+                            <h3 className="text-lg font-extrabold mb-4">{tr('ডেমো বুকিং / প্রজেক্ট অর্ডার ফর্ম', 'Demo Booking / Project Request Form')}</h3>
 
                             {(flash?.success || submittedSuccess) && (
                                 <div className="mb-4 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold space-y-2">
-                                    <p>{flash?.success || tr('আপনার তথ্য সফলভাবে পাঠানো হয়েছে!', 'Your inquiry has been submitted!')}</p>
+                                    <p>{flash?.success || tr('আপনার বুকিং তথ্য সফলভাবে পাঠানো হয়েছে!', 'Your booking request has been submitted!')}</p>
                                     <a href={whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-emerald-700 underline">
                                         <MessageCircle className="w-3.5 h-3.5" />
-                                        <span>{tr('দ্রুত রেসপন্সের জন্য WhatsApp-এ মেসেজ দিন', 'Message on WhatsApp for faster response')}</span>
+                                        <span>{tr('দ্রুত কথা বলতে WhatsApp-এ মেসেজ দিন', 'Message on WhatsApp for faster response')}</span>
                                     </a>
                                 </div>
                             )}
@@ -517,8 +666,8 @@ export default function Home({ settings = {} }) {
                                     {errors.phone && <p className="text-rose-600 mt-1">{errors.phone}</p>}
                                 </div>
                                 <div>
-                                    <label className="block font-bold text-slate-700 mb-1">{tr('প্রতিষ্ঠানের নাম', 'Institution Name')}</label>
-                                    <input type="text" value={leadForm.institution_name} onChange={(e) => setLeadForm({ ...leadForm, institution_name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold" />
+                                    <label className="block font-bold text-slate-700 mb-1">{tr('প্রতিষ্ঠানের নাম *', 'Institution Name *')}</label>
+                                    <input type="text" required value={leadForm.institution_name} onChange={(e) => setLeadForm({ ...leadForm, institution_name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold" />
                                 </div>
                                 <div>
                                     <label className="block font-bold text-slate-700 mb-1">{tr('শিক্ষার্থী সংখ্যা (আনুমানিক)', 'Approx. Students')}</label>
@@ -543,7 +692,7 @@ export default function Home({ settings = {} }) {
                                     style={{ backgroundColor: accentColor }}
                                 >
                                     <Send className="w-4 h-4" />
-                                    <span>{submitting ? tr('পাঠানো হচ্ছে...', 'Sending...') : tr('আবেদন জমা দিন', 'Submit Request')}</span>
+                                    <span>{submitting ? tr('পাঠানো হচ্ছে...', 'Sending...') : tr('ডেমো বুকিং কনফার্ম করুন', 'Confirm Demo Booking')}</span>
                                 </button>
                             </form>
                         </div>
@@ -551,18 +700,68 @@ export default function Home({ settings = {} }) {
                 </section>
             )}
 
-            {/* Footer */}
+            {/* Footer — NO Login link */}
             <footer className="bg-slate-950 text-slate-400 py-6 border-t border-slate-800 text-xs">
                 <div className="container mx-auto px-4 max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3">
                     <p>© {new Date().getFullYear()} {brandName}. {tr(settings.footer_text_bn, settings.footer_text_en)}</p>
                     <div className="flex items-center gap-4">
-                        <a href={demoUrl} target={demoUrl.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="hover:text-white">
+                        <a href={demoUrl} target={demoUrl.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="hover:text-white font-bold">
                             {tr('লাইভ ডেমো', 'Live Demo')}
                         </a>
-                        <a href="/login" className="hover:text-white">Admin</a>
+                        <button type="button" onClick={() => openBooking()} className="hover:text-white font-bold">
+                            {tr('ডেমো বুক করুন', 'Book Demo')}
+                        </button>
                     </div>
                 </div>
             </footer>
+
+            {/* Book Demo Modal */}
+            {bookModalOpen && (
+                <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3">
+                    <div className="bg-white text-slate-900 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
+                        <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                            <div>
+                                <h3 className="font-black text-base text-slate-900">{tr('ডেমো বুক করুন / প্রজেক্ট নিন', 'Book a Demo / Get Started')}</h3>
+                                <p className="text-[11px] text-slate-500">{tr('আপনার প্রতিষ্ঠানের তথ্য দিন, আমরা ২৪ ঘণ্টায় যোগাযোগ করবো।', 'Share your institution details and we will contact you shortly.')}</p>
+                            </div>
+                            <button type="button" onClick={() => setBookModalOpen(false)} className="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">
+                                <X className="w-5 h-5" />
+                            </button>
+                        </div>
+
+                        <form onSubmit={handleLeadSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div>
+                                <label className="block font-bold text-slate-700 mb-1">{tr('আপনার নাম *', 'Your Name *')}</label>
+                                <input type="text" required value={leadForm.name} onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
+                            </div>
+                            <div>
+                                <label className="block font-bold text-slate-700 mb-1">{tr('মোবাইল নম্বর *', 'Phone Number *')}</label>
+                                <input type="text" required value={leadForm.phone} onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })} placeholder="017XXXXXXXX" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-mono font-bold" />
+                            </div>
+                            <div className="sm:col-span-2">
+                                <label className="block font-bold text-slate-700 mb-1">{tr('প্রতিষ্ঠানের নাম *', 'Institution Name *')}</label>
+                                <input type="text" required value={leadForm.institution_name} onChange={(e) => setLeadForm({ ...leadForm, institution_name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
+                            </div>
+                            <div>
+                                <label className="block font-bold text-slate-700 mb-1">{tr('শিক্ষার্থী সংখ্যা', 'Students')}</label>
+                                <input type="text" value={leadForm.student_count} onChange={(e) => setLeadForm({ ...leadForm, student_count: e.target.value })} placeholder="e.g. 500" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
+                            </div>
+                            <div>
+                                <label className="block font-bold text-slate-700 mb-1">{tr('আগ্রহী প্যাকেজ', 'Plan')}</label>
+                                <input type="text" value={leadForm.plan_interest} onChange={(e) => setLeadForm({ ...leadForm, plan_interest: e.target.value })} placeholder="Standard / Annual" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
+                            </div>
+                            <div className="sm:col-span-2">
+                                <label className="block font-bold text-slate-700 mb-1">{tr('মন্তব্য (ঐচ্ছিক)', 'Message (Optional)')}</label>
+                                <textarea rows={2} value={leadForm.message} onChange={(e) => setLeadForm({ ...leadForm, message: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
+                            </div>
+                            <button type="submit" disabled={submitting} className="sm:col-span-2 py-3 rounded-2xl text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md" style={{ backgroundColor: primaryColor }}>
+                                <Send className="w-4 h-4" />
+                                <span>{submitting ? tr('পাঠানো হচ্ছে...', 'Sending...') : tr('বুকিং সাবমিট করুন', 'Submit Booking')}</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            )}
 
             {/* Floating WhatsApp Button */}
             <a

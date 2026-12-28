@@ -45,6 +45,13 @@ class DatabaseSeeder extends Seeder
             'hero_subtitle_bn' => 'অটো ক্লাস রুটিন, ZKTeco ক্লাউড হাজিরা ও SMS, অনলাইন ভর্তি, bKash/SSLCommerz/shurjoPay পেমেন্ট, পরীক্ষার ফলাফল, হিসাব-নিকাশ এবং Google Drive অটো-ব্যাকআপ — সব এক প্ল্যাটফর্মে।',
             'hero_subtitle_en' => 'Auto class routine, ZKTeco cloud attendance & SMS, online admission, BD payment gateways, exam tabulation, accounts & payroll, and Google Drive auto-backup in one dedicated platform.',
             'hero_image' => '',
+            'youtube_video_url' => '',
+            'video_title_bn' => 'মাত্র ২ মিনিটে দেখে নিন EduSheba কীভাবে আপনার প্রতিষ্ঠানকে স্মার্ট করবে',
+            'video_title_en' => 'Watch How EduSheba Automates Your Institution in 2 Minutes',
+            'video_subtitle_bn' => 'অটো রুটিন, বায়োমেট্রিক হাজিরা, অনলাইন ভর্তি ও হিসাব-নিকাশের সম্পূর্ণ লাইভ ওয়াকথ্রু।',
+            'video_subtitle_en' => 'Complete walkthrough of auto routine, biometric attendance, online admission & accounts.',
+            'video_autoplay' => '1',
+            'show_video' => '1',
             'stats_json' => json_encode([
                 ['value' => '150+', 'label_bn' => 'সক্রিয় প্রতিষ্ঠান', 'label_en' => 'Active Institutions'],
                 ['value' => '45,000+', 'label_bn' => 'শিক্ষার্থী ম্যানেজড', 'label_en' => 'Students Managed'],

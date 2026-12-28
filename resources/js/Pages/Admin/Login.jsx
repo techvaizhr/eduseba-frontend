@@ -11,7 +11,7 @@ export default function Login({ brandName = 'EduSheba', brandLogo = '' }) {
     const handleSubmit = (e) => {
         e.preventDefault();
         setSubmitting(true);
-        router.post('/login', form, {
+        router.post('/zhadmin/login', form, {
             onFinish: () => setSubmitting(false),
         });
     };
