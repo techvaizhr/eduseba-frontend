@@ -64,23 +64,46 @@ class AdminController extends Controller
         ]);
     }
 
+    private const ALLOWED_KEYS = [
+        'brand_name', 'brand_tagline_bn', 'brand_tagline_en', 'primary_color', 'accent_color',
+        'demo_url', 'demo_btn_bn', 'demo_btn_en', 'whatsapp_number', 'whatsapp_default_msg',
+        'contact_phone', 'contact_email', 'contact_address_bn', 'contact_address_en',
+        'facebook_url', 'youtube_url', 'hero_badge_bn', 'hero_badge_en',
+        'hero_title_bn', 'hero_title_en', 'hero_subtitle_bn', 'hero_subtitle_en',
+        'youtube_video_url', 'video_title_bn', 'video_title_en', 'video_subtitle_bn',
+        'video_subtitle_en', 'video_autoplay', 'show_video', 'stats_json', 'features_json',
+        'plans_json', 'faqs_json', 'testimonials_json', 'extra_videos_json',
+        'show_features', 'show_pricing', 'show_testimonials', 'show_faq', 'show_contact',
+        'footer_text_bn', 'footer_text_en', 'seo_title', 'seo_description', 'seo_keywords',
+        'google_analytics_id', 'google_tag_manager_id', 'google_search_console_verification',
+        'google_verification_filename', 'facebook_pixel_id',
+    ];
+
     public function saveSettings(Request $request)
     {
+        $request->validate([
+            'primary_color' => ['nullable', 'regex:/^#[0-9a-fA-F]{3,8}$/'],
+            'accent_color' => ['nullable', 'regex:/^#[0-9a-fA-F]{3,8}$/'],
+            'google_analytics_id' => ['nullable', 'regex:/^G-[A-Za-z0-9-]+$/'],
+            'google_tag_manager_id' => ['nullable', 'regex:/^GTM-[A-Za-z0-9]+$/'],
+            'facebook_pixel_id' => ['nullable', 'regex:/^\d{5,25}$/'],
+            'google_verification_filename' => ['nullable', 'regex:/^google[a-zA-Z0-9]+\.html$/'],
+        ]);
+
         foreach (['brand_logo', 'brand_favicon', 'hero_image', 'main_video_file'] as $fileKey) {
             if ($request->hasFile($fileKey)) {
                 $rules = $fileKey === 'main_video_file'
                     ? 'file|mimes:mp4,webm,mov|max:102400'
-                    : 'image|mimes:jpg,jpeg,png,webp,svg,ico|max:4096';
+                    : 'image|mimes:jpg,jpeg,png,webp,ico|max:4096';
                 $request->validate([$fileKey => $rules]);
                 $path = $request->file($fileKey)->store('edusheba', 'public');
                 SiteSetting::set($fileKey, '/storage/'.$path);
             }
         }
 
-        $ignore = ['_token', 'brand_logo', 'brand_favicon', 'hero_image', 'main_video_file'];
-        foreach ($request->except($ignore) as $key => $value) {
-            if (is_string($key) && preg_match('/^[a-z0-9_]+$/', $key)) {
-                SiteSetting::set($key, $value);
+        foreach (self::ALLOWED_KEYS as $key) {
+            if ($request->has($key)) {
+                SiteSetting::set($key, $request->input($key));
             }
         }
 

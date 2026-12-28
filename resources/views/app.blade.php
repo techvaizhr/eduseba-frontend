@@ -12,9 +12,12 @@
         $favicon = \App\Models\SiteSetting::get('brand_favicon', '');
         $ogImage = \App\Models\SiteSetting::get('og_image', '') ?: \App\Models\SiteSetting::get('hero_image', '') ?: \App\Models\SiteSetting::get('brand_logo', '');
         $gscToken = trim((string) \App\Models\SiteSetting::get('google_search_console_verification', ''));
-        $gaId = trim((string) \App\Models\SiteSetting::get('google_analytics_id', ''));
-        $gtmId = trim((string) \App\Models\SiteSetting::get('google_tag_manager_id', ''));
-        $fbPixelId = trim((string) \App\Models\SiteSetting::get('facebook_pixel_id', ''));
+        $gaRaw = trim((string) \App\Models\SiteSetting::get('google_analytics_id', ''));
+        $gaId = preg_match('/^G-[A-Za-z0-9-]+$/', $gaRaw) ? $gaRaw : '';
+        $gtmRaw = trim((string) \App\Models\SiteSetting::get('google_tag_manager_id', ''));
+        $gtmId = preg_match('/^GTM-[A-Za-z0-9]+$/', $gtmRaw) ? $gtmRaw : '';
+        $fbRaw = trim((string) \App\Models\SiteSetting::get('facebook_pixel_id', ''));
+        $fbPixelId = preg_match('/^\d{5,25}$/', $fbRaw) ? $fbRaw : '';
         $canonical = url()->current();
     @endphp
     <title inertia>{{ $siteTitle }}</title>
