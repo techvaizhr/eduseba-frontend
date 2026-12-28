@@ -14,6 +14,7 @@ Route::post('/zhadmin/logout', [AdminController::class, 'logout'])->name('logout
 Route::middleware(['auth'])->prefix('zhadmin')->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('admin.dashboard');
     Route::post('/settings', [AdminController::class, 'saveSettings'])->name('admin.settings.save');
+    Route::post('/upload-media', [AdminController::class, 'uploadMedia'])->name('admin.upload-media');
     Route::put('/leads/{lead}', [AdminController::class, 'updateLeadStatus'])->name('admin.leads.update');
     Route::delete('/leads/{lead}', [AdminController::class, 'destroyLead'])->name('admin.leads.destroy');
     Route::post('/account', [AdminController::class, 'updateAccount'])->name('admin.account.update');

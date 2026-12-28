@@ -66,17 +66,18 @@ class AdminController extends Controller
 
     public function saveSettings(Request $request)
     {
-        foreach (['brand_logo', 'brand_favicon', 'hero_image'] as $fileKey) {
+        foreach (['brand_logo', 'brand_favicon', 'hero_image', 'main_video_file'] as $fileKey) {
             if ($request->hasFile($fileKey)) {
-                $request->validate([
-                    $fileKey => 'image|mimes:jpg,jpeg,png,webp,svg,ico|max:4096',
-                ]);
+                $rules = $fileKey === 'main_video_file'
+                    ? 'file|mimes:mp4,webm,mov|max:102400'
+                    : 'image|mimes:jpg,jpeg,png,webp,svg,ico|max:4096';
+                $request->validate([$fileKey => $rules]);
                 $path = $request->file($fileKey)->store('edusheba', 'public');
                 SiteSetting::set($fileKey, '/storage/'.$path);
             }
         }
 
-        $ignore = ['_token', 'brand_logo', 'brand_favicon', 'hero_image'];
+        $ignore = ['_token', 'brand_logo', 'brand_favicon', 'hero_image', 'main_video_file'];
         foreach ($request->except($ignore) as $key => $value) {
             if (is_string($key) && preg_match('/^[a-z0-9_]+$/', $key)) {
                 SiteSetting::set($key, $value);
@@ -84,6 +85,20 @@ class AdminController extends Controller
         }
 
         return back()->with('success', 'ল্যান্ডিং পেজের সকল সেটিংস সফলভাবে সংরক্ষণ হয়েছে!');
+    }
+
+    public function uploadMedia(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:jpg,jpeg,png,webp,mp4,webm,mov|max:102400',
+        ]);
+
+        $path = $request->file('file')->store('edusheba', 'public');
+
+        return response()->json([
+            'ok' => true,
+            'url' => '/storage/'.$path,
+        ]);
     }
 
     public function updateLeadStatus(Request $request, Lead $lead)

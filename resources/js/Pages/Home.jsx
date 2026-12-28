@@ -89,6 +89,8 @@ export default function Home({ settings = {} }) {
     const whatsappUrl = `https://wa.me/${whatsappClean}?text=${encodeURIComponent(settings.whatsapp_default_msg || 'Hello EduSheba')}`;
     const phoneHref = `tel:${String(settings.contact_phone || '').replace(/\s+/g, '')}`;
     const youtubeId = extractYoutubeId(settings.youtube_video_url);
+    const mainVideoFile = settings.main_video_file || '';
+    const hasMainVideo = Boolean(youtubeId || mainVideoFile);
     const autoplayParam = settings.video_autoplay === '0' ? '0' : '1';
 
     const stats = safeJson(settings.stats_json, []);
@@ -96,6 +98,7 @@ export default function Home({ settings = {} }) {
     const plans = safeJson(settings.plans_json, []);
     const faqs = safeJson(settings.faqs_json, []);
     const testimonials = safeJson(settings.testimonials_json, []);
+    const extraVideos = safeJson(settings.extra_videos_json, []);
 
     const showcaseTabs = [
         {
@@ -212,10 +215,10 @@ export default function Home({ settings = {} }) {
 
                     <nav className="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-700">
                         {settings.show_features !== '0' && <a href="#features" className="hover:text-indigo-600 transition">{tr('ফিচারসমূহ', 'Features')}</a>}
-                        {youtubeId && settings.show_video !== '0' && <a href="#video-tour" className="hover:text-indigo-600 transition">{tr('ভিডিও ডেমো', 'Video Tour')}</a>}
+                        {hasMainVideo && settings.show_video !== '0' && <a href="#video-tour" className="hover:text-indigo-600 transition">{tr('ভিডিও ডেমো', 'Video Tour')}</a>}
                         {settings.show_pricing !== '0' && <a href="#pricing" className="hover:text-indigo-600 transition">{tr('প্যাকেজ', 'Pricing')}</a>}
+                        {settings.show_testimonials !== '0' && <a href="#reviews" className="hover:text-indigo-600 transition">{tr('রিভিউ', 'Reviews')}</a>}
                         {settings.show_faq !== '0' && <a href="#faq" className="hover:text-indigo-600 transition">{tr('প্রশ্নোত্তর', 'FAQ')}</a>}
-                        {settings.show_contact !== '0' && <a href="#contact" className="hover:text-indigo-600 transition">{tr('যোগাযোগ', 'Contact')}</a>}
                     </nav>
 
                     <div className="flex items-center gap-2">
@@ -381,33 +384,67 @@ export default function Home({ settings = {} }) {
                 </section>
             )}
 
-            {/* Embedded Auto-Play YouTube Video Walkthrough */}
-            {youtubeId && settings.show_video !== '0' && (
-                <section id="video-tour" className="py-12 sm:py-16 container mx-auto px-4 max-w-5xl">
-                    <div className="bg-gradient-to-br from-indigo-50 via-white to-teal-50 rounded-3xl p-5 sm:p-8 border border-indigo-100 shadow-xl space-y-6">
-                        <div className="text-center max-w-2xl mx-auto space-y-2">
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-extrabold text-xs">
-                                <Play className="w-3.5 h-3.5 fill-current" />
-                                <span>{tr('সফটওয়্যার ভিডিও প্রেজেন্টেশন', 'Video Walkthrough')}</span>
-                            </span>
-                            <h2 className="text-xl sm:text-3xl font-black text-slate-900">
-                                {tr(settings.video_title_bn, settings.video_title_en)}
-                            </h2>
-                            <p className="text-xs sm:text-sm text-slate-600">
-                                {tr(settings.video_subtitle_bn, settings.video_subtitle_en)}
-                            </p>
-                        </div>
+            {/* Embedded Auto-Play YouTube OR Uploaded Video Walkthrough + Extra Videos */}
+            {(hasMainVideo || extraVideos.length > 0) && settings.show_video !== '0' && (
+                <section id="video-tour" className="py-12 sm:py-16 container mx-auto px-4 max-w-6xl space-y-8">
+                    {hasMainVideo && (
+                        <div className="bg-gradient-to-br from-indigo-50 via-white to-teal-50 rounded-3xl p-5 sm:p-8 border border-indigo-100 shadow-xl space-y-6">
+                            <div className="text-center max-w-2xl mx-auto space-y-2">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-extrabold text-xs">
+                                    <Play className="w-3.5 h-3.5 fill-current" />
+                                    <span>{tr('সফটওয়্যার ভিডিও প্রেজেন্টেশন (২–৩ মিনিট)', 'Product Overview Video')}</span>
+                                </span>
+                                <h2 className="text-xl sm:text-3xl font-black text-slate-900">
+                                    {tr(settings.video_title_bn, settings.video_title_en)}
+                                </h2>
+                                <p className="text-xs sm:text-sm text-slate-600">
+                                    {tr(settings.video_subtitle_bn, settings.video_subtitle_en)}
+                                </p>
+                            </div>
 
-                        <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-900">
-                            <iframe
-                                className="w-full h-full"
-                                src={`https://www.youtube.com/embed/${youtubeId}?autoplay=${autoplayParam}&mute=1&rel=0&modestbranding=1`}
-                                title={`${brandName} Video Presentation`}
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                allowFullScreen
-                            />
+                            <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-900">
+                                {youtubeId ? (
+                                    <iframe
+                                        className="w-full h-full"
+                                        src={`https://www.youtube.com/embed/${youtubeId}?autoplay=${autoplayParam}&mute=1&rel=0&modestbranding=1`}
+                                        title={`${brandName} Video Presentation`}
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        allowFullScreen
+                                    />
+                                ) : (
+                                    <video
+                                        src={mainVideoFile}
+                                        controls
+                                        autoPlay={autoplayParam === '1'}
+                                        muted={autoplayParam === '1'}
+                                        playsInline
+                                        className="w-full h-full object-cover"
+                                    />
+                                )}
+                            </div>
                         </div>
-                    </div>
+                    )}
+
+                    {extraVideos.length > 0 && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            {extraVideos.map((v, idx) => {
+                                const yt = extractYoutubeId(v.youtube_url);
+                                if (!yt && !v.video_url) return null;
+                                return (
+                                    <div key={idx} className="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-3">
+                                        <div className="aspect-video rounded-2xl overflow-hidden bg-slate-900">
+                                            {yt ? (
+                                                <iframe className="w-full h-full" src={`https://www.youtube.com/embed/${yt}?rel=0`} title={v.title_bn} allowFullScreen />
+                                            ) : (
+                                                <video src={v.video_url} controls className="w-full h-full object-cover" />
+                                            )}
+                                        </div>
+                                        <h3 className="font-extrabold text-sm text-slate-900 px-1">{tr(v.title_bn, v.title_en)}</h3>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    )}
                 </section>
             )}
 
@@ -541,25 +578,84 @@ export default function Home({ settings = {} }) {
                 </section>
             )}
 
-            {/* Testimonials */}
-            {settings.show_testimonials !== '0' && testimonials.length > 0 && (
-                <section className="py-14 container mx-auto px-4 max-w-6xl">
-                    <h2 className="text-2xl sm:text-3xl font-black text-center text-slate-900 mb-8">
-                        {tr('শিক্ষা প্রতিষ্ঠান প্রধানদের মতামত', 'What Institution Leaders Say')}
+            {/* Comparison: Manual vs EduSheba (Convincing Value Prop) */}
+            <section className="py-12 container mx-auto px-4 max-w-6xl">
+                <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
+                    <span className="px-3 py-1 rounded-full bg-amber-50 text-amber-700 font-extrabold text-xs">
+                        {tr('কেন পরিবর্তন জরুরি?', 'Why Upgrade Now?')}
+                    </span>
+                    <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
+                        {tr('আগের ম্যানুয়াল ঝামেলা বনাম EduSheba স্মার্ট সলিউশন', 'Manual Hassle vs EduSheba Smart Automation')}
                     </h2>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="rounded-3xl p-6 bg-rose-50/70 border border-rose-200 space-y-3">
+                        <h3 className="font-extrabold text-base text-rose-900">{tr('পুরনো ম্যানুয়াল পদ্ধতি', 'Old Manual System')}</h3>
+                        <ul className="space-y-2 text-xs text-rose-900/80 font-semibold">
+                            <li>• {tr('ক্লাস রুটিন বানাতে গিয়ে শিক্ষক ও রুমের সময় মিলে যায় (কনফ্লিক্ট)', 'Hours wasted fixing teacher/room conflicts in routines')}</li>
+                            <li>• {tr('কাগজের হাজিরা ও অভিভাবকদের অনুপস্থিতি জানাতে দেরি হওয়া', 'Paper registers & delayed absent alerts to guardians')}</li>
+                            <li>• {tr('ভর্তি ও বেতন আদায়ের হিসাব মেলাতে ভুল ও গরমিল', 'Manual fee ledger mistakes and cash tracking issues')}</li>
+                            <li>• {tr('কম্পিউটার নষ্ট হলে সব ডাটা হারিয়ে যাওয়ার ভয়', 'Risk of losing years of records if a local PC crashes')}</li>
+                        </ul>
+                    </div>
+                    <div className="rounded-3xl p-6 bg-emerald-50/70 border border-emerald-200 space-y-3">
+                        <h3 className="font-extrabold text-base text-emerald-900">{tr(`${brandName} স্মার্ট অটোমেশন`, `${brandName} Smart Automation`)}</h3>
+                        <ul className="space-y-2 text-xs text-emerald-900/90 font-semibold">
+                            <li>✓ {tr('১ ক্লিকেই কনফ্লিক্ট-ফ্রি অটো রুটিন ও টিফিন ব্রেক ম্যানেজমেন্ট', '1-click conflict-free auto routine & tiffin break control')}</li>
+                            <li>✓ {tr('ZKTeco বা সিমুলেটরে পাঞ্চ করলেই অভিভাবকের ফোনে অটো SMS', 'Instant Check-In/Out guardian SMS via ZKTeco or Simulator')}</li>
+                            <li>✓ {tr('bKash, SSLCommerz, shurjoPay-তে অনলাইন ভর্তি ও অটো রসিদ', 'Online admission & fee collection via 5 BD gateways')}</li>
+                            <li>✓ {tr('প্রতিষ্ঠানের আলাদা ডাটাবেজ + Google Drive অটো-ব্যাকআপ', 'Dedicated database + automatic Google Drive backups')}</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            {/* Testimonials (Text + Image + Video Reviews) */}
+            {settings.show_testimonials !== '0' && testimonials.length > 0 && (
+                <section id="reviews" className="py-14 container mx-auto px-4 max-w-6xl">
+                    <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
+                        <span className="px-3 py-1 rounded-full bg-amber-50 text-amber-700 font-extrabold text-xs">
+                            {tr('গ্রাহকদের বাস্তব অভিজ্ঞতা', 'Verified Customer Reviews')}
+                        </span>
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
+                            {tr('আমাদের কাস্টমাররা কী বলছেন?', 'What Our Customers Say')}
+                        </h2>
+                    </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        {testimonials.map((tm, idx) => (
-                            <div key={idx} className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-3">
-                                <div className="flex items-center gap-1 text-amber-400">
-                                    {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
+                        {testimonials.map((tm, idx) => {
+                            const ytRev = extractYoutubeId(tm.youtube_url);
+                            return (
+                                <div key={idx} className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-4">
+                                    {(ytRev || tm.video_url) && (
+                                        <div className="aspect-video rounded-2xl overflow-hidden bg-slate-900">
+                                            {ytRev ? (
+                                                <iframe className="w-full h-full" src={`https://www.youtube.com/embed/${ytRev}?rel=0`} title={tm.name_bn} allowFullScreen />
+                                            ) : (
+                                                <video src={tm.video_url} controls className="w-full h-full object-cover" />
+                                            )}
+                                        </div>
+                                    )}
+                                    {!ytRev && !tm.video_url && tm.image_url && (
+                                        <img src={tm.image_url} alt={tm.name_bn} className="w-full h-48 object-cover rounded-2xl border border-slate-100" />
+                                    )}
+                                    <div className="flex items-center gap-1 text-amber-400">
+                                        {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
+                                    </div>
+                                    {tm.quote_bn && (
+                                        <p className="text-sm text-slate-700 leading-relaxed">“{tr(tm.quote_bn, tm.quote_en)}”</p>
+                                    )}
+                                    <div className="flex items-center gap-3 pt-1">
+                                        {tm.image_url && (ytRev || tm.video_url) && (
+                                            <img src={tm.image_url} alt={tm.name_bn} className="w-10 h-10 rounded-full object-cover border border-slate-200" />
+                                        )}
+                                        <div>
+                                            <p className="font-extrabold text-slate-900 text-sm">{tr(tm.name_bn, tm.name_en)}</p>
+                                            <p className="text-xs text-slate-500">{tr(tm.role_bn, tm.role_en)}</p>
+                                        </div>
+                                    </div>
                                 </div>
-                                <p className="text-sm text-slate-700 leading-relaxed">“{tr(tm.quote_bn, tm.quote_en)}”</p>
-                                <div>
-                                    <p className="font-extrabold text-slate-900 text-sm">{tr(tm.name_bn, tm.name_en)}</p>
-                                    <p className="text-xs text-slate-500">{tr(tm.role_bn, tm.role_en)}</p>
-                                </div>
-                            </div>
-                        ))}
+                            );
+                        })}
                     </div>
                 </section>
             )}
