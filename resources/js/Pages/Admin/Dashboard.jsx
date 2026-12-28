@@ -157,19 +157,27 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
     const labelCls = 'block text-[11px] font-bold text-slate-600 mb-1.5';
 
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col lg:flex-row">
+        <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col lg:flex-row overflow-x-hidden">
             <Head title={`${form.brand_name} — Admin`} />
+
+            {mobileNav && (
+                <div onClick={() => setMobileNav(false)} className="fixed inset-0 z-30 bg-slate-900/50 backdrop-blur-[1px] lg:hidden" />
+            )}
 
             {/* Clean Sidebar */}
             <aside className={`fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200/80 flex flex-col justify-between transition-transform duration-200 ${mobileNav ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
                 <div className="p-5 space-y-6">
                     <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2.5">
-                            <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
-                                <GraduationCap className="w-5 h-5" />
-                            </div>
-                            <div>
-                                <p className="font-black text-sm text-slate-900">{form.brand_name}</p>
+                        <div className="flex items-center gap-2.5 min-w-0">
+                            {settings.brand_logo ? (
+                                <img src={settings.brand_logo} alt={form.brand_name} className="w-9 h-9 rounded-xl object-contain bg-white border border-slate-200 p-0.5 shrink-0" />
+                            ) : (
+                                <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                                    <GraduationCap className="w-5 h-5" />
+                                </div>
+                            )}
+                            <div className="min-w-0">
+                                <p className="font-black text-sm text-slate-900 truncate">{form.brand_name}</p>
                                 <p className="text-[11px] text-slate-400 font-semibold">Admin CMS</p>
                             </div>
                         </div>
@@ -330,8 +338,16 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                 <div><label className={labelCls}>ঠিকানা</label><input type="text" value={form.contact_address_bn} onChange={(e) => setForm({ ...form, contact_address_bn: e.target.value })} className={inputCls} /></div>
                                 <div><label className={labelCls}>প্রাইমারি কালার</label><input type="color" value={form.primary_color} onChange={(e) => setForm({ ...form, primary_color: e.target.value })} className="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl p-1" /></div>
                                 <div><label className={labelCls}>অ্যাক্সেন্ট কালার</label><input type="color" value={form.accent_color} onChange={(e) => setForm({ ...form, accent_color: e.target.value })} className="w-full h-10 bg-slate-50 border border-slate-200 rounded-xl p-1" /></div>
-                                <div><label className={labelCls}>লোগো আপলোড</label><input type="file" accept="image/*" onChange={(e) => setLogoFile(e.target.files?.[0] || null)} className={inputCls} /></div>
-                                <div><label className={labelCls}>ফেভিকন আপলোড</label><input type="file" accept="image/*" onChange={(e) => setFaviconFile(e.target.files?.[0] || null)} className={inputCls} /></div>
+                                <div>
+                                    <label className={labelCls}>লোগো আপলোড</label>
+                                    <input type="file" accept="image/*" onChange={(e) => setLogoFile(e.target.files?.[0] || null)} className={inputCls} />
+                                    {settings.brand_logo && <img src={settings.brand_logo} alt="Logo" className="mt-2 h-10 rounded-lg border border-slate-200 bg-white p-1 object-contain" />}
+                                </div>
+                                <div>
+                                    <label className={labelCls}>ফেভিকন আপলোড</label>
+                                    <input type="file" accept="image/*" onChange={(e) => setFaviconFile(e.target.files?.[0] || null)} className={inputCls} />
+                                    {settings.brand_favicon && <img src={settings.brand_favicon} alt="Favicon" className="mt-2 h-8 w-8 rounded-lg border border-slate-200 bg-white p-0.5 object-contain" />}
+                                </div>
                             </div>
                             <button type="submit" disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold inline-flex items-center gap-2">
                                 <Save className="w-4 h-4" />

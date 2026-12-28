@@ -191,22 +191,22 @@ export default function Home({ settings = {} }) {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-900">
-            <Head title={`${brandName} — ${tr(settings.brand_tagline_bn, settings.brand_tagline_en)}`} />
+        <div className="min-h-screen bg-slate-50 text-slate-900 overflow-x-hidden">
+            <Head title={settings.seo_title || `${brandName} — ${tr(settings.brand_tagline_bn, settings.brand_tagline_en)}`} />
 
             {/* Sticky Navbar — NO Login button */}
             <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-                <div className="container mx-auto px-4 max-w-7xl h-16 flex items-center justify-between gap-3">
-                    <a href="#" className="flex items-center gap-2.5 min-w-0">
+                <div className="container mx-auto px-3 sm:px-4 max-w-7xl h-16 flex items-center justify-between gap-2">
+                    <a href="#" className="flex items-center gap-2 min-w-0">
                         {settings.brand_logo ? (
-                            <img src={settings.brand_logo} alt={brandName} className="w-9 h-9 rounded-xl object-contain bg-white border border-slate-200 p-0.5 shrink-0" />
+                            <img src={settings.brand_logo} alt={brandName} className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-contain bg-white border border-slate-200 p-0.5 shrink-0" />
                         ) : (
-                            <div className="w-9 h-9 rounded-xl text-white flex items-center justify-center shrink-0 shadow-xs" style={{ backgroundColor: primaryColor }}>
-                                <GraduationCap className="w-5 h-5" />
+                            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl text-white flex items-center justify-center shrink-0 shadow-xs" style={{ backgroundColor: primaryColor }}>
+                                <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />
                             </div>
                         )}
                         <div className="min-w-0">
-                            <span className="font-black text-lg tracking-tight text-slate-900 block leading-none">{brandName}</span>
+                            <span className="font-black text-base sm:text-lg tracking-tight text-slate-900 block leading-none truncate">{brandName}</span>
                             <span className="text-[10px] font-bold text-slate-500 hidden sm:block truncate max-w-[220px]">
                                 {tr(settings.brand_tagline_bn, settings.brand_tagline_en)}
                             </span>
@@ -221,13 +221,13 @@ export default function Home({ settings = {} }) {
                         {settings.show_faq !== '0' && <a href="#faq" className="hover:text-indigo-600 transition">{tr('প্রশ্নোত্তর', 'FAQ')}</a>}
                     </nav>
 
-                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <div className="flex items-center gap-1 sm:gap-2 shrink-0">
                         <a
                             href={whatsappUrl}
                             target="_blank"
                             rel="noreferrer"
                             title="WhatsApp"
-                            className="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-xs transition"
+                            className="inline-flex items-center gap-1.5 p-1.5 sm:px-3 sm:py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-xs transition"
                         >
                             <MessageCircle className="w-4 h-4 shrink-0" />
                             <span className="hidden md:inline">WhatsApp</span>
@@ -236,7 +236,7 @@ export default function Home({ settings = {} }) {
                             <a
                                 href={phoneHref}
                                 title={settings.contact_phone}
-                                className="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition"
+                                className="inline-flex items-center gap-1.5 p-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition"
                             >
                                 <Phone className="w-4 h-4 text-indigo-600 shrink-0" />
                                 <span className="hidden md:inline font-mono">{tr('কল:', 'Call:')} {settings.contact_phone}</span>
@@ -245,7 +245,7 @@ export default function Home({ settings = {} }) {
                         <button
                             type="button"
                             onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
-                            className="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition"
+                            className="px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] sm:text-xs font-extrabold text-slate-700 transition"
                         >
                             {lang === 'bn' ? 'EN' : 'বাংলা'}
                         </button>
@@ -261,16 +261,16 @@ export default function Home({ settings = {} }) {
                             href={demoUrl}
                             target={demoUrl.startsWith('http') ? '_blank' : undefined}
                             rel={demoUrl.startsWith('http') ? 'noreferrer' : undefined}
-                            className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-white text-xs font-extrabold shadow-sm hover:opacity-95 transition"
+                            className="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-white text-[11px] sm:text-xs font-extrabold shadow-sm hover:opacity-95 transition whitespace-nowrap"
                             style={{ backgroundColor: primaryColor }}
                         >
                             <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                            <span>{tr(settings.demo_btn_bn || 'লাইভ ডেমো', settings.demo_btn_en || 'Live Demo')}</span>
+                            <span>{tr(settings.demo_btn_bn || 'ডেমো', settings.demo_btn_en || 'Demo')}</span>
                         </a>
                         <button
                             type="button"
                             onClick={() => setMobileMenu(!mobileMenu)}
-                            className="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-700"
+                            className="lg:hidden p-1.5 rounded-xl bg-slate-100 text-slate-700"
                         >
                             {mobileMenu ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                         </button>
@@ -548,7 +548,7 @@ export default function Home({ settings = {} }) {
                                     <div
                                         key={idx}
                                         className={`rounded-3xl p-6 sm:p-7 border flex flex-col justify-between transition ${p.highlighted
-                                            ? 'bg-slate-900 text-white border-indigo-500 shadow-xl scale-[1.02]'
+                                            ? 'bg-slate-900 text-white border-indigo-500 shadow-xl md:scale-[1.02]'
                                             : 'bg-slate-50 text-slate-900 border-slate-200'
                                             }`}
                                     >
@@ -816,7 +816,12 @@ export default function Home({ settings = {} }) {
             {/* Footer — NO Login link */}
             <footer className="bg-slate-950 text-slate-400 py-6 border-t border-slate-800 text-xs">
                 <div className="container mx-auto px-4 max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <p>© {new Date().getFullYear()} {brandName}. {tr(settings.footer_text_bn, settings.footer_text_en)}</p>
+                    <div className="flex items-center gap-2 text-center sm:text-left">
+                        {settings.brand_logo && (
+                            <img src={settings.brand_logo} alt={brandName} className="w-6 h-6 rounded-lg object-contain bg-white p-0.5 shrink-0" />
+                        )}
+                        <p>© {new Date().getFullYear()} {brandName}. {tr(settings.footer_text_bn, settings.footer_text_en)}</p>
+                    </div>
                     <div className="flex items-center gap-4">
                         <a href={demoUrl} target={demoUrl.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="hover:text-white font-bold">
                             {tr('লাইভ ডেমো', 'Live Demo')}
@@ -831,7 +836,7 @@ export default function Home({ settings = {} }) {
             {/* Book Demo Modal */}
             {bookModalOpen && (
                 <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3">
-                    <div className="bg-white text-slate-900 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
+                    <div className="bg-white text-slate-900 rounded-3xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
                         <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                             <div>
                                 <h3 className="font-black text-base text-slate-900">{tr('ডেমো বুক করুন / প্রজেক্ট নিন', 'Book a Demo / Get Started')}</h3>
@@ -882,9 +887,9 @@ export default function Home({ settings = {} }) {
                 target="_blank"
                 rel="noreferrer"
                 title="Chat on WhatsApp"
-                className="fixed bottom-5 right-5 z-50 w-13 h-13 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center transition-transform hover:scale-110"
+                className="fixed bottom-4 right-4 z-40 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center transition-transform hover:scale-110"
             >
-                <MessageCircle className="w-6 h-6" />
+                <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" />
             </a>
         </div>
     );
