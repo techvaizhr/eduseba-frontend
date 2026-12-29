@@ -703,16 +703,16 @@ export default function Home({ settings = {} }) {
                                             <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-white transition" />
                                         </div>
 
-                                        <div className="aspect-video bg-gradient-to-br from-slate-100 to-indigo-50 overflow-hidden relative">
+                                        <div className="bg-slate-100 overflow-hidden relative">
                                             {dm.image_url ? (
                                                 <img
                                                     src={dm.image_url}
                                                     alt={tr(dm.title_bn, dm.title_en)}
                                                     loading="lazy"
-                                                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                                    className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-500"
                                                 />
                                             ) : (
-                                                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center space-y-2 bg-gradient-to-br from-indigo-950 via-slate-900 to-teal-950 text-white">
+                                                <div className="aspect-video w-full flex flex-col items-center justify-center p-6 text-center space-y-2 bg-gradient-to-br from-indigo-950 via-slate-900 to-teal-950 text-white">
                                                     <GraduationCap className="w-10 h-10 text-teal-300" />
                                                     <span className="font-black text-base">{tr(dm.title_bn, dm.title_en)}</span>
                                                     <span className="text-[11px] text-slate-300">{tr('স্ক্রিনশট অ্যাডমিন থেকে যোগ করুন', 'Upload preview in Admin')}</span>
