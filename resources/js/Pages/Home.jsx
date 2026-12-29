@@ -524,8 +524,8 @@ export default function Home({ settings = {} }) {
                             const Icon = ICON_MAP[f.icon] || Sparkles;
                             const grad = FEATURE_GRADIENTS[idx % FEATURE_GRADIENTS.length];
                             return (
-                                <div key={idx} className="group bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 space-y-3">
-                                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform`}>
+                                <div key={idx} className="group bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 space-y-3 text-center">
+                                    <div className={`w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br ${grad} text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform`}>
                                         <Icon className="w-5 h-5" />
                                     </div>
                                     <h3 className="font-extrabold text-base text-slate-900">{tr(f.title_bn, f.title_en)}</h3>
