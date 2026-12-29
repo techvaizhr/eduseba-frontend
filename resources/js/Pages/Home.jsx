@@ -99,6 +99,25 @@ export default function Home({ settings = {} }) {
     const faqs = safeJson(settings.faqs_json, []);
     const testimonials = safeJson(settings.testimonials_json, []);
     const extraVideos = safeJson(settings.extra_videos_json, []);
+    const demos = (() => {
+        const parsed = safeJson(settings.demos_json, []);
+        if (parsed.length > 0) return parsed;
+        if (settings.demo_url && settings.demo_url !== '#contact') {
+            return [{
+                title_bn: 'ডেমো ১ — মডার্ন একাডেমিক থিম',
+                title_en: 'Demo 1 — Modern Academic Theme',
+                tag_bn: 'স্কুল ও কলেজ',
+                tag_en: 'School & College',
+                desc_bn: 'অ্যাডমিন, টিচার, স্টুডেন্ট প্যানেল ও অনলাইন ভর্তি পোর্টালসহ সম্পূর্ণ সিস্টেম।',
+                desc_en: 'Complete system with Admin, Teacher, Student portals & Online Admission.',
+                url: settings.demo_url,
+                image_url: '',
+            }];
+        }
+        return [];
+    })();
+    const hasDemosSection = settings.show_demos !== '0' && demos.length > 0;
+    const demoSectionHref = hasDemosSection ? '#demos' : demoUrl;
 
     const showcaseTabs = [
         {
@@ -227,6 +246,7 @@ export default function Home({ settings = {} }) {
 
                     <nav className="hidden lg:flex items-center gap-4 text-base font-extrabold text-slate-800 whitespace-nowrap">
                         {settings.show_features !== '0' && <a href="#features" className="hover:text-indigo-600 transition">{tr('ফিচারসমূহ', 'Features')}</a>}
+                        {hasDemosSection && <a href="#demos" className="hover:text-indigo-600 transition">{tr('ডেমো', 'Demos')}</a>}
                         {hasMainVideo && settings.show_video !== '0' && <a href="#video-tour" className="hover:text-indigo-600 transition">{tr('ভিডিও ডেমো', 'Video Tour')}</a>}
                         {settings.show_pricing !== '0' && <a href="#pricing" className="hover:text-indigo-600 transition">{tr('প্যাকেজ', 'Pricing')}</a>}
                         {settings.show_testimonials !== '0' && <a href="#reviews" className="hover:text-indigo-600 transition">{tr('রিভিউ', 'Reviews')}</a>}
@@ -270,9 +290,9 @@ export default function Home({ settings = {} }) {
                             <span>{tr('বুক ডেমো', 'Book Demo')}</span>
                         </button>
                         <a
-                            href={demoUrl}
-                            target={demoUrl.startsWith('http') ? '_blank' : undefined}
-                            rel={demoUrl.startsWith('http') ? 'noreferrer' : undefined}
+                            href={demoSectionHref}
+                            target={!hasDemosSection && demoSectionHref.startsWith('http') ? '_blank' : undefined}
+                            rel={!hasDemosSection && demoSectionHref.startsWith('http') ? 'noreferrer' : undefined}
                             className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-white text-[13px] font-extrabold shadow-sm hover:opacity-95 transition whitespace-nowrap"
                             style={{ backgroundColor: primaryColor }}
                         >
@@ -292,6 +312,7 @@ export default function Home({ settings = {} }) {
                 {mobileMenu && (
                     <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-bold text-slate-700">
                         {settings.show_features !== '0' && <a href="#features" onClick={() => setMobileMenu(false)} className="block py-1.5">{tr('ফিচারসমূহ', 'Features')}</a>}
+                        {hasDemosSection && <a href="#demos" onClick={() => setMobileMenu(false)} className="block py-1.5">{tr('ডেমো', 'Demos')}</a>}
                         {youtubeId && settings.show_video !== '0' && <a href="#video-tour" onClick={() => setMobileMenu(false)} className="block py-1.5">{tr('ভিডিও ডেমো', 'Video Tour')}</a>}
                         {settings.show_pricing !== '0' && <a href="#pricing" onClick={() => setMobileMenu(false)} className="block py-1.5">{tr('প্যাকেজ', 'Pricing')}</a>}
                         {settings.show_faq !== '0' && <a href="#faq" onClick={() => setMobileMenu(false)} className="block py-1.5">{tr('প্রশ্নোত্তর', 'FAQ')}</a>}
@@ -321,9 +342,9 @@ export default function Home({ settings = {} }) {
 
                         <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
                             <a
-                                href={demoUrl}
-                                target={demoUrl.startsWith('http') ? '_blank' : undefined}
-                                rel={demoUrl.startsWith('http') ? 'noreferrer' : undefined}
+                                href={demoSectionHref}
+                                target={!hasDemosSection && demoSectionHref.startsWith('http') ? '_blank' : undefined}
+                                rel={!hasDemosSection && demoSectionHref.startsWith('http') ? 'noreferrer' : undefined}
                                 className="px-6 py-3.5 rounded-2xl text-white font-extrabold text-sm shadow-lg shadow-indigo-950/50 flex items-center gap-2 hover:scale-[1.03] transition"
                                 style={{ backgroundColor: primaryColor }}
                             >
@@ -397,6 +418,92 @@ export default function Home({ settings = {} }) {
                     </div>
                 </div>
             </section>
+
+            {/* Live Demo Showcase Section */}
+            {hasDemosSection && (
+                <section id="demos" className="py-14 sm:py-20 bg-slate-100/70 border-y border-slate-200/70">
+                    <div className="container mx-auto px-4 max-w-7xl">
+                        <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+                            <span className="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-xs">
+                                {tr('লাইভ ডেমো ও থিম গ্যালারি', 'Live Demos & Theme Gallery')}
+                            </span>
+                            <h2 className="text-2xl sm:text-4xl font-black text-slate-900">
+                                {tr('আপনার পছন্দের থিম ও ডেমো ঘুরে দেখুন', 'Explore Our Live Themes & Demos')}
+                            </h2>
+                            <p className="text-xs sm:text-sm text-slate-500">
+                                {tr('প্রতিটি ডেমোতে ক্লিক করে সরাসরি অ্যাডমিন, টিচার ও স্টুডেন্ট প্যানেল পরীক্ষা করে দেখতে পারবেন।', 'Click any demo below to explore the live Admin, Teacher & Student portals.')}
+                            </p>
+                        </div>
+
+                        <div className={`grid gap-6 ${demos.length === 1 ? 'max-w-xl mx-auto grid-cols-1' : demos.length === 2 ? 'max-w-4xl mx-auto grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}`}>
+                            {demos.map((dm, idx) => {
+                                const href = dm.url || '#contact';
+                                const isExternal = href.startsWith('http');
+                                return (
+                                    <a
+                                        key={idx}
+                                        href={href}
+                                        target={isExternal ? '_blank' : undefined}
+                                        rel={isExternal ? 'noreferrer' : undefined}
+                                        className="group bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col"
+                                    >
+                                        <div className="bg-slate-900 px-3.5 py-2 flex items-center justify-between border-b border-slate-800">
+                                            <div className="flex items-center gap-1.5">
+                                                <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+                                                <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                                            </div>
+                                            <span className="text-[10px] font-mono text-slate-400 truncate max-w-[200px]">
+                                                {dm.url ? dm.url.replace(/^https?:\/\//, '') : 'demo.eduseba.site'}
+                                            </span>
+                                            <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-white transition" />
+                                        </div>
+
+                                        <div className="aspect-video bg-gradient-to-br from-slate-100 to-indigo-50 overflow-hidden relative">
+                                            {dm.image_url ? (
+                                                <img
+                                                    src={dm.image_url}
+                                                    alt={tr(dm.title_bn, dm.title_en)}
+                                                    loading="lazy"
+                                                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                                />
+                                            ) : (
+                                                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center space-y-2 bg-gradient-to-br from-indigo-950 via-slate-900 to-teal-950 text-white">
+                                                    <GraduationCap className="w-10 h-10 text-teal-300" />
+                                                    <span className="font-black text-base">{tr(dm.title_bn, dm.title_en)}</span>
+                                                    <span className="text-[11px] text-slate-300">{tr('স্ক্রিনশট অ্যাডমিন থেকে যোগ করুন', 'Upload preview in Admin')}</span>
+                                                </div>
+                                            )}
+                                            {(dm.tag_bn || dm.tag_en) && (
+                                                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-extrabold">
+                                                    {tr(dm.tag_bn, dm.tag_en)}
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+                                            <div>
+                                                <h3 className="font-extrabold text-base text-slate-900 group-hover:text-indigo-600 transition">
+                                                    {tr(dm.title_bn, dm.title_en)}
+                                                </h3>
+                                                {(dm.desc_bn || dm.desc_en) && (
+                                                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                                                        {tr(dm.desc_bn, dm.desc_en)}
+                                                    </p>
+                                                )}
+                                            </div>
+                                            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold" style={{ color: primaryColor }}>
+                                                <span>{tr('লাইভ ডেমো দেখুন', 'Open Live Demo')}</span>
+                                                <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                                            </div>
+                                        </div>
+                                    </a>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </section>
+            )}
 
             {/* Stats Strip */}
             {stats.length > 0 && (
@@ -540,6 +647,92 @@ export default function Home({ settings = {} }) {
                 </div>
             </section>
 
+            {/* Live Demo Showcase Section */}
+            {hasDemosSection && (
+                <section id="demos" className="py-14 sm:py-20 bg-slate-100/70 border-y border-slate-200/70">
+                    <div className="container mx-auto px-4 max-w-7xl">
+                        <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+                            <span className="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-xs">
+                                {tr('লাইভ ডেমো ও থিম গ্যালারি', 'Live Demos & Theme Gallery')}
+                            </span>
+                            <h2 className="text-2xl sm:text-4xl font-black text-slate-900">
+                                {tr('আপনার পছন্দের থিম ও ডেমো ঘুরে দেখুন', 'Explore Our Live Themes & Demos')}
+                            </h2>
+                            <p className="text-xs sm:text-sm text-slate-500">
+                                {tr('প্রতিটি ডেমোতে ক্লিক করে সরাসরি অ্যাডমিন, টিচার ও স্টুডেন্ট প্যানেল পরীক্ষা করে দেখতে পারবেন।', 'Click any demo below to explore the live Admin, Teacher & Student portals.')}
+                            </p>
+                        </div>
+
+                        <div className={`grid gap-6 ${demos.length === 1 ? 'max-w-xl mx-auto grid-cols-1' : demos.length === 2 ? 'max-w-4xl mx-auto grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}`}>
+                            {demos.map((dm, idx) => {
+                                const href = dm.url || '#contact';
+                                const isExternal = href.startsWith('http');
+                                return (
+                                    <a
+                                        key={idx}
+                                        href={href}
+                                        target={isExternal ? '_blank' : undefined}
+                                        rel={isExternal ? 'noreferrer' : undefined}
+                                        className="group bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col"
+                                    >
+                                        <div className="bg-slate-900 px-3.5 py-2 flex items-center justify-between border-b border-slate-800">
+                                            <div className="flex items-center gap-1.5">
+                                                <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+                                                <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                                            </div>
+                                            <span className="text-[10px] font-mono text-slate-400 truncate max-w-[200px]">
+                                                {dm.url ? dm.url.replace(/^https?:\/\//, '') : 'demo.eduseba.site'}
+                                            </span>
+                                            <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-white transition" />
+                                        </div>
+
+                                        <div className="aspect-video bg-gradient-to-br from-slate-100 to-indigo-50 overflow-hidden relative">
+                                            {dm.image_url ? (
+                                                <img
+                                                    src={dm.image_url}
+                                                    alt={tr(dm.title_bn, dm.title_en)}
+                                                    loading="lazy"
+                                                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                                />
+                                            ) : (
+                                                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center space-y-2 bg-gradient-to-br from-indigo-950 via-slate-900 to-teal-950 text-white">
+                                                    <GraduationCap className="w-10 h-10 text-teal-300" />
+                                                    <span className="font-black text-base">{tr(dm.title_bn, dm.title_en)}</span>
+                                                    <span className="text-[11px] text-slate-300">{tr('স্ক্রিনশট অ্যাডমিন থেকে যোগ করুন', 'Upload preview in Admin')}</span>
+                                                </div>
+                                            )}
+                                            {(dm.tag_bn || dm.tag_en) && (
+                                                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-extrabold">
+                                                    {tr(dm.tag_bn, dm.tag_en)}
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+                                            <div>
+                                                <h3 className="font-extrabold text-base text-slate-900 group-hover:text-indigo-600 transition">
+                                                    {tr(dm.title_bn, dm.title_en)}
+                                                </h3>
+                                                {(dm.desc_bn || dm.desc_en) && (
+                                                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                                                        {tr(dm.desc_bn, dm.desc_en)}
+                                                    </p>
+                                                )}
+                                            </div>
+                                            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold" style={{ color: primaryColor }}>
+                                                <span>{tr('লাইভ ডেমো দেখুন', 'Open Live Demo')}</span>
+                                                <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                                            </div>
+                                        </div>
+                                    </a>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </section>
+            )}
+
             {/* Pricing Section */}
             {settings.show_pricing !== '0' && plans.length > 0 && (
                 <section id="pricing" className="py-14 sm:py-20 bg-white border-b border-slate-200/80">
@@ -638,6 +831,92 @@ export default function Home({ settings = {} }) {
                     </div>
                 </div>
             </section>
+
+            {/* Live Demo Showcase Section */}
+            {hasDemosSection && (
+                <section id="demos" className="py-14 sm:py-20 bg-slate-100/70 border-y border-slate-200/70">
+                    <div className="container mx-auto px-4 max-w-7xl">
+                        <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+                            <span className="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-xs">
+                                {tr('লাইভ ডেমো ও থিম গ্যালারি', 'Live Demos & Theme Gallery')}
+                            </span>
+                            <h2 className="text-2xl sm:text-4xl font-black text-slate-900">
+                                {tr('আপনার পছন্দের থিম ও ডেমো ঘুরে দেখুন', 'Explore Our Live Themes & Demos')}
+                            </h2>
+                            <p className="text-xs sm:text-sm text-slate-500">
+                                {tr('প্রতিটি ডেমোতে ক্লিক করে সরাসরি অ্যাডমিন, টিচার ও স্টুডেন্ট প্যানেল পরীক্ষা করে দেখতে পারবেন।', 'Click any demo below to explore the live Admin, Teacher & Student portals.')}
+                            </p>
+                        </div>
+
+                        <div className={`grid gap-6 ${demos.length === 1 ? 'max-w-xl mx-auto grid-cols-1' : demos.length === 2 ? 'max-w-4xl mx-auto grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}`}>
+                            {demos.map((dm, idx) => {
+                                const href = dm.url || '#contact';
+                                const isExternal = href.startsWith('http');
+                                return (
+                                    <a
+                                        key={idx}
+                                        href={href}
+                                        target={isExternal ? '_blank' : undefined}
+                                        rel={isExternal ? 'noreferrer' : undefined}
+                                        className="group bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col"
+                                    >
+                                        <div className="bg-slate-900 px-3.5 py-2 flex items-center justify-between border-b border-slate-800">
+                                            <div className="flex items-center gap-1.5">
+                                                <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+                                                <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                                            </div>
+                                            <span className="text-[10px] font-mono text-slate-400 truncate max-w-[200px]">
+                                                {dm.url ? dm.url.replace(/^https?:\/\//, '') : 'demo.eduseba.site'}
+                                            </span>
+                                            <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-white transition" />
+                                        </div>
+
+                                        <div className="aspect-video bg-gradient-to-br from-slate-100 to-indigo-50 overflow-hidden relative">
+                                            {dm.image_url ? (
+                                                <img
+                                                    src={dm.image_url}
+                                                    alt={tr(dm.title_bn, dm.title_en)}
+                                                    loading="lazy"
+                                                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                                />
+                                            ) : (
+                                                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center space-y-2 bg-gradient-to-br from-indigo-950 via-slate-900 to-teal-950 text-white">
+                                                    <GraduationCap className="w-10 h-10 text-teal-300" />
+                                                    <span className="font-black text-base">{tr(dm.title_bn, dm.title_en)}</span>
+                                                    <span className="text-[11px] text-slate-300">{tr('স্ক্রিনশট অ্যাডমিন থেকে যোগ করুন', 'Upload preview in Admin')}</span>
+                                                </div>
+                                            )}
+                                            {(dm.tag_bn || dm.tag_en) && (
+                                                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-extrabold">
+                                                    {tr(dm.tag_bn, dm.tag_en)}
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+                                            <div>
+                                                <h3 className="font-extrabold text-base text-slate-900 group-hover:text-indigo-600 transition">
+                                                    {tr(dm.title_bn, dm.title_en)}
+                                                </h3>
+                                                {(dm.desc_bn || dm.desc_en) && (
+                                                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                                                        {tr(dm.desc_bn, dm.desc_en)}
+                                                    </p>
+                                                )}
+                                            </div>
+                                            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold" style={{ color: primaryColor }}>
+                                                <span>{tr('লাইভ ডেমো দেখুন', 'Open Live Demo')}</span>
+                                                <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                                            </div>
+                                        </div>
+                                    </a>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </section>
+            )}
 
             {/* Testimonials (Text + Image + Video Reviews) */}
             {settings.show_testimonials !== '0' && testimonials.length > 0 && (
@@ -843,7 +1122,7 @@ export default function Home({ settings = {} }) {
                         <p>© {new Date().getFullYear()} {brandName}. {tr(settings.footer_text_bn, settings.footer_text_en)}</p>
                     </div>
                     <div className="flex items-center gap-4">
-                        <a href={demoUrl} target={demoUrl.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="hover:text-white font-bold">
+                        <a href={demoSectionHref} target={!hasDemosSection && demoSectionHref.startsWith('http') ? '_blank' : undefined} rel={!hasDemosSection && demoSectionHref.startsWith('http') ? 'noreferrer' : undefined} className="hover:text-white font-bold">
                             {tr('ডেমো দেখুন', 'View Demo')}
                         </a>
                         <button type="button" onClick={() => openBooking()} className="hover:text-white font-bold">

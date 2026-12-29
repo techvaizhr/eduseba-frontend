@@ -76,6 +76,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
         google_verification_filename: settings.google_verification_filename || '',
         facebook_pixel_id: settings.facebook_pixel_id || '',
         show_features: settings.show_features ?? '1',
+        show_demos: settings.show_demos ?? '1',
         show_pricing: settings.show_pricing ?? '1',
         show_testimonials: settings.show_testimonials ?? '1',
         show_faq: settings.show_faq ?? '1',
@@ -92,6 +93,23 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
     const [faqsList, setFaqsList] = useState(() => safeJson(settings.faqs_json, []));
     const [testimonialsList, setTestimonialsList] = useState(() => safeJson(settings.testimonials_json, []));
     const [extraVideos, setExtraVideos] = useState(() => safeJson(settings.extra_videos_json, []));
+    const [demosList, setDemosList] = useState(() => {
+        const parsed = safeJson(settings.demos_json, []);
+        if (parsed.length > 0) return parsed;
+        if (settings.demo_url && settings.demo_url !== '#contact') {
+            return [{
+                title_bn: 'ডেমো ১ — মডার্ন একাডেমিক থিম',
+                title_en: 'Demo 1 — Modern Academic Theme',
+                tag_bn: 'স্কুল ও কলেজ',
+                tag_en: 'School & College',
+                desc_bn: 'অ্যাডমিন, টিচার, স্টুডেন্ট প্যানেল ও অনলাইন ভর্তি পোর্টালসহ সম্পূর্ণ সিস্টেম।',
+                desc_en: 'Complete system with Admin, Teacher, Student portals & Online Admission.',
+                url: settings.demo_url,
+                image_url: '',
+            }];
+        }
+        return [];
+    });
     const [statsList] = useState(() => safeJson(settings.stats_json, []));
 
     const [accountForm, setAccountForm] = useState({
@@ -130,6 +148,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
             faqs_json: JSON.stringify(faqsList),
             testimonials_json: JSON.stringify(testimonialsList),
             extra_videos_json: JSON.stringify(extraVideos),
+            demos_json: JSON.stringify(demosList),
         };
         if (logoFile) payload.brand_logo = logoFile;
         if (faviconFile) payload.brand_favicon = faviconFile;
@@ -147,6 +166,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
         { id: 'leads', label: 'লিড ও বুকিং', badge: stats.new_leads || 0, icon: MessageSquare },
         { id: 'brand', label: 'ব্র্যান্ড ও যোগাযোগ', icon: Settings },
         { id: 'hero', label: 'হিরো ও ভিডিও', icon: Video },
+        { id: 'demos', label: 'ডেমো গ্যালারি', icon: ExternalLink },
         { id: 'features', label: 'ফিচার ও প্যাকেজ', icon: CreditCard },
         { id: 'reviews', label: 'রিভিউ ও FAQ', icon: Sparkles },
         { id: 'seo', label: 'SEO ও Google', icon: Globe },
@@ -329,7 +349,13 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div><label className={labelCls}>ব্র্যান্ড নাম</label><input type="text" value={form.brand_name} onChange={(e) => setForm({ ...form, brand_name: e.target.value })} className={inputCls} /></div>
-                                <div><label className={labelCls}>কাস্টম ডেমো লিংক (সাবডোমেইন URL)</label><input type="text" value={form.demo_url} onChange={(e) => setForm({ ...form, demo_url: e.target.value })} placeholder="https://demo.edusheba.com" className={`${inputCls} font-mono`} /></div>
+                                <div>
+                                    <label className={labelCls}>লাইভ ডেমো গ্যালারি</label>
+                                    <button type="button" onClick={() => setTab('demos')} className="w-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 rounded-xl px-3.5 py-2.5 text-xs font-extrabold text-left flex items-center justify-between transition">
+                                        <span>একাধিক ডেমো ও স্ক্রিনশট ম্যানেজ করুন ({demosList.length}টি)</span>
+                                        <ExternalLink className="w-4 h-4 shrink-0" />
+                                    </button>
+                                </div>
                                 <div><label className={labelCls}>ট্যাগলাইন (বাংলা)</label><input type="text" value={form.brand_tagline_bn} onChange={(e) => setForm({ ...form, brand_tagline_bn: e.target.value })} className={inputCls} /></div>
                                 <div><label className={labelCls}>Tagline (English)</label><input type="text" value={form.brand_tagline_en} onChange={(e) => setForm({ ...form, brand_tagline_en: e.target.value })} className={inputCls} /></div>
                                 <div><label className={labelCls}>WhatsApp নম্বর (880 সহ)</label><input type="text" value={form.whatsapp_number} onChange={(e) => setForm({ ...form, whatsapp_number: e.target.value })} className={`${inputCls} font-mono`} /></div>
@@ -469,6 +495,121 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                     <Save className="w-4 h-4" /><span>{saving ? 'সেভ হচ্ছে...' : 'সংরক্ষণ করুন'}</span>
                                 </button>
                             </div>
+                        </div>
+                    )}
+
+                    {/* TAB 4: DEMO GALLERY */}
+                    {tab === 'demos' && (
+                        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 space-y-5">
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <h2 className="font-extrabold text-base text-slate-900">লাইভ ডেমো গ্যালারি ({demosList.length}টি)</h2>
+                                    <p className="text-xs text-slate-500 mt-0.5">প্রতিটি থিমের হোমপেজ স্ক্রিনশট, নাম এবং লাইভ ডেমো লিংক যুক্ত করুন। হেডার/হিরোর "ডেমো দেখুন" বাটনে ক্লিক করলে ভিজিটর এই সেকশনে আসবে।</p>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <select value={form.show_demos} onChange={(e) => setForm({ ...form, show_demos: e.target.value })} className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+                                        <option value="1">সেকশন দেখান</option>
+                                        <option value="0">লুকিয়ে রাখুন</option>
+                                    </select>
+                                    <button
+                                        type="button"
+                                        onClick={() => setDemosList([...demosList, {
+                                            title_bn: `ডেমো ${demosList.length + 1} — নতুন থিম`,
+                                            title_en: `Demo ${demosList.length + 1} — New Theme`,
+                                            tag_bn: 'স্কুল / মাদ্রাসা',
+                                            tag_en: 'School / Madrasa',
+                                            desc_bn: '',
+                                            desc_en: '',
+                                            url: '',
+                                            image_url: '',
+                                        }])}
+                                        className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 transition"
+                                    >
+                                        <Plus className="w-4 h-4" /><span>নতুন ডেমো যোগ</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            {demosList.length === 0 ? (
+                                <div className="p-8 rounded-2xl border border-dashed border-slate-300 text-center text-xs text-slate-500">
+                                    এখনো কোনো ডেমো যুক্ত করা হয়নি। উপরে "নতুন ডেমো যোগ" বাটনে ক্লিক করে ডেমো ও স্ক্রিনশট যুক্ত করুন।
+                                </div>
+                            ) : (
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    {demosList.map((dm, idx) => (
+                                        <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3 text-xs">
+                                            <div className="flex items-center justify-between">
+                                                <span className="font-extrabold text-indigo-700">ডেমো #{idx + 1}</span>
+                                                <button type="button" onClick={() => setDemosList(demosList.filter((_, i) => i !== idx))} className="p-1 text-rose-500 hover:bg-rose-50 rounded-lg">
+                                                    <Trash2 className="w-4 h-4" />
+                                                </button>
+                                            </div>
+
+                                            <div className="grid grid-cols-2 gap-2">
+                                                <div>
+                                                    <label className="text-[10px] font-bold text-slate-500 block mb-1">ডেমোর নাম (বাংলা)</label>
+                                                    <input type="text" value={dm.title_bn || ''} onChange={(e) => { const n = [...demosList]; n[idx].title_bn = e.target.value; setDemosList(n); }} placeholder="ডেমো ১ — মডার্ন থিম" className={inputCls} />
+                                                </div>
+                                                <div>
+                                                    <label className="text-[10px] font-bold text-slate-500 block mb-1">Demo Title (English)</label>
+                                                    <input type="text" value={dm.title_en || ''} onChange={(e) => { const n = [...demosList]; n[idx].title_en = e.target.value; setDemosList(n); }} placeholder="Demo 1 — Modern Theme" className={inputCls} />
+                                                </div>
+                                            </div>
+
+                                            <div className="grid grid-cols-2 gap-2">
+                                                <div>
+                                                    <label className="text-[10px] font-bold text-slate-500 block mb-1">ট্যাগ / ক্যাটাগরি (বাংলা)</label>
+                                                    <input type="text" value={dm.tag_bn || ''} onChange={(e) => { const n = [...demosList]; n[idx].tag_bn = e.target.value; setDemosList(n); }} placeholder="স্কুল ও কলেজ" className={inputCls} />
+                                                </div>
+                                                <div>
+                                                    <label className="text-[10px] font-bold text-slate-500 block mb-1">Tag (English)</label>
+                                                    <input type="text" value={dm.tag_en || ''} onChange={(e) => { const n = [...demosList]; n[idx].tag_en = e.target.value; setDemosList(n); }} placeholder="School & College" className={inputCls} />
+                                                </div>
+                                            </div>
+
+                                            <div>
+                                                <label className="text-[10px] font-bold text-slate-500 block mb-1">লাইভ ডেমো URL *</label>
+                                                <input type="url" value={dm.url || ''} onChange={(e) => { const n = [...demosList]; n[idx].url = e.target.value; setDemosList(n); }} placeholder="https://demo1.eduseba.site" className={`${inputCls} font-mono`} />
+                                            </div>
+
+                                            <div className="grid grid-cols-2 gap-2">
+                                                <div>
+                                                    <label className="text-[10px] font-bold text-slate-500 block mb-1">সংক্ষিপ্ত বিবরণ (বাংলা)</label>
+                                                    <input type="text" value={dm.desc_bn || ''} onChange={(e) => { const n = [...demosList]; n[idx].desc_bn = e.target.value; setDemosList(n); }} placeholder="মডার্ন ডিজাইন ও সব মডিউলসহ" className={inputCls} />
+                                                </div>
+                                                <div>
+                                                    <label className="text-[10px] font-bold text-slate-500 block mb-1">Short Description (EN)</label>
+                                                    <input type="text" value={dm.desc_en || ''} onChange={(e) => { const n = [...demosList]; n[idx].desc_en = e.target.value; setDemosList(n); }} placeholder="Modern theme with all modules" className={inputCls} />
+                                                </div>
+                                            </div>
+
+                                            <div>
+                                                <label className="text-[10px] font-bold text-slate-500 block mb-1">হোমপেজ স্ক্রিনশট / ব্যানার ইমেজ (প্রস্তাবিত 16:9)</label>
+                                                <input
+                                                    type="file"
+                                                    accept="image/*"
+                                                    onChange={(e) => uploadMediaFile(e.target.files?.[0], `demo_img_${idx}`, (url) => {
+                                                        const n = [...demosList];
+                                                        n[idx].image_url = url;
+                                                        setDemosList(n);
+                                                    })}
+                                                    className={inputCls}
+                                                />
+                                                {uploadingIdx === `demo_img_${idx}` && <span className="text-indigo-600 font-bold block mt-1">ইমেজ আপলোড হচ্ছে...</span>}
+                                                {dm.image_url && (
+                                                    <div className="mt-2 relative rounded-xl overflow-hidden border border-slate-200 bg-white aspect-video">
+                                                        <img src={dm.image_url} alt={dm.title_bn || 'Demo preview'} className="w-full h-full object-cover object-top" />
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            <button type="button" onClick={saveAllSettings} disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold inline-flex items-center gap-2">
+                                <Save className="w-4 h-4" /><span>{saving ? 'সেভ হচ্ছে...' : 'সংরক্ষণ করুন'}</span>
+                            </button>
                         </div>
                     )}
 
