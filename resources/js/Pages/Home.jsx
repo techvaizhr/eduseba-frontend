@@ -538,26 +538,26 @@ export default function Home({ settings = {} }) {
             )}
 
             {/* 3-Step Onboarding Banner */}
-            <section className="py-12 bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 text-white">
+            <section className="py-12 sm:py-14 bg-gradient-to-r from-indigo-700 via-violet-700 to-teal-700 text-white">
                 <div className="container mx-auto px-4 max-w-6xl">
                     <div className="text-center mb-8">
                         <h2 className="text-xl sm:text-3xl font-black">{tr('মাত্র ৩টি ধাপে আপনার প্রতিষ্ঠান ডিজিটাল করুন', 'Go Digital in Just 3 Simple Steps')}</h2>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-center">
                         {[
-                            { icon: Zap, step: '01', t: tr('ডেমো দেখুন ও বুক করুন', 'View & Book Demo'), d: tr('লাইভ ডেমো দেখে অথবা ফর্ম পূরণ করে আপনার চাহিদা জানান।', 'Explore the live demo or submit your institution details.') },
-                            { icon: Users, step: '02', t: tr('আলাদা ডাটাবেজ ও সেটআপ', 'Dedicated Setup'), d: tr('আপনার প্রতিষ্ঠানের ডোমেইন ও আলাদা ডাটাবেজে সিস্টেম সেটআপ হবে।', 'We deploy on your domain with a dedicated isolated database.') },
-                            { icon: Rocket, step: '03', t: tr('২৪ ঘণ্টায় লাইভ চালু', 'Launch in 24 Hours'), d: tr('স্টাফ ট্রেনিং ও ২৪/৭ সাপোর্টসহ সাথে সাথেই ব্যবহার শুরু করুন।', 'Start operating immediately with training & 24/7 support.') },
+                            { icon: Zap, step: '01', grad: 'from-indigo-600 to-violet-600', badge: 'bg-indigo-50 text-indigo-700', t: tr('ডেমো দেখুন ও বুক করুন', 'View & Book Demo'), d: tr('লাইভ ডেমো দেখে অথবা ফর্ম পূরণ করে আপনার চাহিদা জানান।', 'Explore the live demo or submit your institution details.') },
+                            { icon: Users, step: '02', grad: 'from-violet-600 to-fuchsia-600', badge: 'bg-violet-50 text-violet-700', t: tr('আলাদা ডাটাবেজ ও সেটআপ', 'Dedicated Setup'), d: tr('আপনার প্রতিষ্ঠানের ডোমেইন ও আলাদা ডাটাবেজে সিস্টেম সেটআপ হবে।', 'We deploy on your domain with a dedicated isolated database.') },
+                            { icon: Rocket, step: '03', grad: 'from-teal-500 to-emerald-600', badge: 'bg-teal-50 text-teal-700', t: tr('২৪ ঘণ্টায় লাইভ চালু', 'Launch in 24 Hours'), d: tr('স্টাফ ট্রেনিং ও ২৪/৭ সাপোর্টসহ সাথে সাথেই ব্যবহার শুরু করুন।', 'Start operating immediately with training & 24/7 support.') },
                         ].map((st, idx) => {
                             const Icon = st.icon;
                             return (
-                                <div key={idx} className="bg-white/10 backdrop-blur-xs border border-white/20 rounded-3xl p-6 space-y-2.5">
-                                    <div className="w-11 h-11 mx-auto rounded-2xl bg-white/20 flex items-center justify-center font-black">
+                                <div key={idx} className="bg-white text-slate-900 rounded-3xl p-6 shadow-xl border border-white/90 space-y-3 hover:-translate-y-1 transition-transform duration-300">
+                                    <div className={`w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br ${st.grad} text-white flex items-center justify-center shadow-md`}>
                                         <Icon className="w-5 h-5" />
                                     </div>
-                                    <span className="text-[11px] font-mono font-bold text-amber-300">STEP {st.step}</span>
-                                    <h3 className="text-base font-extrabold">{st.t}</h3>
-                                    <p className="text-xs text-white/85">{st.d}</p>
+                                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-extrabold ${st.badge}`}>STEP {st.step}</span>
+                                    <h3 className="text-base font-extrabold text-slate-900">{st.t}</h3>
+                                    <p className="text-xs text-slate-600 leading-relaxed">{st.d}</p>
                                 </div>
                             );
                         })}
