@@ -227,7 +227,11 @@ export default function Home({ settings = {} }) {
                             <img
                                 src={settings.brand_logo}
                                 alt={brandName}
-                                className="h-11 sm:h-13 w-auto max-w-[170px] sm:max-w-[230px] object-contain"
+                                width={200}
+                                height={48}
+                                fetchPriority="high"
+                                decoding="sync"
+                                className="h-11 sm:h-12 w-[150px] sm:w-[200px] object-contain object-left"
                             />
                         ) : (
                             <>
@@ -321,11 +325,11 @@ export default function Home({ settings = {} }) {
                 )}
             </header>
 
-            {/* Colorful Animated Hero Section */}
+            {/* Colorful Hero Section — zero layout shift, GPU-composited */}
             <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950 text-white py-14 sm:py-20">
-                {/* Ambient Glowing Blobs */}
-                <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-indigo-500/25 blur-3xl animate-pulse" />
-                <div className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-teal-400/20 blur-3xl animate-pulse" />
+                {/* Ambient Glowing Blobs (static GPU layer for zero paint jitter) */}
+                <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-indigo-500/20 blur-3xl transform-gpu" />
+                <div className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-teal-400/15 blur-3xl transform-gpu" />
 
                 <div className="container mx-auto px-4 max-w-7xl relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                     <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
@@ -345,7 +349,7 @@ export default function Home({ settings = {} }) {
                                 href={demoSectionHref}
                                 target={!hasDemosSection && demoSectionHref.startsWith('http') ? '_blank' : undefined}
                                 rel={!hasDemosSection && demoSectionHref.startsWith('http') ? 'noreferrer' : undefined}
-                                className="px-6 py-3.5 rounded-2xl text-white font-extrabold text-sm shadow-lg shadow-indigo-950/50 flex items-center gap-2 hover:scale-[1.03] transition"
+                                className="px-6 py-3.5 rounded-2xl text-white font-extrabold text-sm shadow-lg shadow-indigo-950/50 flex items-center gap-2 hover:opacity-95 transition-opacity"
                                 style={{ backgroundColor: primaryColor }}
                             >
                                 <ExternalLink className="w-4 h-4" />
@@ -354,7 +358,7 @@ export default function Home({ settings = {} }) {
                             <button
                                 type="button"
                                 onClick={() => openBooking()}
-                                className="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-extrabold text-sm shadow-lg flex items-center gap-2 hover:scale-[1.03] transition"
+                                className="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-extrabold text-sm shadow-lg flex items-center gap-2 transition"
                             >
                                 <Rocket className="w-4 h-4" />
                                 <span>{tr('ডেমো বুক করুন / অর্ডার দিন', 'Book Demo / Get Started')}</span>

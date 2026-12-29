@@ -10,7 +10,8 @@
         $siteDesc = \App\Models\SiteSetting::get('seo_description', 'অটো রুটিন, বায়োমেট্রিক/ZKTeco ক্লাউড হাজিরা, অনলাইন ভর্তি, পেমেন্ট গেটওয়ে, SMS এবং Google Drive অটো-ব্যাকআপসহ পূর্ণাঙ্গ শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট সিস্টেম।');
         $siteKeywords = \App\Models\SiteSetting::get('seo_keywords', 'school management software bangladesh, edusheba, madrasah software, biometric attendance, auto routine');
         $favicon = \App\Models\SiteSetting::get('brand_favicon', '');
-        $ogImage = \App\Models\SiteSetting::get('og_image', '') ?: \App\Models\SiteSetting::get('hero_image', '') ?: \App\Models\SiteSetting::get('brand_logo', '');
+        $brandLogo = \App\Models\SiteSetting::get('brand_logo', '');
+        $ogImage = \App\Models\SiteSetting::get('og_image', '') ?: \App\Models\SiteSetting::get('hero_image', '') ?: $brandLogo;
         $gscToken = trim((string) \App\Models\SiteSetting::get('google_search_console_verification', ''));
         $gaRaw = trim((string) \App\Models\SiteSetting::get('google_analytics_id', ''));
         $gaId = preg_match('/^G-[A-Za-z0-9-]+$/', $gaRaw) ? $gaRaw : '';
@@ -45,6 +46,9 @@
 
     @if($favicon)
         <link rel="icon" href="{{ $favicon }}">
+    @endif
+    @if($brandLogo)
+        <link rel="preload" as="image" href="{{ $brandLogo }}" fetchpriority="high">
     @endif
 
     <!-- Schema.org Structured Data for Google Rich Results -->
