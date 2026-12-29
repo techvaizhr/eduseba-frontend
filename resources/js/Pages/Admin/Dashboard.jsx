@@ -173,8 +173,8 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
         { id: 'account', label: 'অ্যাডমিন অ্যাকাউন্ট', icon: User },
     ];
 
-    const inputCls = 'w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400';
-    const labelCls = 'block text-[11px] font-bold text-slate-600 mb-1.5';
+    const inputCls = 'w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400';
+    const labelCls = 'block text-sm font-bold text-slate-700 mb-1.5';
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col lg:flex-row overflow-x-hidden">
@@ -215,7 +215,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                     key={item.id}
                                     type="button"
                                     onClick={() => { setTab(item.id); setMobileNav(false); }}
-                                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${
+                                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition ${
                                         active
                                             ? 'bg-indigo-50 text-indigo-700'
                                             : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
@@ -236,7 +236,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                     </nav>
                 </div>
 
-                <div className="p-4 border-t border-slate-100 space-y-2 text-xs">
+                <div className="p-4 border-t border-slate-100 space-y-2 text-sm">
                     <a href="/" target="_blank" rel="noreferrer" className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>সাইট প্রিভিউ</span>
@@ -260,12 +260,12 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                         <Menu className="w-5 h-5" />
                     </button>
                     <span className="font-black text-sm">{form.brand_name} Admin</span>
-                    <a href="/" target="_blank" rel="noreferrer" className="text-xs font-bold text-indigo-600">Preview</a>
+                    <a href="/" target="_blank" rel="noreferrer" className="text-sm font-bold text-indigo-600">Preview</a>
                 </header>
 
                 <main className="max-w-5xl mx-auto p-4 sm:p-8 space-y-6">
                     {flash?.success && (
-                        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold">
                             {flash.success}
                         </div>
                     )}
@@ -275,19 +275,19 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                         <div className="space-y-6">
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                                 <div className="bg-white rounded-2xl p-4 border border-slate-200/80">
-                                    <p className="text-[11px] font-bold text-slate-400">মোট বুকিং</p>
+                                    <p className="text-sm font-bold text-slate-400">মোট বুকিং</p>
                                     <p className="text-2xl font-black text-slate-900 mt-1">{stats.total_leads || 0}</p>
                                 </div>
                                 <div className="bg-white rounded-2xl p-4 border border-slate-200/80">
-                                    <p className="text-[11px] font-bold text-indigo-500">নতুন লিড</p>
+                                    <p className="text-sm font-bold text-indigo-500">নতুন লিড</p>
                                     <p className="text-2xl font-black text-indigo-600 mt-1">{stats.new_leads || 0}</p>
                                 </div>
                                 <div className="bg-white rounded-2xl p-4 border border-slate-200/80">
-                                    <p className="text-[11px] font-bold text-amber-500">যোগাযোগ হয়েছে</p>
+                                    <p className="text-sm font-bold text-amber-500">যোগাযোগ হয়েছে</p>
                                     <p className="text-2xl font-black text-amber-600 mt-1">{stats.contacted_leads || 0}</p>
                                 </div>
                                 <div className="bg-white rounded-2xl p-4 border border-slate-200/80">
-                                    <p className="text-[11px] font-bold text-emerald-500">কনভার্টেড</p>
+                                    <p className="text-sm font-bold text-emerald-500">কনভার্টেড</p>
                                     <p className="text-2xl font-black text-emerald-600 mt-1">{stats.converted_leads || 0}</p>
                                 </div>
                             </div>
@@ -351,7 +351,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                 <div><label className={labelCls}>ব্র্যান্ড নাম</label><input type="text" value={form.brand_name} onChange={(e) => setForm({ ...form, brand_name: e.target.value })} className={inputCls} /></div>
                                 <div>
                                     <label className={labelCls}>লাইভ ডেমো গ্যালারি</label>
-                                    <button type="button" onClick={() => setTab('demos')} className="w-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 rounded-xl px-3.5 py-2.5 text-xs font-extrabold text-left flex items-center justify-between transition">
+                                    <button type="button" onClick={() => setTab('demos')} className="w-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-left flex items-center justify-between transition">
                                         <span>একাধিক ডেমো ও স্ক্রিনশট ম্যানেজ করুন ({demosList.length}টি)</span>
                                         <ExternalLink className="w-4 h-4 shrink-0" />
                                     </button>
@@ -375,7 +375,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                     {settings.brand_favicon && <img src={settings.brand_favicon} alt="Favicon" className="mt-2 h-8 w-8 rounded-lg border border-slate-200 bg-white p-0.5 object-contain" />}
                                 </div>
                             </div>
-                            <button type="submit" disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold inline-flex items-center gap-2">
+                            <button type="submit" disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold inline-flex items-center gap-2">
                                 <Save className="w-4 h-4" />
                                 <span>{saving ? 'সেভ হচ্ছে...' : 'সংরক্ষণ করুন'}</span>
                             </button>
@@ -397,7 +397,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                     <div><label className={labelCls}>ভিডিও শিরোনাম (বাংলা)</label><input type="text" value={form.video_title_bn} onChange={(e) => setForm({ ...form, video_title_bn: e.target.value })} className={inputCls} /></div>
                                     <div><label className={labelCls}>Video Title (English)</label><input type="text" value={form.video_title_en} onChange={(e) => setForm({ ...form, video_title_en: e.target.value })} className={inputCls} /></div>
                                 </div>
-                                <div className="flex flex-wrap gap-4 pt-2 border-t border-slate-100 text-xs font-bold">
+                                <div className="flex flex-wrap gap-4 pt-2 border-t border-slate-100 text-sm font-bold">
                                     {[
                                         { k: 'video_autoplay', l: 'ভিডিও অটো-প্লে' },
                                         { k: 'show_video', l: 'ভিডিও সেকশন' },
@@ -413,7 +413,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                         </label>
                                     ))}
                                 </div>
-                                <button type="submit" disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold inline-flex items-center gap-2">
+                                <button type="submit" disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-extrabold inline-flex items-center gap-2">
                                     <Save className="w-4 h-4" />
                                     <span>{saving ? 'সেভ হচ্ছে...' : 'সংরক্ষণ করুন'}</span>
                                 </button>
@@ -422,14 +422,14 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 space-y-4">
                                 <div className="flex items-center justify-between">
                                     <h3 className="font-extrabold text-sm text-slate-900">অতিরিক্ত ভিডিও গ্যালারি ({extraVideos.length})</h3>
-                                    <button type="button" onClick={() => setExtraVideos([...extraVideos, { title_bn: 'নতুন ভিডিও', title_en: 'Demo Video', youtube_url: '', video_url: '' }])} className="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold inline-flex items-center gap-1">
+                                    <button type="button" onClick={() => setExtraVideos([...extraVideos, { title_bn: 'নতুন ভিডিও', title_en: 'Demo Video', youtube_url: '', video_url: '' }])} className="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-sm font-bold inline-flex items-center gap-1">
                                         <Plus className="w-3.5 h-3.5" />
                                         <span>যোগ করুন</span>
                                     </button>
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     {extraVideos.map((v, idx) => (
-                                        <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5 text-xs">
+                                        <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5 text-sm">
                                             <div className="flex justify-between"><span className="font-bold">ভিডিও #{idx + 1}</span><button type="button" onClick={() => setExtraVideos(extraVideos.filter((_, i) => i !== idx))} className="text-rose-500"><Trash2 className="w-4 h-4" /></button></div>
                                             <input type="text" value={v.title_bn} onChange={(e) => { const n = [...extraVideos]; n[idx].title_bn = e.target.value; setExtraVideos(n); }} placeholder="শিরোনাম" className={inputCls} />
                                             <input type="text" value={v.youtube_url} onChange={(e) => { const n = [...extraVideos]; n[idx].youtube_url = e.target.value; setExtraVideos(n); }} placeholder="YouTube URL" className={`${inputCls} font-mono`} />
@@ -438,7 +438,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                         </div>
                                     ))}
                                 </div>
-                                <button type="button" onClick={saveAllSettings} disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold inline-flex items-center gap-2">
+                                <button type="button" onClick={saveAllSettings} disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-extrabold inline-flex items-center gap-2">
                                     <Save className="w-4 h-4" />
                                     <span>{saving ? 'সেভ হচ্ছে...' : 'ভিডিও সেভ করুন'}</span>
                                 </button>
@@ -452,13 +452,13 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 space-y-4">
                                 <div className="flex items-center justify-between">
                                     <h2 className="font-extrabold text-sm">ফিচার কার্ড ({featuresList.length})</h2>
-                                    <button type="button" onClick={() => setFeaturesList([...featuresList, { icon: 'Sparkles', title_bn: 'নতুন ফিচার', title_en: 'New Feature', desc_bn: '', desc_en: '' }])} className="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold inline-flex items-center gap-1">
+                                    <button type="button" onClick={() => setFeaturesList([...featuresList, { icon: 'Sparkles', title_bn: 'নতুন ফিচার', title_en: 'New Feature', desc_bn: '', desc_en: '' }])} className="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-sm font-bold inline-flex items-center gap-1">
                                         <Plus className="w-3.5 h-3.5" /><span>ফিচার যোগ</span>
                                     </button>
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     {featuresList.map((f, idx) => (
-                                        <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
+                                        <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-sm">
                                             <div className="flex justify-between"><span className="font-bold text-indigo-600">#{idx + 1}</span><button type="button" onClick={() => setFeaturesList(featuresList.filter((_, i) => i !== idx))} className="text-rose-500"><Trash2 className="w-4 h-4" /></button></div>
                                             <input type="text" value={f.title_bn} onChange={(e) => { const n = [...featuresList]; n[idx].title_bn = e.target.value; setFeaturesList(n); }} placeholder="শিরোনাম (বাংলা)" className={inputCls} />
                                             <input type="text" value={f.title_en} onChange={(e) => { const n = [...featuresList]; n[idx].title_en = e.target.value; setFeaturesList(n); }} placeholder="Title (English)" className={inputCls} />
@@ -466,7 +466,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                         </div>
                                     ))}
                                 </div>
-                                <button type="button" onClick={saveAllSettings} disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold inline-flex items-center gap-2">
+                                <button type="button" onClick={saveAllSettings} disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-extrabold inline-flex items-center gap-2">
                                     <Save className="w-4 h-4" /><span>{saving ? 'সেভ হচ্ছে...' : 'সংরক্ষণ করুন'}</span>
                                 </button>
                             </div>
@@ -474,13 +474,13 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 space-y-4">
                                 <div className="flex items-center justify-between">
                                     <h2 className="font-extrabold text-sm">প্রাইসিং প্যাকেজ ({plansList.length})</h2>
-                                    <button type="button" onClick={() => setPlansList([...plansList, { name_bn: 'নতুন প্যাকেজ', name_en: 'New Plan', price_bn: '৳ ২,০০০', price_en: '৳ 2,000', period_bn: '/ মাস', period_en: '/ month', badge_bn: '', badge_en: '', highlighted: false, features_bn: ['সুবিধা ১'], features_en: ['Feature 1'] }])} className="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold inline-flex items-center gap-1">
+                                    <button type="button" onClick={() => setPlansList([...plansList, { name_bn: 'নতুন প্যাকেজ', name_en: 'New Plan', price_bn: '৳ ২,০০০', price_en: '৳ 2,000', period_bn: '/ মাস', period_en: '/ month', badge_bn: '', badge_en: '', highlighted: false, features_bn: ['সুবিধা ১'], features_en: ['Feature 1'] }])} className="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-sm font-bold inline-flex items-center gap-1">
                                         <Plus className="w-3.5 h-3.5" /><span>প্যাকেজ যোগ</span>
                                     </button>
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                     {plansList.map((p, idx) => (
-                                        <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
+                                        <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-sm">
                                             <div className="flex justify-between items-center">
                                                 <label className="inline-flex items-center gap-1.5 font-bold"><input type="checkbox" checked={Boolean(p.highlighted)} onChange={(e) => { const n = [...plansList]; n[idx].highlighted = e.target.checked; setPlansList(n); }} className="rounded" /><span>হাইলাইটেড</span></label>
                                                 <button type="button" onClick={() => setPlansList(plansList.filter((_, i) => i !== idx))} className="text-rose-500"><Trash2 className="w-4 h-4" /></button>
@@ -491,7 +491,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                         </div>
                                     ))}
                                 </div>
-                                <button type="button" onClick={saveAllSettings} disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold inline-flex items-center gap-2">
+                                <button type="button" onClick={saveAllSettings} disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-extrabold inline-flex items-center gap-2">
                                     <Save className="w-4 h-4" /><span>{saving ? 'সেভ হচ্ছে...' : 'সংরক্ষণ করুন'}</span>
                                 </button>
                             </div>
@@ -507,7 +507,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                     <p className="text-xs text-slate-500 mt-0.5">প্রতিটি থিমের হোমপেজ স্ক্রিনশট, নাম এবং লাইভ ডেমো লিংক যুক্ত করুন। হেডার/হিরোর "ডেমো দেখুন" বাটনে ক্লিক করলে ভিজিটর এই সেকশনে আসবে।</p>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <select value={form.show_demos} onChange={(e) => setForm({ ...form, show_demos: e.target.value })} className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold">
+                                    <select value={form.show_demos} onChange={(e) => setForm({ ...form, show_demos: e.target.value })} className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold">
                                         <option value="1">সেকশন দেখান</option>
                                         <option value="0">লুকিয়ে রাখুন</option>
                                     </select>
@@ -523,7 +523,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                             url: '',
                                             image_url: '',
                                         }])}
-                                        className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 transition"
+                                        className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold inline-flex items-center gap-1.5 transition"
                                     >
                                         <Plus className="w-4 h-4" /><span>নতুন ডেমো যোগ</span>
                                     </button>
@@ -537,7 +537,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                             ) : (
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {demosList.map((dm, idx) => (
-                                        <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3 text-xs">
+                                        <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3 text-sm">
                                             <div className="flex items-center justify-between">
                                                 <span className="font-extrabold text-indigo-700">ডেমো #{idx + 1}</span>
                                                 <button type="button" onClick={() => setDemosList(demosList.filter((_, i) => i !== idx))} className="p-1 text-rose-500 hover:bg-rose-50 rounded-lg">
@@ -547,44 +547,44 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
 
                                             <div className="grid grid-cols-2 gap-2">
                                                 <div>
-                                                    <label className="text-[10px] font-bold text-slate-500 block mb-1">ডেমোর নাম (বাংলা)</label>
+                                                    <label className="text-sm font-bold text-slate-600 block mb-1">ডেমোর নাম (বাংলা)</label>
                                                     <input type="text" value={dm.title_bn || ''} onChange={(e) => { const n = [...demosList]; n[idx].title_bn = e.target.value; setDemosList(n); }} placeholder="ডেমো ১ — মডার্ন থিম" className={inputCls} />
                                                 </div>
                                                 <div>
-                                                    <label className="text-[10px] font-bold text-slate-500 block mb-1">Demo Title (English)</label>
+                                                    <label className="text-sm font-bold text-slate-600 block mb-1">Demo Title (English)</label>
                                                     <input type="text" value={dm.title_en || ''} onChange={(e) => { const n = [...demosList]; n[idx].title_en = e.target.value; setDemosList(n); }} placeholder="Demo 1 — Modern Theme" className={inputCls} />
                                                 </div>
                                             </div>
 
                                             <div className="grid grid-cols-2 gap-2">
                                                 <div>
-                                                    <label className="text-[10px] font-bold text-slate-500 block mb-1">ট্যাগ / ক্যাটাগরি (বাংলা)</label>
+                                                    <label className="text-sm font-bold text-slate-600 block mb-1">ট্যাগ / ক্যাটাগরি (বাংলা)</label>
                                                     <input type="text" value={dm.tag_bn || ''} onChange={(e) => { const n = [...demosList]; n[idx].tag_bn = e.target.value; setDemosList(n); }} placeholder="স্কুল ও কলেজ" className={inputCls} />
                                                 </div>
                                                 <div>
-                                                    <label className="text-[10px] font-bold text-slate-500 block mb-1">Tag (English)</label>
+                                                    <label className="text-sm font-bold text-slate-600 block mb-1">Tag (English)</label>
                                                     <input type="text" value={dm.tag_en || ''} onChange={(e) => { const n = [...demosList]; n[idx].tag_en = e.target.value; setDemosList(n); }} placeholder="School & College" className={inputCls} />
                                                 </div>
                                             </div>
 
                                             <div>
-                                                <label className="text-[10px] font-bold text-slate-500 block mb-1">লাইভ ডেমো URL *</label>
+                                                <label className="text-sm font-bold text-slate-600 block mb-1">লাইভ ডেমো URL *</label>
                                                 <input type="url" value={dm.url || ''} onChange={(e) => { const n = [...demosList]; n[idx].url = e.target.value; setDemosList(n); }} placeholder="https://demo1.eduseba.site" className={`${inputCls} font-mono`} />
                                             </div>
 
                                             <div className="grid grid-cols-2 gap-2">
                                                 <div>
-                                                    <label className="text-[10px] font-bold text-slate-500 block mb-1">সংক্ষিপ্ত বিবরণ (বাংলা)</label>
+                                                    <label className="text-sm font-bold text-slate-600 block mb-1">সংক্ষিপ্ত বিবরণ (বাংলা)</label>
                                                     <input type="text" value={dm.desc_bn || ''} onChange={(e) => { const n = [...demosList]; n[idx].desc_bn = e.target.value; setDemosList(n); }} placeholder="মডার্ন ডিজাইন ও সব মডিউলসহ" className={inputCls} />
                                                 </div>
                                                 <div>
-                                                    <label className="text-[10px] font-bold text-slate-500 block mb-1">Short Description (EN)</label>
+                                                    <label className="text-sm font-bold text-slate-600 block mb-1">Short Description (EN)</label>
                                                     <input type="text" value={dm.desc_en || ''} onChange={(e) => { const n = [...demosList]; n[idx].desc_en = e.target.value; setDemosList(n); }} placeholder="Modern theme with all modules" className={inputCls} />
                                                 </div>
                                             </div>
 
                                             <div>
-                                                <label className="text-[10px] font-bold text-slate-500 block mb-1">হোমপেজ স্ক্রিনশট / ব্যানার ইমেজ (প্রস্তাবিত 16:9)</label>
+                                                <label className="text-sm font-bold text-slate-600 block mb-1">হোমপেজ স্ক্রিনশট / ব্যানার ইমেজ (প্রস্তাবিত 16:9)</label>
                                                 <input
                                                     type="file"
                                                     accept="image/*"
@@ -607,7 +607,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                 </div>
                             )}
 
-                            <button type="button" onClick={saveAllSettings} disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold inline-flex items-center gap-2">
+                            <button type="button" onClick={saveAllSettings} disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-extrabold inline-flex items-center gap-2">
                                 <Save className="w-4 h-4" /><span>{saving ? 'সেভ হচ্ছে...' : 'সংরক্ষণ করুন'}</span>
                             </button>
                         </div>
@@ -619,20 +619,20 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 space-y-4">
                                 <div className="flex items-center justify-between">
                                     <h2 className="font-extrabold text-sm">কাস্টমার রিভিউ — টেক্সট, ছবি ও ভিডিও ({testimonialsList.length})</h2>
-                                    <button type="button" onClick={() => setTestimonialsList([...testimonialsList, { name_bn: '', name_en: '', role_bn: '', role_en: '', quote_bn: '', quote_en: '', image_url: '', youtube_url: '', video_url: '' }])} className="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold inline-flex items-center gap-1">
+                                    <button type="button" onClick={() => setTestimonialsList([...testimonialsList, { name_bn: '', name_en: '', role_bn: '', role_en: '', quote_bn: '', quote_en: '', image_url: '', youtube_url: '', video_url: '' }])} className="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-sm font-bold inline-flex items-center gap-1">
                                         <Plus className="w-3.5 h-3.5" /><span>রিভিউ যোগ</span>
                                     </button>
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     {testimonialsList.map((tm, idx) => (
-                                        <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5 text-xs">
+                                        <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5 text-sm">
                                             <div className="flex justify-between"><span className="font-bold text-indigo-600">রিভিউ #{idx + 1}</span><button type="button" onClick={() => setTestimonialsList(testimonialsList.filter((_, i) => i !== idx))} className="text-rose-500"><Trash2 className="w-4 h-4" /></button></div>
                                             <input type="text" value={tm.name_bn} onChange={(e) => { const n = [...testimonialsList]; n[idx].name_bn = e.target.value; setTestimonialsList(n); }} placeholder="নাম" className={inputCls} />
                                             <input type="text" value={tm.role_bn} onChange={(e) => { const n = [...testimonialsList]; n[idx].role_bn = e.target.value; setTestimonialsList(n); }} placeholder="প্রতিষ্ঠান ও পদবি" className={inputCls} />
                                             <textarea rows={2} value={tm.quote_bn} onChange={(e) => { const n = [...testimonialsList]; n[idx].quote_bn = e.target.value; setTestimonialsList(n); }} placeholder="মতামত..." className={inputCls} />
                                             <div className="grid grid-cols-2 gap-2">
-                                                <div><label className="text-[10px] font-bold text-slate-500">ছবি আপলোড</label><input type="file" accept="image/*" onChange={(e) => uploadMediaFile(e.target.files?.[0], `tm_img_${idx}`, (url) => { const n = [...testimonialsList]; n[idx].image_url = url; setTestimonialsList(n); })} className={inputCls} /></div>
-                                                <div><label className="text-[10px] font-bold text-slate-500">ভিডিও আপলোড</label><input type="file" accept="video/mp4,video/webm" onChange={(e) => uploadMediaFile(e.target.files?.[0], `tm_vid_${idx}`, (url) => { const n = [...testimonialsList]; n[idx].video_url = url; setTestimonialsList(n); })} className={inputCls} /></div>
+                                                <div><label className="text-sm font-bold text-slate-600">ছবি আপলোড</label><input type="file" accept="image/*" onChange={(e) => uploadMediaFile(e.target.files?.[0], `tm_img_${idx}`, (url) => { const n = [...testimonialsList]; n[idx].image_url = url; setTestimonialsList(n); })} className={inputCls} /></div>
+                                                <div><label className="text-sm font-bold text-slate-600">ভিডিও আপলোড</label><input type="file" accept="video/mp4,video/webm" onChange={(e) => uploadMediaFile(e.target.files?.[0], `tm_vid_${idx}`, (url) => { const n = [...testimonialsList]; n[idx].video_url = url; setTestimonialsList(n); })} className={inputCls} /></div>
                                             </div>
                                             <input type="text" value={tm.youtube_url || ''} onChange={(e) => { const n = [...testimonialsList]; n[idx].youtube_url = e.target.value; setTestimonialsList(n); }} placeholder="অথবা YouTube লিংক" className={`${inputCls} font-mono`} />
                                         </div>
@@ -643,20 +643,20 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 space-y-4">
                                 <div className="flex items-center justify-between">
                                     <h2 className="font-extrabold text-sm">প্রশ্নোত্তর (FAQ — {faqsList.length})</h2>
-                                    <button type="button" onClick={() => setFaqsList([...faqsList, { q_bn: 'নতুন প্রশ্ন?', q_en: 'New question?', a_bn: '', a_en: '' }])} className="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold inline-flex items-center gap-1">
+                                    <button type="button" onClick={() => setFaqsList([...faqsList, { q_bn: 'নতুন প্রশ্ন?', q_en: 'New question?', a_bn: '', a_en: '' }])} className="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-sm font-bold inline-flex items-center gap-1">
                                         <Plus className="w-3.5 h-3.5" /><span>প্রশ্ন যোগ</span>
                                     </button>
                                 </div>
                                 <div className="space-y-3">
                                     {faqsList.map((fq, idx) => (
-                                        <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
+                                        <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-sm">
                                             <div className="flex justify-between"><span className="font-bold">FAQ #{idx + 1}</span><button type="button" onClick={() => setFaqsList(faqsList.filter((_, i) => i !== idx))} className="text-rose-500"><Trash2 className="w-4 h-4" /></button></div>
                                             <input type="text" value={fq.q_bn} onChange={(e) => { const n = [...faqsList]; n[idx].q_bn = e.target.value; setFaqsList(n); }} placeholder="প্রশ্ন" className={inputCls} />
                                             <textarea rows={2} value={fq.a_bn} onChange={(e) => { const n = [...faqsList]; n[idx].a_bn = e.target.value; setFaqsList(n); }} placeholder="উত্তর" className={inputCls} />
                                         </div>
                                     ))}
                                 </div>
-                                <button type="button" onClick={saveAllSettings} disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold inline-flex items-center gap-2">
+                                <button type="button" onClick={saveAllSettings} disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-extrabold inline-flex items-center gap-2">
                                     <Save className="w-4 h-4" /><span>{saving ? 'সেভ হচ্ছে...' : 'সংরক্ষণ করুন'}</span>
                                 </button>
                             </div>
@@ -690,7 +690,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                 <p>Sitemap URL: <code className="font-mono text-indigo-700">/sitemap.xml</code> • Robots.txt: <code className="font-mono text-indigo-700">/robots.txt</code></p>
                             </div>
 
-                            <button type="submit" disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold inline-flex items-center gap-2">
+                            <button type="submit" disabled={saving} className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold inline-flex items-center gap-2">
                                 <Save className="w-4 h-4" />
                                 <span>{saving ? 'সেভ হচ্ছে...' : 'SEO ও Google সেটিংস সেভ করুন'}</span>
                             </button>
@@ -710,7 +710,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                             <div><label className={labelCls}>নাম</label><input type="text" required value={accountForm.name} onChange={(e) => setAccountForm({ ...accountForm, name: e.target.value })} className={inputCls} /></div>
                             <div><label className={labelCls}>ইমেইল</label><input type="email" required value={accountForm.email} onChange={(e) => setAccountForm({ ...accountForm, email: e.target.value })} className={inputCls} /></div>
                             <div><label className={labelCls}>নতুন পাসওয়ার্ড (পরিবর্তন না করলে খালি রাখুন)</label><input type="password" value={accountForm.password} onChange={(e) => setAccountForm({ ...accountForm, password: e.target.value })} className={inputCls} /></div>
-                            <button type="submit" className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold inline-flex items-center gap-2">
+                            <button type="submit" className="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-extrabold inline-flex items-center gap-2">
                                 <Save className="w-4 h-4" /><span>আপডেট করুন</span>
                             </button>
                         </form>
