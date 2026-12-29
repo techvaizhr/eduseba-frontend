@@ -50,6 +50,10 @@
     @if($brandLogo)
         <link rel="preload" as="image" href="{{ $brandLogo }}" fetchpriority="high">
     @endif
+    @if(file_exists(public_path('build/manifest.json')))
+        <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ \Illuminate\Support\Facades\Vite::asset('node_modules/@fontsource/noto-sans-bengali/files/noto-sans-bengali-bengali-400-normal.woff2') }}">
+        <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ \Illuminate\Support\Facades\Vite::asset('node_modules/@fontsource/noto-sans-bengali/files/noto-sans-bengali-bengali-700-normal.woff2') }}">
+    @endif
 
     <!-- Schema.org Structured Data for Google Rich Results -->
     <script type="application/ld+json">
