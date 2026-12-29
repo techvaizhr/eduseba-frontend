@@ -1135,8 +1135,8 @@ export default function Home({ settings = {} }) {
             {/* Book Demo Modal */}
             {bookModalOpen && (
                 <div className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-white text-slate-900 rounded-3xl max-w-lg w-full max-h-[90dvh] overflow-y-auto shadow-2xl border border-slate-200/80 overflow-hidden">
-                        <div className="px-6 py-4 bg-slate-50/80 border-b border-slate-100 flex items-start justify-between gap-3">
+                    <div className="bg-white text-slate-900 rounded-3xl max-w-lg w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl border border-slate-200/80">
+                        <div className="px-6 py-4 bg-slate-50/80 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
                             <div>
                                 <span
                                     className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-white mb-1.5"
@@ -1157,7 +1157,10 @@ export default function Home({ settings = {} }) {
                             </button>
                         </div>
 
-                        <form onSubmit={handleLeadSubmit} className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <form
+                            onSubmit={handleLeadSubmit}
+                            className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs overflow-y-auto [scrollbar-width:thin] [scrollbar-color:#cbd5e1_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300"
+                        >
                             <div>
                                 <label className="block font-bold text-slate-700 mb-1.5">{tr('আপনার নাম *', 'Your Name *')}</label>
                                 <input
