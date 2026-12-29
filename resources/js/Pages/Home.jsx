@@ -185,7 +185,13 @@ export default function Home({ settings = {} }) {
 
     const openBooking = (planName = '') => {
         if (planName) {
-            setLeadForm((prev) => ({ ...prev, plan_interest: planName }));
+            const low = String(planName).toLowerCase();
+            const normalized = /year|annual|বাৎসরিক/.test(low)
+                ? 'Yearly'
+                : /month|standard|মাসিক/.test(low)
+                    ? 'Monthly'
+                    : '';
+            setLeadForm((prev) => ({ ...prev, plan_interest: normalized }));
         }
         setBookModalOpen(true);
     };
@@ -797,8 +803,16 @@ export default function Home({ settings = {} }) {
                                     <input type="email" value={leadForm.email} onChange={(e) => setLeadForm({ ...leadForm, email: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold" />
                                 </div>
                                 <div>
-                                    <label className="block font-bold text-slate-700 mb-1">{tr('আগ্রহী প্যাকেজ', 'Interested Plan')}</label>
-                                    <input type="text" value={leadForm.plan_interest} onChange={(e) => setLeadForm({ ...leadForm, plan_interest: e.target.value })} placeholder="Standard / Annual / Custom" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold" />
+                                    <label className="block font-bold text-slate-700 mb-1.5">{tr('আগ্রহী প্যাকেজ', 'Preferred Billing')}</label>
+                                    <select
+                                        value={leadForm.plan_interest}
+                                        onChange={(e) => setLeadForm({ ...leadForm, plan_interest: e.target.value })}
+                                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold text-slate-800 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition"
+                                    >
+                                        <option value="">{tr('নির্বাচন করুন (ঐচ্ছিক)', 'Select Plan (Optional)')}</option>
+                                        <option value="Monthly">{tr('মাসিক (Monthly)', 'Monthly')}</option>
+                                        <option value="Yearly">{tr('বাৎসরিক (Yearly — ২ মাস ফ্রি)', 'Yearly (2 Months Free)')}</option>
+                                    </select>
                                 </div>
                                 <div className="sm:col-span-2">
                                     <label className="block font-bold text-slate-700 mb-1">{tr('বিস্তারিত বার্তা', 'Message')}</label>
@@ -841,46 +855,103 @@ export default function Home({ settings = {} }) {
 
             {/* Book Demo Modal */}
             {bookModalOpen && (
-                <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3">
-                    <div className="bg-white text-slate-900 rounded-3xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
-                        <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                <div className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div className="bg-white text-slate-900 rounded-3xl max-w-lg w-full max-h-[90dvh] overflow-y-auto shadow-2xl border border-slate-200/80 overflow-hidden">
+                        <div className="px-6 py-4 bg-slate-50/80 border-b border-slate-100 flex items-start justify-between gap-3">
                             <div>
-                                <h3 className="font-black text-base text-slate-900">{tr('ডেমো বুক করুন / প্রজেক্ট নিন', 'Book a Demo / Get Started')}</h3>
-                                <p className="text-[11px] text-slate-500">{tr('আপনার প্রতিষ্ঠানের তথ্য দিন, আমরা ২৪ ঘণ্টায় যোগাযোগ করবো।', 'Share your institution details and we will contact you shortly.')}</p>
+                                <span
+                                    className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-white mb-1.5"
+                                    style={{ backgroundColor: primaryColor }}
+                                >
+                                    {tr('ফ্রি ডেমো বুকিং', 'Free Demo Request')}
+                                </span>
+                                <h3 className="font-black text-lg text-slate-900 leading-tight">{tr('আপনার প্রতিষ্ঠানের ডেমো বুক করুন', 'Book a Demo for Your Institution')}</h3>
+                                <p className="text-xs text-slate-500 mt-0.5">{tr('তথ্যগুলো দিন, আমাদের টিম দ্রুত আপনার সাথে যোগাযোগ করবে।', 'Fill in your details and our team will reach out shortly.')}</p>
                             </div>
-                            <button type="button" onClick={() => setBookModalOpen(false)} className="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">
+                            <button
+                                type="button"
+                                onClick={() => setBookModalOpen(false)}
+                                aria-label="Close"
+                                className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition shrink-0"
+                            >
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
 
-                        <form onSubmit={handleLeadSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <form onSubmit={handleLeadSubmit} className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                             <div>
-                                <label className="block font-bold text-slate-700 mb-1">{tr('আপনার নাম *', 'Your Name *')}</label>
-                                <input type="text" required value={leadForm.name} onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
+                                <label className="block font-bold text-slate-700 mb-1.5">{tr('আপনার নাম *', 'Your Name *')}</label>
+                                <input
+                                    type="text"
+                                    required
+                                    value={leadForm.name}
+                                    onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })}
+                                    placeholder={tr('আপনার পূর্ণ নাম', 'Your full name')}
+                                    className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition"
+                                />
                             </div>
                             <div>
-                                <label className="block font-bold text-slate-700 mb-1">{tr('মোবাইল নম্বর *', 'Phone Number *')}</label>
-                                <input type="text" required value={leadForm.phone} onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })} placeholder="017XXXXXXXX" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-mono font-bold" />
+                                <label className="block font-bold text-slate-700 mb-1.5">{tr('মোবাইল নম্বর *', 'Phone Number *')}</label>
+                                <input
+                                    type="tel"
+                                    required
+                                    value={leadForm.phone}
+                                    onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })}
+                                    placeholder="017XXXXXXXX"
+                                    className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 font-mono font-bold text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition"
+                                />
                             </div>
                             <div className="sm:col-span-2">
-                                <label className="block font-bold text-slate-700 mb-1">{tr('প্রতিষ্ঠানের নাম *', 'Institution Name *')}</label>
-                                <input type="text" required value={leadForm.institution_name} onChange={(e) => setLeadForm({ ...leadForm, institution_name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
+                                <label className="block font-bold text-slate-700 mb-1.5">{tr('প্রতিষ্ঠানের নাম *', 'Institution Name *')}</label>
+                                <input
+                                    type="text"
+                                    required
+                                    value={leadForm.institution_name}
+                                    onChange={(e) => setLeadForm({ ...leadForm, institution_name: e.target.value })}
+                                    placeholder={tr('স্কুল / মাদ্রাসা / কলেজের নাম', 'School / Madrasa / College name')}
+                                    className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition"
+                                />
                             </div>
                             <div>
-                                <label className="block font-bold text-slate-700 mb-1">{tr('শিক্ষার্থী সংখ্যা', 'Students')}</label>
-                                <input type="text" value={leadForm.student_count} onChange={(e) => setLeadForm({ ...leadForm, student_count: e.target.value })} placeholder="e.g. 500" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
+                                <label className="block font-bold text-slate-700 mb-1.5">{tr('শিক্ষার্থী সংখ্যা', 'Approx. Students')}</label>
+                                <input
+                                    type="text"
+                                    value={leadForm.student_count}
+                                    onChange={(e) => setLeadForm({ ...leadForm, student_count: e.target.value })}
+                                    placeholder={tr('যেমন: ৫০০', 'e.g. 500')}
+                                    className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition"
+                                />
                             </div>
                             <div>
-                                <label className="block font-bold text-slate-700 mb-1">{tr('আগ্রহী প্যাকেজ', 'Plan')}</label>
-                                <input type="text" value={leadForm.plan_interest} onChange={(e) => setLeadForm({ ...leadForm, plan_interest: e.target.value })} placeholder="Standard / Annual" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
+                                <label className="block font-bold text-slate-700 mb-1.5">{tr('আগ্রহী প্যাকেজ', 'Preferred Plan')}</label>
+                                <select
+                                    value={leadForm.plan_interest}
+                                    onChange={(e) => setLeadForm({ ...leadForm, plan_interest: e.target.value })}
+                                    className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold text-slate-900 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition"
+                                >
+                                    <option value="">{tr('নির্বাচন করুন (ঐচ্ছিক)', 'Select Plan (Optional)')}</option>
+                                    <option value="Monthly">{tr('মাসিক (Monthly)', 'Monthly')}</option>
+                                    <option value="Yearly">{tr('বাৎসরিক (Yearly — ২ মাস ফ্রি)', 'Yearly (2 Months Free)')}</option>
+                                </select>
                             </div>
                             <div className="sm:col-span-2">
-                                <label className="block font-bold text-slate-700 mb-1">{tr('মন্তব্য (ঐচ্ছিক)', 'Message (Optional)')}</label>
-                                <textarea rows={2} value={leadForm.message} onChange={(e) => setLeadForm({ ...leadForm, message: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
+                                <label className="block font-bold text-slate-700 mb-1.5">{tr('বিস্তারিত / প্রশ্ন (ঐচ্ছিক)', 'Notes / Questions (Optional)')}</label>
+                                <textarea
+                                    rows={2}
+                                    value={leadForm.message}
+                                    onChange={(e) => setLeadForm({ ...leadForm, message: e.target.value })}
+                                    placeholder={tr('কিছু জানার থাকলে লিখুন...', 'Anything you would like us to know...')}
+                                    className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition resize-none"
+                                />
                             </div>
-                            <button type="submit" disabled={submitting} className="sm:col-span-2 py-3 rounded-2xl text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md" style={{ backgroundColor: primaryColor }}>
+                            <button
+                                type="submit"
+                                disabled={submitting}
+                                className="sm:col-span-2 py-3.5 rounded-2xl text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg hover:opacity-95 active:scale-[0.99] transition disabled:opacity-50"
+                                style={{ backgroundColor: primaryColor }}
+                            >
                                 <Send className="w-4 h-4" />
-                                <span>{submitting ? tr('পাঠানো হচ্ছে...', 'Sending...') : tr('বুকিং সাবমিট করুন', 'Submit Booking')}</span>
+                                <span>{submitting ? tr('পাঠানো হচ্ছে...', 'Sending...') : tr('ডেমো বুকিং কনফার্ম করুন', 'Confirm Demo Booking')}</span>
                             </button>
                         </form>
                     </div>
