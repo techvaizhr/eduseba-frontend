@@ -537,30 +537,128 @@ export default function Home({ settings = {} }) {
                 </section>
             )}
 
-            {/* 3-Step Onboarding Banner */}
-            <section className="py-12 sm:py-14 bg-gradient-to-r from-indigo-700 via-violet-700 to-teal-700 text-white">
-                <div className="container mx-auto px-4 max-w-6xl">
-                    <div className="text-center mb-8">
-                        <h2 className="text-xl sm:text-3xl font-black">{tr('মাত্র ৩টি ধাপে আপনার প্রতিষ্ঠান ডিজিটাল করুন', 'Go Digital in Just 3 Simple Steps')}</h2>
+            {/* 3-Step Graphical Onboarding Flow */}
+            <section className="py-14 sm:py-20 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white relative overflow-hidden">
+                <div className="container mx-auto px-4 max-w-7xl relative z-10">
+                    <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
+                        <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/15 text-teal-300 font-extrabold text-xs">
+                            {tr('সহজ অনবোর্ডিং প্রক্রিয়া', 'Simple Onboarding Process')}
+                        </span>
+                        <h2 className="text-2xl sm:text-4xl font-black tracking-tight">
+                            {tr('মাত্র ৩টি ধাপে আপনার প্রতিষ্ঠান ডিজিটাল করুন', 'Go Digital in Just 3 Simple Steps')}
+                        </h2>
+                        <p className="text-xs sm:text-sm text-slate-300">
+                            {tr('কোনো ঝামেলা ছাড়াই দ্রুত সেটআপ, আলাদা ডাটাবেজ ও সম্পূর্ণ ট্রেনিং।', 'Fast setup, isolated database, and full staff training without any hassle.')}
+                        </p>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-center">
-                        {[
-                            { icon: Zap, step: '01', grad: 'from-indigo-600 to-violet-600', badge: 'bg-indigo-50 text-indigo-700', t: tr('ডেমো দেখুন ও বুক করুন', 'View & Book Demo'), d: tr('লাইভ ডেমো দেখে অথবা ফর্ম পূরণ করে আপনার চাহিদা জানান।', 'Explore the live demo or submit your institution details.') },
-                            { icon: Users, step: '02', grad: 'from-violet-600 to-fuchsia-600', badge: 'bg-violet-50 text-violet-700', t: tr('আলাদা ডাটাবেজ ও সেটআপ', 'Dedicated Setup'), d: tr('আপনার প্রতিষ্ঠানের ডোমেইন ও আলাদা ডাটাবেজে সিস্টেম সেটআপ হবে।', 'We deploy on your domain with a dedicated isolated database.') },
-                            { icon: Rocket, step: '03', grad: 'from-teal-500 to-emerald-600', badge: 'bg-teal-50 text-teal-700', t: tr('২৪ ঘণ্টায় লাইভ চালু', 'Launch in 24 Hours'), d: tr('স্টাফ ট্রেনিং ও ২৪/৭ সাপোর্টসহ সাথে সাথেই ব্যবহার শুরু করুন।', 'Start operating immediately with training & 24/7 support.') },
-                        ].map((st, idx) => {
-                            const Icon = st.icon;
-                            return (
-                                <div key={idx} className="bg-white text-slate-900 rounded-3xl p-6 shadow-xl border border-white/90 space-y-3 hover:-translate-y-1 transition-transform duration-300">
-                                    <div className={`w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br ${st.grad} text-white flex items-center justify-center shadow-md`}>
-                                        <Icon className="w-5 h-5" />
+
+                    <div className="relative">
+                        {/* PC Horizontal Connector Line */}
+                        <div className="hidden lg:block absolute top-24 left-[16%] right-[16%] h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-teal-400 rounded-full opacity-50" />
+
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 relative">
+                            {[
+                                {
+                                    icon: Zap,
+                                    step: '01',
+                                    grad: 'from-indigo-600 to-violet-600',
+                                    badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                                    t: tr('ডেমো দেখুন ও বুক করুন', 'View & Book Demo'),
+                                    d: tr('লাইভ ডেমো দেখে অথবা ফর্ম পূরণ করে আপনার প্রতিষ্ঠানের চাহিদা জানান।', 'Explore the live demo or submit your institution details.'),
+                                    graphic: (
+                                        <div className="h-28 rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50 border border-indigo-100 p-3 flex flex-col justify-between">
+                                            <div className="flex items-center justify-between">
+                                                <div className="flex gap-1">
+                                                    <span className="w-2 h-2 rounded-full bg-rose-400" />
+                                                    <span className="w-2 h-2 rounded-full bg-amber-400" />
+                                                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                                                </div>
+                                                <span className="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[9px] font-bold">DEMO</span>
+                                            </div>
+                                            <div className="grid grid-cols-3 gap-1.5 items-end">
+                                                <div className="col-span-2 space-y-1.5">
+                                                    <div className="h-2.5 w-3/4 rounded-full bg-indigo-200" />
+                                                    <div className="h-2 w-1/2 rounded-full bg-slate-200" />
+                                                </div>
+                                                <div className="h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-[9px] font-black text-white shadow-xs">
+                                                    ✓ Book
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ),
+                                },
+                                {
+                                    icon: Users,
+                                    step: '02',
+                                    grad: 'from-violet-600 to-fuchsia-600',
+                                    badge: 'bg-violet-50 text-violet-700 border-violet-200',
+                                    t: tr('আলাদা ডাটাবেজ ও সেটআপ', 'Dedicated Setup'),
+                                    d: tr('আপনার প্রতিষ্ঠানের ডোমেইন ও আলাদা সুরক্ষিত ডাটাবেজে সিস্টেম সেটআপ হবে।', 'We deploy on your domain with a dedicated isolated database.'),
+                                    graphic: (
+                                        <div className="h-28 rounded-2xl bg-gradient-to-br from-violet-50 to-fuchsia-50 border border-violet-100 p-3 flex flex-col justify-between">
+                                            <div className="flex items-center justify-between text-[9px] font-mono font-bold text-violet-700 bg-white px-2.5 py-1 rounded-lg border border-violet-100">
+                                                <span>🔒 school.edu.bd</span>
+                                                <span className="text-emerald-600">SSL</span>
+                                            </div>
+                                            <div className="grid grid-cols-3 gap-1.5 text-center text-[9px] font-extrabold text-violet-800">
+                                                <div className="bg-white rounded-lg py-1.5 border border-violet-100">Isolated DB</div>
+                                                <div className="bg-white rounded-lg py-1.5 border border-violet-100">Logo &amp; Theme</div>
+                                                <div className="bg-violet-600 text-white rounded-lg py-1.5">Ready</div>
+                                            </div>
+                                        </div>
+                                    ),
+                                },
+                                {
+                                    icon: Rocket,
+                                    step: '03',
+                                    grad: 'from-teal-500 to-emerald-600',
+                                    badge: 'bg-teal-50 text-teal-700 border-teal-200',
+                                    t: tr('২৪ ঘণ্টায় লাইভ চালু', 'Launch in 24 Hours'),
+                                    d: tr('স্টাফ ট্রেনিং ও ২৪/৭ সাপোর্টসহ সাথে সাথেই ব্যবহার শুরু করুন।', 'Start operating immediately with training & 24/7 support.'),
+                                    graphic: (
+                                        <div className="h-28 rounded-2xl bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-100 p-3 flex flex-col justify-between">
+                                            <div className="flex items-center justify-between">
+                                                <span className="text-[10px] font-black text-teal-800">Live Status</span>
+                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[9px] font-bold">
+                                                    ● Online 24/7
+                                                </span>
+                                            </div>
+                                            <div className="flex items-end gap-1.5 h-12 px-1">
+                                                <div className="flex-1 bg-teal-200 rounded-t-md h-5" />
+                                                <div className="flex-1 bg-teal-300 rounded-t-md h-7" />
+                                                <div className="flex-1 bg-teal-400 rounded-t-md h-9" />
+                                                <div className="flex-1 bg-emerald-500 rounded-t-md h-12" />
+                                                <div className="flex-1 bg-teal-600 rounded-t-md h-10" />
+                                            </div>
+                                        </div>
+                                    ),
+                                },
+                            ].map((st, idx) => {
+                                const Icon = st.icon;
+                                return (
+                                    <div key={idx} className="relative bg-white text-slate-900 rounded-3xl p-5 sm:p-6 shadow-2xl border border-white/90 flex flex-col justify-between space-y-4 hover:-translate-y-1 transition-transform duration-300">
+                                        <div className="flex items-center justify-between">
+                                            <div className="flex items-center gap-2.5">
+                                                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${st.grad} text-white flex items-center justify-center shadow-md shrink-0`}>
+                                                    <Icon className="w-5 h-5" />
+                                                </div>
+                                                <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-extrabold border ${st.badge}`}>
+                                                    STEP {st.step}
+                                                </span>
+                                            </div>
+                                            <span className="text-3xl font-black text-slate-100 select-none font-mono">{st.step}</span>
+                                        </div>
+
+                                        {st.graphic}
+
+                                        <div className="space-y-1.5">
+                                            <h3 className="text-base sm:text-lg font-extrabold text-slate-900">{st.t}</h3>
+                                            <p className="text-xs text-slate-600 leading-relaxed">{st.d}</p>
+                                        </div>
                                     </div>
-                                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-extrabold ${st.badge}`}>STEP {st.step}</span>
-                                    <h3 className="text-base font-extrabold text-slate-900">{st.t}</h3>
-                                    <p className="text-xs text-slate-600 leading-relaxed">{st.d}</p>
-                                </div>
-                            );
-                        })}
+                                );
+                            })}
+                        </div>
                     </div>
                 </div>
             </section>
