@@ -28,15 +28,46 @@ class LandingController extends Controller
     {
         $baseUrl = rtrim(url('/'), '/');
         $lastmod = now()->toAtomString();
+        $excludedPrefixes = ['zhadmin', 'api', 'sanctum', '_ignition', 'up', 'robots.txt', 'sitemap.xml'];
+
+        $paths = collect(\Illuminate\Support\Facades\Route::getRoutes())
+            ->filter(function ($route) use ($excludedPrefixes) {
+                if (! in_array('GET', $route->methods(), true)) {
+                    return false;
+                }
+                $uri = ltrim($route->uri(), '/');
+                if (str_contains($uri, '{')) {
+                    return false;
+                }
+                foreach ($excludedPrefixes as $prefix) {
+                    if ($uri === $prefix || str_starts_with($uri, $prefix . '/')) {
+                        return false;
+                    }
+                }
+                return true;
+            })
+            ->map(fn ($route) => '/' . ltrim($route->uri(), '/'))
+            ->map(fn ($p) => $p === '//' ? '/' : $p)
+            ->unique()
+            ->values();
+
+        if ($paths->isEmpty()) {
+            $paths = collect(['/']);
+        }
+
         $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
-            ."<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
-            ."  <url>\n"
-            ."    <loc>{$baseUrl}/</loc>\n"
-            ."    <lastmod>{$lastmod}</lastmod>\n"
-            ."    <changefreq>weekly</changefreq>\n"
-            ."    <priority>1.0</priority>\n"
-            ."  </url>\n"
-            ."</urlset>\n";
+            ."<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
+        foreach ($paths as $path) {
+            $loc = $path === '/' ? "{$baseUrl}/" : "{$baseUrl}{$path}";
+            $priority = $path === '/' ? '1.0' : '0.8';
+            $xml .= "  <url>\n"
+                ."    <loc>" . e($loc) . "</loc>\n"
+                ."    <lastmod>{$lastmod}</lastmod>\n"
+                ."    <changefreq>weekly</changefreq>\n"
+                ."    <priority>{$priority}</priority>\n"
+                ."  </url>\n";
+        }
+        $xml .= "</urlset>\n";
 
         return response($xml, 200)->header('Content-Type', 'application/xml');
     }
