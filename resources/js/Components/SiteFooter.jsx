@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from '@inertiajs/react';
 import { Phone, Mail, MapPin, GraduationCap } from 'lucide-react';
+import ScrollProgressTop from '@/Components/ScrollProgressTop';
 
 export default function SiteFooter({ settings = {}, lang = 'bn', onBookDemo = null }) {
     const tr = (bn, en) => (lang === 'en' ? (en || bn) : (bn || en));
@@ -86,11 +87,12 @@ export default function SiteFooter({ settings = {}, lang = 'bn', onBookDemo = nu
                 <div className="container mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500">
                     <p>© {new Date().getFullYear()} {brandName}. {tr('সর্বস্বত্ব সংরক্ষিত।', 'All rights reserved.')}</p>
                     <div className="flex items-center gap-4">
-                        <Link href="/privacy" className="hover:text-white transition">{tr('গোপনীয়তা নীতি (Privacy)', 'Privacy Policy')}</Link>
-                        <Link href="/terms" className="hover:text-white transition">{tr('শর্তাবলী (Terms)', 'Terms of Service')}</Link>
+                        <Link href="/privacy" className="hover:text-white transition">গোপনীয়তা নীতি</Link>
+                        <Link href="/terms" className="hover:text-white transition">শর্তাবলী</Link>
                     </div>
                 </div>
             </div>
+            <ScrollProgressTop />
         </footer>
     );
 }

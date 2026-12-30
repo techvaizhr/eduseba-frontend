@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import SiteHeader from '@/Components/SiteHeader';
 import SiteFooter from '@/Components/SiteFooter';
+import { formatBnDate } from '@/utils/formatBnDate';
 import { Search, ArrowRight, Calendar, BookOpen, MessageCircle, ExternalLink } from 'lucide-react';
 
 export default function GuideIndex({ guides = [], categories = [], settings = {}, seo = {} }) {
@@ -30,7 +31,7 @@ export default function GuideIndex({ guides = [], categories = [], settings = {}
     const gridItems = featured ? filtered.slice(1, visibleCount + 1) : filtered.slice(0, visibleCount);
     const hasMore = (featured ? filtered.length - 1 : filtered.length) > visibleCount;
 
-    const fmtDate = (d) => (d ? String(d).slice(0, 10) : '');
+    const fmtDate = (d) => formatBnDate(d);
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">

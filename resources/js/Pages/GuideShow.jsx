@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import SiteHeader from '@/Components/SiteHeader';
 import SiteFooter from '@/Components/SiteFooter';
+import { formatBnDate } from '@/utils/formatBnDate';
 import {
     Calendar,
     ChevronRight,
@@ -44,7 +45,7 @@ export default function GuideShow({ guide = {}, relatedGuides = [], settings = {
     const phoneHref = `tel:${String(phone).replace(/[^+\d]/g, '')}`;
     const whatsappClean = String(settings.whatsapp_number || '8801737930136').replace(/[^\d]/g, '');
     const whatsappUrl = `https://wa.me/${whatsappClean}?text=${encodeURIComponent(`আসসালামু আলাইকুম, আমি "${guide.title}" গাইড পড়ে EduSeba সম্পর্কে জানতে চাই।`)}`;
-    const fmtDate = (d) => (d ? String(d).slice(0, 10) : '');
+    const fmtDate = (d) => formatBnDate(d);
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">

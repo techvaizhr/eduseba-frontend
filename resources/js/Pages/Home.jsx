@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import SiteHeader from '@/Components/SiteHeader';
 import SiteFooter from '@/Components/SiteFooter';
+import { formatBnDate } from '@/utils/formatBnDate';
 import {
     CheckCircle2,
     ExternalLink,
@@ -160,11 +161,11 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
 
     // Showcase Tabs ("Software-টা দেখুন")
     const defaultShowcaseTabs = [
-        { tab: tr('Admin প্যানেল', 'Admin Panel'), title: tr('সম্পূর্ণ অ্যাডমিন ড্যাশবোর্ড', 'Complete Admin Dashboard'), desc: tr('এক স্ক্রিনেই আজকের হাজিরা, ফি আদায়, বকেয়া ও প্রতিষ্ঠানের সব রিপোর্ট দেখুন।', 'View today’s attendance, fee collection, dues & full institutional reports on one screen.'), caption: 'Admin Dashboard Preview', image_url: '' },
-        { tab: tr('শিক্ষক প্যানেল', 'Teacher Panel'), title: tr('শিক্ষকদের নিজস্ব প্যানেল', 'Dedicated Teacher Panel'), desc: tr('নিজের ক্লাস রুটিন, মোবাইল/IP-লক হাজিরা, প্রশ্নপত্র তৈরি ও AI সহায়তা।', 'Personal class routine, mobile/IP-locked attendance, question paper builder & AI support.'), caption: 'Teacher Panel Preview', image_url: '' },
-        { tab: tr('অভিভাবক-শিক্ষার্থী প্যানেল', 'Student Portal'), title: tr('শিক্ষার্থী ও অভিভাবক পোর্টাল', 'Student & Guardian Portal'), desc: tr('রুটিন, হাজিরার হিসাব, পরীক্ষার ফলাফল, অনলাইন ফি পেমেন্ট ও AI স্টাডি হেল্প।', 'Class routine, attendance logs, exam results, online fee payment & AI study help.'), caption: 'Student Portal Preview', image_url: '' },
-        { tab: tr('হাজিরা ডিভাইস ও SMS', 'Attendance & SMS'), title: tr('ZKTeco ডিভাইস + তাৎক্ষণিক SMS', 'ZKTeco Device + Instant SMS'), desc: tr('ডিভাইসে পাঞ্চ বা মোবাইল চেক-ইনের সাথে সাথেই অভিভাবকের কাছে SMS পৌঁছে যাবে।', 'Instant SMS alerts to parents on every biometric punch or mobile check-in.'), caption: 'Attendance & SMS Preview', image_url: '' },
-        { tab: tr('ফি-র রসিদ ও মেমো', 'Fee Invoice'), title: tr('লেজার-ফ্রেন্ডলি ইনভয়েস ও রসিদ', 'Laser-Friendly Fee Invoices'), desc: tr('A4 বা A5 সাইজে পরিষ্কার সাদা-কালো ফি আদায়ের রসিদ ও স্বাক্ষরসহ প্রিন্ট।', 'Clean black-and-white A4/A5 fee receipts with dynamic authorized signatures.'), caption: 'Fee Receipt Preview', image_url: '' },
+        { tab: tr('অ্যাডমিন প্যানেল', 'Admin Panel'), title: tr('সম্পূর্ণ অ্যাডমিন ড্যাশবোর্ড', 'Complete Admin Dashboard'), desc: tr('এক স্ক্রিনেই আজকের হাজিরা, ফি আদায়, বকেয়া ও প্রতিষ্ঠানের সব রিপোর্ট দেখুন।', 'View today’s attendance, fee collection, dues & full institutional reports on one screen.'), alt: 'অ্যাডমিন ড্যাশবোর্ড — স্কুল ম্যানেজমেন্ট সফটওয়্যার EduSeba', caption: 'অ্যাডমিন ড্যাশবোর্ড', image_url: '' },
+        { tab: tr('শিক্ষক প্যানেল', 'Teacher Panel'), title: tr('শিক্ষকদের নিজস্ব প্যানেল', 'Dedicated Teacher Panel'), desc: tr('নিজের ক্লাস রুটিন, মোবাইল/IP-লক হাজিরা, প্রশ্নপত্র তৈরি ও AI সহায়তা।', 'Personal class routine, mobile/IP-locked attendance, question paper builder & AI support.'), alt: 'শিক্ষক প্যানেল — স্কুল ম্যানেজমেন্ট সফটওয়্যার EduSeba', caption: 'শিক্ষক প্যানেল', image_url: '' },
+        { tab: tr('অভিভাবক-শিক্ষার্থী প্যানেল', 'Student Portal'), title: tr('শিক্ষার্থী ও অভিভাবক পোর্টাল', 'Student & Guardian Portal'), desc: tr('রুটিন, হাজিরার হিসাব, পরীক্ষার ফলাফল, অনলাইন ফি পেমেন্ট ও AI স্টাডি হেল্প।', 'Class routine, attendance logs, exam results, online fee payment & AI study help.'), alt: 'শিক্ষার্থী ও অভিভাবক পোর্টাল — EduSeba', caption: 'শিক্ষার্থী ও অভিভাবক পোর্টাল', image_url: '' },
+        { tab: tr('হাজিরা ডিভাইস ও SMS', 'Attendance & SMS'), title: tr('ZKTeco ডিভাইস + তাৎক্ষণিক SMS', 'ZKTeco Device + Instant SMS'), desc: tr('ডিভাইসে পাঞ্চ বা মোবাইল চেক-ইনের সাথে সাথেই অভিভাবকের কাছে SMS পৌঁছে যাবে।', 'Instant SMS alerts to parents on every biometric punch or mobile check-in.'), alt: 'ZKTeco হাজিরা ও SMS অ্যালার্ট — EduSeba', caption: 'হাজিরা ও SMS অ্যালার্ট', image_url: '' },
+        { tab: tr('ফি-র রসিদ ও মেমো', 'Fee Invoice'), title: tr('লেজার-ফ্রেন্ডলি ইনভয়েস ও রসিদ', 'Laser-Friendly Fee Invoices'), desc: tr('A4 বা A5 সাইজে পরিষ্কার সাদা-কালো ফি আদায়ের রসিদ ও স্বাক্ষরসহ প্রিন্ট।', 'Clean black-and-white A4/A5 fee receipts with dynamic authorized signatures.'), alt: 'ফি আদায়ের রসিদ ও ইনভয়েস — EduSeba', caption: 'ফি রসিদ ও ইনভয়েস', image_url: '' },
     ];
     const showcaseTabs = (() => {
         const parsed = safeJson(settings.showcase_tabs_json, []);
@@ -191,9 +192,9 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
 
     // 3 Onboarding Steps (with real screenshot slots)
     const defaultSteps = [
-        { step: '01', title: tr('ডেমো দেখুন ও বুক করুন', 'Explore Demo & Book'), desc: tr('লাইভ ডেমো পরীক্ষা করুন অথবা ফর্ম পূরণ করে আপনার প্রতিষ্ঠানের ধরন জানান।', 'Try the live demo or submit your institution details to book a guided walkthrough.'), image_url: '' },
-        { step: '02', title: tr('নিজস্ব ডোমেইন ও আলাদা ডাটাবেজ', 'Custom Domain & Isolated DB'), desc: tr('আপনার প্রতিষ্ঠানের ডোমেইনে আলাদা সুরক্ষিত ডাটাবেজ ও লোগো-কালার সেটআপ করা হবে।', 'We configure your own domain, isolated database, logo & brand theme.'), image_url: '' },
-        { step: '03', title: tr('লাইভ ড্যাশবোর্ডে কাজ শুরু', 'Go Live with Training'), desc: tr('স্টাফ ট্রেনিং ও ডেডিকেটেড সাপোর্টসহ দ্রুত আপনার প্রতিষ্ঠান ডিজিটালভাবে চালু করুন।', 'Launch smoothly with staff training and dedicated ongoing support.'), image_url: '' },
+        { step: '১', title: tr('ডেমো দেখুন ও বুক করুন', 'Explore Demo & Book'), desc: tr('লাইভ ডেমো পরীক্ষা করুন অথবা ফর্ম পূরণ করে আপনার প্রতিষ্ঠানের ধরন জানান।', 'Try the live demo or submit your institution details to book a guided walkthrough.'), image_url: '' },
+        { step: '২', title: tr('নিজস্ব ডোমেইন ও আলাদা ডাটাবেজ', 'Custom Domain & Isolated DB'), desc: tr('আপনার প্রতিষ্ঠানের ডোমেইনে আলাদা সুরক্ষিত ডাটাবেজ ও লোগো-কালার সেটআপ করা হবে।', 'We configure your own domain, isolated database, logo & brand theme.'), image_url: '' },
+        { step: '৩', title: tr('লাইভ ড্যাশবোর্ডে কাজ শুরু', 'Go Live with Training'), desc: tr('স্টাফ ট্রেনিং ও ডেডিকেটেড সাপোর্টসহ দ্রুত আপনার প্রতিষ্ঠান ডিজিটালভাবে চালু করুন।', 'Launch smoothly with staff training and dedicated ongoing support.'), image_url: '' },
     ];
     const onboardingSteps = (() => {
         const parsed = safeJson(settings.onboarding_steps_json, []);
@@ -307,9 +308,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                         key={i}
                                         type="button"
                                         onClick={() => setActiveHeroTab(i)}
-                                        className={`px-3.5 py-2 rounded-xl text-sm font-extrabold transition ${
-                                            activeHeroTab === i ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20'
-                                        }`}
+                                        className={`px-3.5 py-2 rounded-xl text-sm font-extrabold transition ${activeHeroTab === i ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20'
+                                            }`}
                                     >
                                         {t.tab}
                                     </button>
@@ -320,21 +320,27 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                 const cur = heroTabs[activeHeroTab] || heroTabs[0];
                                 return (
                                     <div className="space-y-3">
-                                        <div className="aspect-video rounded-2xl overflow-hidden bg-slate-900/90 border border-white/10 flex items-center justify-center">
-                                            {cur.image_url ? (
-                                                <img src={cur.image_url} alt={cur.title} className="w-full h-full object-cover object-top" />
-                                            ) : (
-                                                <div className="p-6 text-center space-y-2 text-slate-300">
-                                                    <ImageIcon className="w-9 h-9 mx-auto text-indigo-300" />
-                                                    <p className="font-extrabold text-sm text-white">{cur.title}</p>
-                                                    <p className="text-xs text-slate-400">স্ক্রিনশট / ছবি /zhadmin থেকে যুক্ত করুন</p>
+                                        {cur.image_url ? (
+                                            <div className="aspect-video rounded-2xl overflow-hidden bg-slate-900/90 border border-white/10">
+                                                <img src={cur.image_url} alt={cur.alt || `${cur.title} — স্কুল ম্যানেজমেন্ট সফটওয়্যার ${brandName}`} className="w-full h-full object-cover object-top" />
+                                            </div>
+                                        ) : (
+                                            <div className="rounded-2xl bg-slate-900/80 border border-white/10 p-6 sm:p-8 flex items-start gap-4">
+                                                <div className="w-12 h-12 rounded-2xl bg-indigo-600/30 border border-indigo-400/40 text-indigo-300 flex items-center justify-center shrink-0">
+                                                    <Sparkles className="w-6 h-6" />
                                                 </div>
-                                            )}
-                                        </div>
-                                        <div className="px-1 space-y-1">
-                                            <h3 className="font-extrabold text-lg text-white">{cur.title}</h3>
-                                            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">{cur.desc}</p>
-                                        </div>
+                                                <div className="space-y-1.5 text-left">
+                                                    <h3 className="font-extrabold text-lg text-white">{cur.title}</h3>
+                                                    <p className="text-sm sm:text-base text-slate-300 leading-relaxed">{cur.desc}</p>
+                                                </div>
+                                            </div>
+                                        )}
+                                        {cur.image_url && (
+                                            <div className="px-1 space-y-1">
+                                                <h3 className="font-extrabold text-lg text-white">{cur.title}</h3>
+                                                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">{cur.desc}</p>
+                                            </div>
+                                        )}
                                     </div>
                                 );
                             })()}
@@ -350,7 +356,7 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                         <div key={idx} className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-md/30 space-y-1">
                             <p className="text-2xl sm:text-3xl font-black text-indigo-700 tabular-nums">{s.value}</p>
                             <p className="text-base font-extrabold text-slate-900">{tObj(s, 'label_bn', 'label_en', s.label) || s.label}</p>
-                            <p className="text-sm text-slate-500">{s.desc || tr('সব প্রতিষ্ঠানে সমান সুবিধা', 'Same power for every institution')}</p>
+                            <p className="text-sm text-slate-500">{s.desc || defaultStats[idx]?.desc || ''}</p>
                         </div>
                     ))}
                 </div>
@@ -370,7 +376,7 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                         <div key={idx} className="bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-xl transition overflow-hidden flex flex-col">
                             <div className="aspect-video bg-slate-100 overflow-hidden">
                                 {inst.image_url ? (
-                                    <img src={inst.image_url} alt={inst.type} loading="lazy" className="w-full h-full object-cover" />
+                                    <img src={inst.image_url} alt={inst.alt || `${inst.type} ম্যানেজমেন্ট সফটওয়্যার ${brandName}`} loading="lazy" className="w-full h-full object-cover" />
                                 ) : (
                                     <div className="w-full h-full bg-gradient-to-br from-slate-900 to-indigo-950 flex flex-col items-center justify-center text-white p-4 text-center">
                                         <GraduationCap className="w-8 h-8 text-indigo-300 mb-1" />
@@ -399,7 +405,7 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                 <div className="container mx-auto px-4 max-w-7xl space-y-8">
                     <div className="text-center max-w-2xl mx-auto space-y-2">
                         <span className="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-sm">{tr('লাইভ প্যানেল প্রিভিউ', 'Live Panel Preview')}</span>
-                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">{tr('Software-টা দেখুন', 'See the Software in Action')}</h2>
+                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">সফটওয়্যারটা দেখুন</h2>
                     </div>
 
                     <div className="flex flex-wrap justify-center gap-2">
@@ -408,9 +414,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                 key={i}
                                 type="button"
                                 onClick={() => setActiveShowcase(i)}
-                                className={`px-4 py-2 rounded-xl text-sm sm:text-base font-extrabold transition ${
-                                    activeShowcase === i ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                                }`}
+                                className={`px-4 py-2 rounded-xl text-sm sm:text-base font-extrabold transition ${activeShowcase === i ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                                    }`}
                             >
                                 {t.tab}
                             </button>
@@ -421,25 +426,32 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                         const cur = showcaseTabs[activeShowcase] || showcaseTabs[0];
                         return (
                             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-slate-50 rounded-3xl p-5 sm:p-8 border border-slate-200/80">
-                                <div className="lg:col-span-8 space-y-2">
-                                    <div className="aspect-video rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 flex items-center justify-center">
-                                        {cur.image_url ? (
-                                            <img src={cur.image_url} alt={cur.caption || cur.title} loading="lazy" className="w-full h-full object-cover object-top" />
-                                        ) : (
-                                            <div className="text-center text-slate-300 p-8 space-y-2">
-                                                <ImageIcon className="w-10 h-10 mx-auto text-indigo-300" />
-                                                <p className="font-bold text-base text-white">{cur.title}</p>
-                                                <p className="text-sm text-slate-400">বড় স্ক্রিনশট /zhadmin থেকে আপলোড করুন</p>
+                                {cur.image_url ? (
+                                    <>
+                                        <div className="lg:col-span-8 space-y-2">
+                                            <div className="aspect-video rounded-2xl overflow-hidden bg-slate-900 border border-slate-200">
+                                                <img src={cur.image_url} alt={cur.alt || `${cur.title} — স্কুল ম্যানেজমেন্ট সফটওয়্যার ${brandName}`} loading="lazy" className="w-full h-full object-cover object-top" />
                                             </div>
-                                        )}
+                                            {cur.caption && <p className="text-sm text-slate-500 text-center font-semibold">{cur.caption}</p>}
+                                        </div>
+                                        <div className="lg:col-span-4 space-y-3 text-left">
+                                            <span className="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-sm font-extrabold inline-block">{cur.tab}</span>
+                                            <h3 className="text-2xl font-black text-slate-900">{cur.title}</h3>
+                                            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">{cur.desc}</p>
+                                        </div>
+                                    </>
+                                ) : (
+                                    <div className="lg:col-span-12 flex flex-col sm:flex-row items-start sm:items-center gap-5 text-left">
+                                        <div className="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                                            <GraduationCap className="w-7 h-7" />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <span className="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-sm font-extrabold inline-block">{cur.tab}</span>
+                                            <h3 className="text-2xl font-black text-slate-900">{cur.title}</h3>
+                                            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">{cur.desc}</p>
+                                        </div>
                                     </div>
-                                    {cur.caption && <p className="text-sm text-slate-500 text-center font-semibold">{cur.caption}</p>}
-                                </div>
-                                <div className="lg:col-span-4 space-y-3 text-left">
-                                    <span className="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-sm font-extrabold inline-block">{cur.tab}</span>
-                                    <h3 className="text-2xl font-black text-slate-900">{cur.title}</h3>
-                                    <p className="text-base sm:text-lg text-slate-600 leading-relaxed">{cur.desc}</p>
-                                </div>
+                                )}
                             </div>
                         );
                     })()}
@@ -502,19 +514,14 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {onboardingSteps.map((st, idx) => (
-                            <div key={idx} className="bg-white text-slate-900 rounded-3xl p-5 border border-slate-200 shadow-xl space-y-4 text-left">
-                                <div className="aspect-video rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center">
-                                    {st.image_url ? (
-                                        <img src={st.image_url} alt={st.title} loading="lazy" className="w-full h-full object-cover" />
-                                    ) : (
-                                        <div className="text-center text-slate-400 p-4">
-                                            <Rocket className="w-7 h-7 mx-auto text-indigo-600 mb-1" />
-                                            <span className="text-sm font-bold">ধাপ {st.step} স্ক্রিনশট (/zhadmin)</span>
-                                        </div>
-                                    )}
-                                </div>
-                                <div className="space-y-1.5">
-                                    <span className="inline-block px-3 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-mono font-extrabold text-xs">STEP {st.step}</span>
+                            <div key={idx} className="bg-white text-slate-900 rounded-3xl p-6 border border-slate-200 shadow-xl space-y-4 text-left">
+                                {st.image_url && (
+                                    <div className="aspect-video rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
+                                        <img src={st.image_url} alt={st.alt || `${st.title} — ${brandName}`} loading="lazy" className="w-full h-full object-cover" />
+                                    </div>
+                                )}
+                                <div className="space-y-2">
+                                    <span className="inline-block px-3 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-sm">ধাপ {['১', '২', '৩'][idx] || st.step}</span>
                                     <h3 className="text-xl font-extrabold text-slate-900">{st.title}</h3>
                                     <p className="text-base text-slate-600 leading-relaxed">{st.desc}</p>
                                 </div>
@@ -562,7 +569,7 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                     </div>
                                     <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
                                         <div className="flex flex-wrap gap-1.5">
-                                            {['Admin', 'শিক্ষক', 'শিক্ষার্থী'].map((p) => (
+                                            {['অ্যাডমিন', 'শিক্ষক', 'শিক্ষার্থী'].map((p) => (
                                                 <span key={p} className="px-3 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">{p} প্যানেল</span>
                                             ))}
                                         </div>
@@ -598,18 +605,16 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
             {/* 1.9 Comparison (BEFORE Pricing) */}
             <section className="py-14 container mx-auto px-4 max-w-6xl space-y-8">
                 <div className="text-center max-w-2xl mx-auto space-y-2">
-                        <span className="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-sm">{tr('পার্থক্য দেখুন', 'See the Difference')}</span>
-                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">{tr(`হাতে লেখা খাতা বনাম ${brandName}`, `Paper Registers vs ${brandName}`)}</h2>
+                    <span className="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-sm">{tr('পার্থক্য দেখুন', 'See the Difference')}</span>
+                    <h2 className="text-2xl sm:text-4xl font-black text-slate-900">{tr(`হাতে লেখা খাতা বনাম ${brandName}`, `Paper Registers vs ${brandName}`)}</h2>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="bg-white rounded-3xl p-6 border border-rose-200 space-y-4 text-left">
-                        <div className="aspect-video rounded-2xl overflow-hidden bg-rose-50 border border-rose-100 flex items-center justify-center">
-                            {settings.comparison_old_image ? (
+                        {settings.comparison_old_image && (
+                            <div className="aspect-video rounded-2xl overflow-hidden bg-rose-50 border border-rose-100">
                                 <img src={settings.comparison_old_image} alt="কাগজ-খাতা পদ্ধতি" loading="lazy" className="w-full h-full object-cover" />
-                            ) : (
-                                <span className="text-sm font-bold text-rose-500">পুরনো খাতা-রেজিস্টার ছবি (/zhadmin)</span>
-                            )}
-                        </div>
+                            </div>
+                        )}
                         <h3 className="text-xl font-black text-rose-800">পুরনো খাতা ও রেজিস্টার পদ্ধতি</h3>
                         <ul className="space-y-2.5 text-base text-slate-600 list-disc pl-5">
                             <li>হাজিরা খাতায় লেখা ও অভিভাবকদের আলাদাভাবে জানানো সময়সাপেক্ষ</li>
@@ -619,13 +624,11 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                     </div>
 
                     <div className="bg-white rounded-3xl p-6 border-2 border-indigo-600 space-y-4 text-left shadow-md">
-                        <div className="aspect-video rounded-2xl overflow-hidden bg-indigo-50 border border-indigo-100 flex items-center justify-center">
-                            {settings.comparison_new_image ? (
+                        {settings.comparison_new_image && (
+                            <div className="aspect-video rounded-2xl overflow-hidden bg-indigo-50 border border-indigo-100">
                                 <img src={settings.comparison_new_image} alt="EduSeba ডিজিটাল পদ্ধতি" loading="lazy" className="w-full h-full object-cover" />
-                            ) : (
-                                <span className="text-xs font-bold text-indigo-600">মোবাইল SMS ও ড্যাশবোর্ড ছবি (/zhadmin)</span>
-                            )}
-                        </div>
+                            </div>
+                        )}
                         <h3 className="text-xl font-black text-indigo-900">{brandName} ডিজিটাল পদ্ধতি</h3>
                         <ul className="space-y-2.5 text-base text-slate-700">
                             <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-1" /> <span>হাজিরার সাথে সাথেই অভিভাবকের মোবাইলে অটো SMS</span></li>
@@ -675,7 +678,7 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                 </div>
                                 <ul className="space-y-2.5 text-base text-indigo-100 pt-2">
                                     <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-1" /> <span>মাসিক প্যাকেজের সব সুবিধা</span></li>
-                                    <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-1" /> <span>একসাথে ২ মাসের (৳4,000) সরাসরি সাশ্রয়</span></li>
+                                    <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-1" /> <span>একসাথে 2 মাসের (৳4,000) সরাসরি সাশ্রয়</span></li>
                                     <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-1" /> <span>অগ্রাধিকারভিত্তিক সাপোর্ট ও সেটআপ</span></li>
                                 </ul>
                             </div>
@@ -763,6 +766,7 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                         <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 text-white text-xs font-extrabold">{g.category}</span>
                                     </div>
                                     <div className="p-5 flex-1 flex flex-col justify-between space-y-2">
+                                        {g.published_at && <p className="text-xs font-bold text-slate-500">{formatBnDate(g.published_at)}</p>}
                                         <h3 className="font-extrabold text-lg text-slate-900 group-hover:text-indigo-600 transition">{g.title}</h3>
                                         {g.excerpt && <p className="text-base text-slate-600 line-clamp-2">{g.excerpt}</p>}
                                         <span className="text-sm font-extrabold text-indigo-600 inline-flex items-center gap-1 pt-2">বিস্তারিত পড়ুন <ArrowRight className="w-4 h-4" /></span>
@@ -869,7 +873,7 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                             </div>
                             <div>
                                 <label className="block font-bold text-slate-700 mb-1">শিক্ষার্থী সংখ্যা (আনুমানিক — দাম সবার জন্য একই)</label>
-                                <input type="text" value={leadForm.student_count} onChange={(e) => setLeadForm({ ...leadForm, student_count: e.target.value })} placeholder="যেমন: ৫০০" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold" />
+                                <input type="text" value={leadForm.student_count} onChange={(e) => setLeadForm({ ...leadForm, student_count: e.target.value })} placeholder="যেমন: 500" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold" />
                             </div>
                             <div>
                                 <label className="block font-bold text-slate-700 mb-1">প্যাকেজ (ঐচ্ছিক)</label>
@@ -904,22 +908,22 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                     <div className="bg-white text-slate-900 rounded-3xl max-w-lg w-full max-h-[90dvh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
                         <div className="px-6 py-4 bg-slate-50 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0">
                             <div>
-                                <span className="inline-block px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-extrabold mb-1">ফ্রি ডেমো বুকিং</span>
-                                <h3 className="font-black text-lg text-slate-900">আপনার প্রতিষ্ঠানের ডেমো বুক করুন</h3>
+                                <span className="inline-block px-3 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-extrabold mb-1">ফ্রি ডেমো বুকিং</span>
+                                <h3 className="font-black text-xl text-slate-900">আপনার প্রতিষ্ঠানের জন্য ডেমো বুক করুন</h3>
                             </div>
                             <button type="button" onClick={() => setBookModalOpen(false)} className="p-2 rounded-xl text-slate-400 hover:bg-slate-200/60"><X className="w-5 h-5" /></button>
                         </div>
-                        <form onSubmit={handleLeadSubmit} className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm overflow-y-auto [scrollbar-width:thin]">
+                        <form onSubmit={handleLeadSubmit} className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-base overflow-y-auto [scrollbar-width:thin]">
                             <div>
-                                <label className="block font-bold text-slate-700 mb-1 text-xs">আপনার নাম *</label>
+                                <label className="block font-bold text-slate-700 mb-1 text-sm">আপনার নাম *</label>
                                 <input type="text" required value={leadForm.name} onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
                             </div>
                             <div>
-                                <label className="block font-bold text-slate-700 mb-1 text-xs">মোবাইল নম্বর *</label>
+                                <label className="block font-bold text-slate-700 mb-1 text-sm">মোবাইল নম্বর *</label>
                                 <input type="tel" required value={leadForm.phone} onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })} placeholder="017XXXXXXXX" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-mono font-bold" />
                             </div>
                             <div>
-                                <label className="block font-bold text-slate-700 mb-1 text-xs">প্রতিষ্ঠানের ধরন *</label>
+                                <label className="block font-bold text-slate-700 mb-1 text-sm">প্রতিষ্ঠানের ধরন *</label>
                                 <select required value={leadForm.institution_type} onChange={(e) => setLeadForm({ ...leadForm, institution_type: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold">
                                     <option value="">নির্বাচন করুন</option>
                                     <option value="কিন্ডারগার্টেন">কিন্ডারগার্টেন</option>
@@ -929,25 +933,29 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                 </select>
                             </div>
                             <div>
-                                <label className="block font-bold text-slate-700 mb-1 text-xs">প্রতিষ্ঠানের নাম *</label>
+                                <label className="block font-bold text-slate-700 mb-1 text-sm">প্রতিষ্ঠানের নাম *</label>
                                 <input type="text" required value={leadForm.institution_name} onChange={(e) => setLeadForm({ ...leadForm, institution_name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
                             </div>
                             <div>
-                                <label className="block font-bold text-slate-700 mb-1 text-xs">শিক্ষার্থী সংখ্যা (দাম fixed)</label>
-                                <input type="text" value={leadForm.student_count} onChange={(e) => setLeadForm({ ...leadForm, student_count: e.target.value })} placeholder="যেমন: ৫০০" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
+                                <label className="block font-bold text-slate-700 mb-1 text-sm">শিক্ষার্থী সংখ্যা (আনুমানিক — দাম সবার জন্য একই)</label>
+                                <input type="text" value={leadForm.student_count} onChange={(e) => setLeadForm({ ...leadForm, student_count: e.target.value })} placeholder="যেমন: 500" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
                             </div>
                             <div>
-                                <label className="block font-bold text-slate-700 mb-1 text-xs">প্যাকেজ</label>
+                                <label className="block font-bold text-slate-700 mb-1 text-sm">প্যাকেজ (ঐচ্ছিক)</label>
                                 <select value={leadForm.plan_interest} onChange={(e) => setLeadForm({ ...leadForm, plan_interest: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold">
                                     <option value="">নির্বাচন করুন</option>
-                                    <option value="Monthly">মাসিক (৳2,000)</option>
-                                    <option value="Yearly">বার্ষিক (৳20,000)</option>
+                                    <option value="Monthly">মাসিক (৳2,000/মাস)</option>
+                                    <option value="Yearly">বার্ষিক (৳20,000/বছর — ২ মাস ছাড়)</option>
                                 </select>
                             </div>
-                            <button type="submit" disabled={submitting} className="sm:col-span-2 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm">
+                            <div className="sm:col-span-2">
+                                <label className="block font-bold text-slate-700 mb-1 text-sm">বার্তা (ঐচ্ছিক)</label>
+                                <textarea rows={2} value={leadForm.message} onChange={(e) => setLeadForm({ ...leadForm, message: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-semibold" />
+                            </div>
+                            <button type="submit" disabled={submitting} className="sm:col-span-2 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base">
                                 {submitting ? 'পাঠানো হচ্ছে...' : 'ডেমো বুকিং কনফার্ম করুন'}
                             </button>
-                            <p className="sm:col-span-2 text-center text-xs text-slate-500">{settings.form_assurance_text || 'ডেমো সম্পূর্ণ ফ্রি — কোনো স্প্যাম করা হবে না।'}</p>
+                            <p className="sm:col-span-2 text-center text-sm text-slate-500 font-semibold">{settings.form_assurance_text || 'ডেমো সম্পূর্ণ ফ্রি — কোনো অপ্রয়োজনীয় কল বা স্প্যাম করা হবে না।'}</p>
                         </form>
                     </div>
                 </div>
@@ -966,13 +974,14 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                 </button>
             </div>
 
-            {/* Floating WhatsApp (Desktop only so mobile bottom bar & forms are never overlapped) */}
+            {/* Floating WhatsApp (Desktop only; positioned above ScrollProgressTop) */}
             <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                title="Chat on WhatsApp"
-                className="hidden md:flex fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl items-center justify-center transition-transform hover:scale-110"
+                title="WhatsApp-এ কথা বলুন"
+                aria-label="WhatsApp-এ কথা বলুন"
+                className="hidden md:flex fixed bottom-20 right-5 z-40 w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl items-center justify-center transition-transform hover:scale-110"
             >
                 <MessageCircle className="w-6 h-6" />
             </a>

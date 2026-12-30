@@ -111,10 +111,42 @@ export default function Dashboard({ settings = {}, leads = [], stats = {}, guide
     const [faqsList, setFaqsList] = useState(() => safeJson(settings.faqs_json, []));
     const [testimonialsList, setTestimonialsList] = useState(() => safeJson(settings.testimonials_json, []));
     const [extraVideos, setExtraVideos] = useState(() => safeJson(settings.extra_videos_json, []));
-    const [heroTabs, setHeroTabs] = useState(() => safeJson(settings.hero_tabs_json, []));
-    const [institutionTypes, setInstitutionTypes] = useState(() => safeJson(settings.institution_types_json, []));
-    const [showcaseTabs, setShowcaseTabs] = useState(() => safeJson(settings.showcase_tabs_json, []));
-    const [onboardingSteps, setOnboardingSteps] = useState(() => safeJson(settings.onboarding_steps_json, []));
+    const [heroTabs, setHeroTabs] = useState(() => {
+        const parsed = safeJson(settings.hero_tabs_json, []);
+        return parsed.length > 0 ? parsed : [
+            { tab: 'অটো রুটিন', title: '১-ক্লিক অটো ক্লাস রুটিন', desc: 'শিক্ষক, শ্রেণি, শাখা ও রুম অনুযায়ী কনফ্লিক্ট ছাড়াই অটো রুটিন তৈরি এবং পরে ড্র্যাগ-ড্রপ এডিট।', alt: 'অটো ক্লাস রুটিন — EduSeba', image_url: '' },
+            { tab: 'হাজিরা', title: 'ডিভাইসসহ ও ডিভাইস ছাড়া স্মার্ট হাজিরা', desc: 'ZKTeco ডিভাইস ও মোবাইল চেক-ইন, IP Lock এবং সাথে সাথে অভিভাবকের মোবাইলে SMS।', alt: 'স্মার্ট হাজিরা ও SMS — EduSeba', image_url: '' },
+            { tab: 'অনলাইন ফি ও ভর্তি', title: '৫টি পেমেন্ট গেটওয়েসহ অনলাইন ফি ও ভর্তি', desc: 'bKash, SSLCommerz, shurjoPay, aamarPay এবং EPS — অটোমেটিক বা অফিসে পেমেন্ট।', alt: 'অনলাইন ভর্তি ও পেমেন্ট — EduSeba', image_url: '' },
+            { tab: 'AI সহায়তা', title: 'শিক্ষক ও শিক্ষার্থীর জন্য স্মার্ট AI', desc: 'শিক্ষক প্রশ্নপত্র তৈরি করবেন এবং শিক্ষার্থী পড়াশোনায় AI-এর সাহায্য নিতে পারবে।', alt: 'স্মার্ট AI সহায়তা — EduSeba', image_url: '' },
+        ];
+    });
+    const [institutionTypes, setInstitutionTypes] = useState(() => {
+        const parsed = safeJson(settings.institution_types_json, []);
+        return parsed.length > 0 ? parsed : [
+            { type: 'কিন্ডারগার্টেন', problem: 'ছোট শিশুদের হাজিরা, বেতন ও অভিভাবক যোগাযোগ হাতে সামলানো কঠিন।', solution: 'দৈনিক হাজিরার সাথে সাথে অভিভাবকের মোবাইলে SMS, সহজ ফি রসিদ, রুটিন ও অনলাইন ভর্তি।', guide_slug: 'kindergarten-management-software', alt: 'কিন্ডারগার্টেন ম্যানেজমেন্ট সফটওয়্যার — EduSeba', image_url: '' },
+            { type: 'স্কুল', problem: 'অনেক শ্রেণি-শাখার রুটিন, পরীক্ষার ফল ও বকেয়ার হিসাব মেলানো সময়সাপেক্ষ।', solution: '১-ক্লিক অটো রুটিন, ZKTeco বা মোবাইল হাজিরা, পরীক্ষা-ট্যাবুলেশন ও পরিষ্কার বকেয়া হিসাব।', guide_slug: 'school-college-management-software', alt: 'স্কুল ম্যানেজমেন্ট সফটওয়্যার — EduSeba', image_url: '' },
+            { type: 'কলেজ', problem: 'বিভাগভিত্তিক শিক্ষার্থী, অনলাইন ভর্তি পেমেন্ট ও স্টাফ পেরোল ব্যবস্থাপনা জটিল।', solution: 'অনলাইন ভর্তি ও ৫টি পেমেন্ট গেটওয়ে, আলাদা ফি-বেতন কাঠামো ও Google Drive অটো-ব্যাকআপ।', guide_slug: 'school-college-management-software', alt: 'কলেজ ম্যানেজমেন্ট সফটওয়্যার — EduSeba', image_url: '' },
+            { type: 'মাদ্রাসা', problem: 'মাদ্রাসার বিভাগ, বেতন-ভাতা ও আলাদা ইসলামিক ওয়েবসাইট থিম সাধারণ সফটওয়্যারে পাওয়া যায় না।', solution: 'মাদ্রাসার উপযোগী আলাদা ইসলামিক ওয়েবসাইট থিম, কাস্টম জামাত/বিভাগ ও AI প্রশ্ন সহায়তা।', guide_slug: 'madrasa-management-software', alt: 'মাদ্রাসা ম্যানেজমেন্ট সফটওয়্যার — EduSeba', image_url: '' },
+        ];
+    });
+    const [showcaseTabs, setShowcaseTabs] = useState(() => {
+        const parsed = safeJson(settings.showcase_tabs_json, []);
+        return parsed.length > 0 ? parsed : [
+            { tab: 'অ্যাডমিন প্যানেল', title: 'সম্পূর্ণ অ্যাডমিন ড্যাশবোর্ড', desc: 'এক স্ক্রিনেই আজকের হাজিরা, ফি আদায়, বকেয়া ও প্রতিষ্ঠানের সব রিপোর্ট দেখুন।', alt: 'অ্যাডমিন ড্যাশবোর্ড — স্কুল ম্যানেজমেন্ট সফটওয়্যার EduSeba', caption: 'অ্যাডমিন ড্যাশবোর্ড', image_url: '' },
+            { tab: 'শিক্ষক প্যানেল', title: 'শিক্ষকদের নিজস্ব প্যানেল', desc: 'নিজের ক্লাস রুটিন, মোবাইল/IP-লক হাজিরা, প্রশ্নপত্র তৈরি ও AI সহায়তা।', alt: 'শিক্ষক প্যানেল — স্কুল ম্যানেজমেন্ট সফটওয়্যার EduSeba', caption: 'শিক্ষক প্যানেল', image_url: '' },
+            { tab: 'অভিভাবক-শিক্ষার্থী প্যানেল', title: 'শিক্ষার্থী ও অভিভাবক পোর্টাল', desc: 'রুটিন, হাজিরার হিসাব, পরীক্ষার ফলাফল, অনলাইন ফি পেমেন্ট ও AI স্টাডি হেল্প।', alt: 'শিক্ষার্থী ও অভিভাবক পোর্টাল — EduSeba', caption: 'শিক্ষার্থী ও অভিভাবক পোর্টাল', image_url: '' },
+            { tab: 'হাজিরা ডিভাইস ও SMS', title: 'ZKTeco ডিভাইস + তাৎক্ষণিক SMS', desc: 'ডিভাইসে পাঞ্চ বা মোবাইল চেক-ইনের সাথে সাথেই অভিভাবকের কাছে SMS পৌঁছে যাবে।', alt: 'ZKTeco হাজিরা ও SMS অ্যালার্ট — EduSeba', caption: 'হাজিরা ও SMS অ্যালার্ট', image_url: '' },
+            { tab: 'ফি-র রসিদ ও মেমো', title: 'লেজার-ফ্রেন্ডলি ইনভয়েস ও রসিদ', desc: 'A4 বা A5 সাইজে পরিষ্কার সাদা-কালো ফি আদায়ের রসিদ ও স্বাক্ষরসহ প্রিন্ট।', alt: 'ফি আদায়ের রসিদ ও ইনভয়েস — EduSeba', caption: 'ফি রসিদ ও ইনভয়েস', image_url: '' },
+        ];
+    });
+    const [onboardingSteps, setOnboardingSteps] = useState(() => {
+        const parsed = safeJson(settings.onboarding_steps_json, []);
+        return parsed.length > 0 ? parsed : [
+            { step: '১', title: 'ডেমো দেখুন ও বুক করুন', desc: 'লাইভ ডেমো পরীক্ষা করুন অথবা ফর্ম পূরণ করে আপনার প্রতিষ্ঠানের ধরন জানান।', alt: 'ডেমো বুকিং ধাপ — EduSeba', image_url: '' },
+            { step: '২', title: 'নিজস্ব ডোমেইন ও আলাদা ডাটাবেজ', desc: 'আপনার প্রতিষ্ঠানের ডোমেইনে আলাদা সুরক্ষিত ডাটাবেজ ও লোগো-কালার সেটআপ করা হবে।', alt: 'ডোমেইন ও ডাটাবেজ সেটআপ — EduSeba', image_url: '' },
+            { step: '৩', title: 'লাইভ ড্যাশবোর্ডে কাজ শুরু', desc: 'স্টাফ ট্রেনিং ও ডেডিকেটেড সাপোর্টসহ দ্রুত আপনার প্রতিষ্ঠান ডিজিটালভাবে চালু করুন।', alt: 'লাইভ ড্যাশবোর্ড — EduSeba', image_url: '' },
+        ];
+    });
     const [demosList, setDemosList] = useState(() => {
         const parsed = safeJson(settings.demos_json, []);
         if (parsed.length > 0) return parsed;
@@ -132,7 +164,15 @@ export default function Dashboard({ settings = {}, leads = [], stats = {}, guide
         }
         return [];
     });
-    const [statsList] = useState(() => safeJson(settings.stats_json, []));
+    const [statsList, setStatsList] = useState(() => {
+        const parsed = safeJson(settings.stats_json, []);
+        return parsed.length > 0 ? parsed : [
+            { value: '150+', label_bn: 'সক্রিয় প্রতিষ্ঠান', desc: 'কিন্ডারগার্টেন, স্কুল, কলেজ ও মাদ্রাসা' },
+            { value: '45,000+', label_bn: 'শিক্ষার্থী ম্যানেজড', desc: 'কোনো শিক্ষার্থী সংখ্যার লিমিট নেই' },
+            { value: '99.9%', label_bn: 'সার্ভার আপটাইম', desc: 'প্রতিটি প্রতিষ্ঠানের জন্য আলাদা ডাটাবেজ' },
+            { value: '24/7', label_bn: 'ডেডিকেটেড সাপোর্ট', desc: 'ফোন, WhatsApp ও অনলাইন সহায়তা' },
+        ];
+    });
 
     const [accountForm, setAccountForm] = useState({
         name: auth?.user?.name || '',
@@ -744,6 +784,8 @@ export default function Dashboard({ settings = {}, leads = [], stats = {}, guide
                         <LandingMediaManager
                             form={form}
                             setForm={setForm}
+                            statsList={statsList}
+                            setStatsList={setStatsList}
                             heroTabs={heroTabs}
                             setHeroTabs={setHeroTabs}
                             institutionTypes={institutionTypes}

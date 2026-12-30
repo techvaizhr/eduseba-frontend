@@ -139,14 +139,15 @@ class LandingController extends Controller
     public function privacy()
     {
         $settings = SiteSetting::allMap();
+        $title = $settings['page_privacy_title'] ?? 'গোপনীয়তা নীতি';
         return Inertia::render('StaticPage', [
             'pageKey' => 'privacy',
-            'title' => $settings['page_privacy_title'] ?? 'গোপনীয়তা নীতি (Privacy Policy)',
+            'title' => $title,
             'content' => $settings['page_privacy_body'] ?? '',
             'settings' => $settings,
             'seo' => [
-                'title' => 'Privacy Policy — ' . ($settings['brand_name'] ?? 'EduSeba'),
-                'description' => 'EduSeba Privacy Policy',
+                'title' => $title . ' — ' . ($settings['brand_name'] ?? 'EduSeba'),
+                'description' => 'EduSeba গোপনীয়তা নীতি',
                 'canonical' => url('/privacy'),
                 'type' => 'website',
             ],
@@ -156,14 +157,15 @@ class LandingController extends Controller
     public function terms()
     {
         $settings = SiteSetting::allMap();
+        $title = $settings['page_terms_title'] ?? 'শর্তাবলী';
         return Inertia::render('StaticPage', [
             'pageKey' => 'terms',
-            'title' => $settings['page_terms_title'] ?? 'শর্তাবলী (Terms of Service)',
+            'title' => $title,
             'content' => $settings['page_terms_body'] ?? '',
             'settings' => $settings,
             'seo' => [
-                'title' => 'Terms of Service — ' . ($settings['brand_name'] ?? 'EduSeba'),
-                'description' => 'EduSeba Terms of Service',
+                'title' => $title . ' — ' . ($settings['brand_name'] ?? 'EduSeba'),
+                'description' => 'EduSeba ব্যবহারের শর্তাবলী',
                 'canonical' => url('/terms'),
                 'type' => 'website',
             ],
