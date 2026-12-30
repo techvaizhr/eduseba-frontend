@@ -66,6 +66,10 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
     const [submittedSuccess, setSubmittedSuccess] = useState(false);
 
     const tr = (bn, en) => (lang === 'en' ? (en || bn) : (bn || en));
+    const tObj = (obj, bnKey, enKey, fallbackEn = '') => {
+        if (lang === 'en') return cleanBrand(obj?.[enKey] || fallbackEn || obj?.[bnKey] || '');
+        return cleanBrand(obj?.[bnKey] || obj?.[enKey] || '');
+    };
     const cleanBrand = (txt) => String(txt || '').replace(/EduSheba/gi, 'EduSeba');
 
     const brandName = cleanBrand(settings.brand_name || 'EduSeba');
@@ -77,27 +81,27 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
     // Hero 4 Tabs (with screenshot image slots editable from /zhadmin)
     const defaultHeroTabs = [
         {
-            tab: 'অটো রুটিন',
-            title: '১-ক্লিক অটো ক্লাস রুটিন',
-            desc: 'শিক্ষক, শ্রেণি, শাখা ও রুম অনুযায়ী কনফ্লিক্ট ছাড়াই অটো রুটিন তৈরি এবং পরে ড্র্যাগ-ড্রপ এডিট।',
+            tab: tr('অটো রুটিন', 'Auto Routine'),
+            title: tr('১-ক্লিক অটো ক্লাস রুটিন', '1-Click Auto Class Routine'),
+            desc: tr('শিক্ষক, শ্রেণি, শাখা ও রুম অনুযায়ী কনফ্লিক্ট ছাড়াই অটো রুটিন তৈরি এবং পরে ড্র্যাগ-ড্রপ এডিট।', 'Conflict-free automatic class routine by teacher, class, section & room with drag-and-drop editing.'),
             image_url: '',
         },
         {
-            tab: 'হাজিরা',
-            title: 'ডিভাইসসহ ও ডিভাইস ছাড়া স্মার্ট হাজিরা',
-            desc: 'ZKTeco ডিভাইস দিয়েও হবে, ডিভাইস ছাড়াও হবে — শিক্ষক নিজের প্যানেল/মোবাইল থেকে হাজিরা দেবেন (IP Lock থাকায় প্রক্সি বন্ধ, সিমুলেটর অপশনসহ ও সাথে সাথে অভিভাবকের মোবাইলে SMS)।',
+            tab: tr('হাজিরা', 'Attendance'),
+            title: tr('ডিভাইসসহ ও ডিভাইস ছাড়া স্মার্ট হাজিরা', 'Smart Attendance With or Without Device'),
+            desc: tr('ZKTeco ডিভাইস দিয়েও হবে, ডিভাইস ছাড়াও হবে — শিক্ষক নিজের প্যানেল/মোবাইল থেকে হাজিরা দেবেন (IP Lock থাকায় প্রক্সি বন্ধ, সিমুলেটর অপশনসহ ও সাথে সাথে অভিভাবকের মোবাইলে SMS)।', 'Works with ZKTeco devices or directly from teacher panel/mobile with IP lock, simulator & instant guardian SMS.'),
             image_url: '',
         },
         {
-            tab: 'অনলাইন ফি ও ভর্তি',
-            title: '৫টি পেমেন্ট গেটওয়েসহ অনলাইন ফি ও ভর্তি',
-            desc: 'bKash, SSLCommerz, shurjoPay, aamarPay এবং EPS — অটোমেটিক পেমেন্ট অথবা ফর্ম প্রিন্ট করে অফিসে পেমেন্ট।',
+            tab: tr('অনলাইন ফি ও ভর্তি', 'Online Fee & Admission'),
+            title: tr('৫টি পেমেন্ট গেটওয়েসহ অনলাইন ফি ও ভর্তি', 'Online Fee & Admission with 5 Payment Gateways'),
+            desc: tr('bKash, SSLCommerz, shurjoPay, aamarPay এবং EPS — অটোমেটিক পেমেন্ট অথবা ফর্ম প্রিন্ট করে অফিসে পেমেন্ট।', 'bKash, SSLCommerz, shurjoPay, aamarPay & EPS — automated online payment or print form to pay at office.'),
             image_url: '',
         },
         {
-            tab: 'AI সহায়তা',
-            title: 'শিক্ষক ও শিক্ষার্থীর জন্য স্মার্ট AI',
-            desc: 'শিক্ষক নিজের প্যানেল থেকে প্রশ্নপত্র তৈরি করতে পারবেন এবং শিক্ষার্থী নিজের প্যানেল থেকে পড়াশোনায় AI-এর সাহায্য নিতে পারবে।',
+            tab: tr('AI সহায়তা', 'AI Assistant'),
+            title: tr('শিক্ষক ও শিক্ষার্থীর জন্য স্মার্ট AI', 'Smart AI for Teachers & Students'),
+            desc: tr('শিক্ষক নিজের প্যানেল থেকে প্রশ্নপত্র তৈরি করতে পারবেন এবং শিক্ষার্থী নিজের প্যানেল থেকে পড়াশোনায় AI-এর সাহায্য নিতে পারবে।', 'Teachers can generate exam questions and students get study assistance right inside their own panels.'),
             image_url: '',
         },
     ];
@@ -108,10 +112,10 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
 
     // Stats Cards
     const defaultStats = [
-        { value: '150+', label: 'সক্রিয় প্রতিষ্ঠান', desc: 'স্কুল, কলেজ, কিন্ডারগার্টেন ও মাদ্রাসা' },
-        { value: '45,000+', label: 'শিক্ষার্থী ম্যানেজড', desc: 'কোনো শিক্ষার্থী সংখ্যার লিমিট নেই' },
-        { value: '99.9%', label: 'সার্ভার আপটাইম', desc: 'প্রতিটি প্রতিষ্ঠানের জন্য আলাদা ডাটাবেজ' },
-        { value: '24/7', label: 'ডেডিকেটেড সাপোর্ট', desc: 'ফোন, WhatsApp ও অনলাইন সহায়তা' },
+        { value: '150+', label: tr('সক্রিয় প্রতিষ্ঠান', 'Active Institutions'), desc: tr('স্কুল, কলেজ, কিন্ডারগার্টেন ও মাদ্রাসা', 'Schools, Colleges, Kindergartens & Madrasahs') },
+        { value: '45,000+', label: tr('শিক্ষার্থী ম্যানেজড', 'Students Managed'), desc: tr('কোনো শিক্ষার্থী সংখ্যার লিমিট নেই', 'No student count limit') },
+        { value: '99.9%', label: tr('সার্ভার আপটাইম', 'Server Uptime'), desc: tr('প্রতিটি প্রতিষ্ঠানের জন্য আলাদা ডাটাবেজ', 'Dedicated database per institution') },
+        { value: '24/7', label: tr('ডেডিকেটেড সাপোর্ট', 'Dedicated Support'), desc: tr('ফোন, WhatsApp ও অনলাইন সহায়তা', 'Phone, WhatsApp & online support') },
     ];
     const stats = (() => {
         const parsed = safeJson(settings.stats_json, []);
@@ -121,30 +125,30 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
     // 4 Institution Types (কিন্ডারগার্টেন, স্কুল, কলেজ, মাদ্রাসা)
     const defaultInstitutionTypes = [
         {
-            type: 'কিন্ডারগার্টেন',
-            problem: 'ছোট শিশুদের হাজিরা, বেতন ও অভিভাবক যোগাযোগ হাতে সামলানো কঠিন।',
-            solution: 'দৈনিক হাজিরার সাথে সাথে অভিভাবকের মোবাইলে SMS, সহজ ফি রসিদ, রুটিন ও অনলাইন ভর্তি — সব এক জায়গায়।',
+            type: tr('কিন্ডারগার্টেন', 'Kindergarten'),
+            problem: tr('ছোট শিশুদের হাজিরা, বেতন ও অভিভাবক যোগাযোগ হাতে সামলানো কঠিন।', 'Managing attendance, fees & parent communication manually for young kids is tough.'),
+            solution: tr('দৈনিক হাজিরার সাথে সাথে অভিভাবকের মোবাইলে SMS, সহজ ফি রসিদ, রুটিন ও অনলাইন ভর্তি — সব এক জায়গায়।', 'Instant guardian SMS on attendance, easy fee receipts, routine & online admission in one place.'),
             guide_slug: 'kindergarten-management-software',
             image_url: '',
         },
         {
-            type: 'স্কুল',
-            problem: 'অনেক শ্রেণি-শাখার রুটিন, পরীক্ষার ফল ও বকেয়ার হিসাব মেলানো সময়সাপেক্ষ।',
-            solution: '১-ক্লিক অটো রুটিন, ZKTeco বা মোবাইল হাজিরা, পরীক্ষা-ট্যাবুলেশন ও প্রতিটি শিক্ষার্থীর পরিষ্কার বকেয়া হিসাব।',
+            type: tr('স্কুল', 'School'),
+            problem: tr('অনেক শ্রেণি-শাখার রুটিন, পরীক্ষার ফল ও বকেয়ার হিসাব মেলানো সময়সাপেক্ষ।', 'Managing multi-class routines, exam results & fee dues manually takes hours.'),
+            solution: tr('১-ক্লিক অটো রুটিন, ZKTeco বা মোবাইল হাজিরা, পরীক্ষা-ট্যাবুলেশন ও প্রতিটি শিক্ষার্থীর পরিষ্কার বকেয়া হিসাব।', '1-click auto routine, ZKTeco/mobile attendance, exam tabulation & clear student due tracking.'),
             guide_slug: 'school-college-management-software',
             image_url: '',
         },
         {
-            type: 'কলেজ',
-            problem: 'বিভাগভিত্তিক শিক্ষার্থী, অনলাইন ভর্তি পেমেন্ট ও স্টাফ পেরোল ব্যবস্থাপনা জটিল।',
-            solution: 'অনলাইন ভর্তি ও ৫টি পেমেন্ট গেটওয়ে, আলাদা ফি-বেতন কাঠামো, নোটিশ বোর্ড ও Google Drive অটো-ব্যাকআপ।',
+            type: tr('কলেজ', 'College'),
+            problem: tr('বিভাগভিত্তিক শিক্ষার্থী, অনলাইন ভর্তি পেমেন্ট ও স্টাফ পেরোল ব্যবস্থাপনা জটিল।', 'Department-wise students, online admission payments & staff payroll get complex.'),
+            solution: tr('অনলাইন ভর্তি ও ৫টি পেমেন্ট গেটওয়ে, আলাদা ফি-বেতন কাঠামো, নোটিশ বোর্ড ও Google Drive অটো-ব্যাকআপ।', 'Online admission with 5 gateways, custom fee/payroll, notice board & Google Drive auto-backup.'),
             guide_slug: 'school-college-management-software',
             image_url: '',
         },
         {
-            type: 'মাদ্রাসা',
-            problem: 'মাদ্রাসার বিভাগ, বেতন-ভাতা ও আলাদা ইসলামিক ওয়েবসাইট থিম সাধারণ সফটওয়্যারে পাওয়া যায় না।',
-            solution: 'মাদ্রাসার উপযোগী আলাদা ইসলামিক ওয়েবসাইট থিম, কাস্টম জামাত/বিভাগ, কাস্টম ফি-বেতন ও AI প্রশ্ন সহায়তা।',
+            type: tr('মাদ্রাসা', 'Madrasa'),
+            problem: tr('মাদ্রাসার বিভাগ, বেতন-ভাতা ও আলাদা ইসলামিক ওয়েবসাইট থিম সাধারণ সফটওয়্যারে পাওয়া যায় না।', 'Generic software lacks Madrasa departments, custom payroll & an Islamic website theme.'),
+            solution: tr('মাদ্রাসার উপযোগী আলাদা ইসলামিক ওয়েবসাইট থিম, কাস্টম জামাত/বিভাগ, কাস্টম ফি-বেতন ও AI প্রশ্ন সহায়তা।', 'Dedicated Madrasa Islamic website theme, custom departments, flexible fees & AI question support.'),
             guide_slug: 'madrasa-management-software',
             image_url: '',
         },
@@ -156,11 +160,11 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
 
     // Showcase Tabs ("Software-টা দেখুন")
     const defaultShowcaseTabs = [
-        { tab: 'Admin প্যানেল', title: 'সম্পূর্ণ অ্যাডমিন ড্যাশবোর্ড', desc: 'এক স্ক্রিনেই আজকের হাজিরা, ফি আদায়, বকেয়া ও প্রতিষ্ঠানের সব রিপোর্ট দেখুন।', caption: 'Admin Dashboard Preview', image_url: '' },
-        { tab: 'শিক্ষক প্যানেল', title: 'শিক্ষকদের নিজস্ব প্যানেল', desc: 'নিজের ক্লাস রুটিন, মোবাইল/IP-লক হাজিরা, প্রশ্নপত্র তৈরি ও AI সহায়তা।', caption: 'Teacher Panel Preview', image_url: '' },
-        { tab: 'অভিভাবক-শিক্ষার্থী প্যানেল', title: 'শিক্ষার্থী ও অভিভাবক পোর্টাল', desc: 'রুটিন, হাজিরার হিসাব, পরীক্ষার ফলাফল, অনলাইন ফি পেমেন্ট ও AI স্টাডি হেল্প।', caption: 'Student Portal Preview', image_url: '' },
-        { tab: 'হাজিরা ডিভাইস ও SMS', title: 'ZKTeco ডিভাইস + তাৎক্ষণিক SMS', desc: 'ডিভাইসে পাঞ্চ বা মোবাইল চেক-ইনের সাথে সাথেই অভিভাবকের কাছে SMS পৌঁছে যাবে।', caption: 'Attendance & SMS Preview', image_url: '' },
-        { tab: 'ফি-র রসিদ ও মেমো', title: 'লেজার-ফ্রেন্ডলি ইনভয়েস ও রসিদ', desc: 'A4 বা A5 সাইজে পরিষ্কার সাদা-কালো ফি আদায়ের রসিদ ও স্বাক্ষরসহ প্রিন্ট।', caption: 'Fee Receipt Preview', image_url: '' },
+        { tab: tr('Admin প্যানেল', 'Admin Panel'), title: tr('সম্পূর্ণ অ্যাডমিন ড্যাশবোর্ড', 'Complete Admin Dashboard'), desc: tr('এক স্ক্রিনেই আজকের হাজিরা, ফি আদায়, বকেয়া ও প্রতিষ্ঠানের সব রিপোর্ট দেখুন।', 'View today’s attendance, fee collection, dues & full institutional reports on one screen.'), caption: 'Admin Dashboard Preview', image_url: '' },
+        { tab: tr('শিক্ষক প্যানেল', 'Teacher Panel'), title: tr('শিক্ষকদের নিজস্ব প্যানেল', 'Dedicated Teacher Panel'), desc: tr('নিজের ক্লাস রুটিন, মোবাইল/IP-লক হাজিরা, প্রশ্নপত্র তৈরি ও AI সহায়তা।', 'Personal class routine, mobile/IP-locked attendance, question paper builder & AI support.'), caption: 'Teacher Panel Preview', image_url: '' },
+        { tab: tr('অভিভাবক-শিক্ষার্থী প্যানেল', 'Student Portal'), title: tr('শিক্ষার্থী ও অভিভাবক পোর্টাল', 'Student & Guardian Portal'), desc: tr('রুটিন, হাজিরার হিসাব, পরীক্ষার ফলাফল, অনলাইন ফি পেমেন্ট ও AI স্টাডি হেল্প।', 'Class routine, attendance logs, exam results, online fee payment & AI study help.'), caption: 'Student Portal Preview', image_url: '' },
+        { tab: tr('হাজিরা ডিভাইস ও SMS', 'Attendance & SMS'), title: tr('ZKTeco ডিভাইস + তাৎক্ষণিক SMS', 'ZKTeco Device + Instant SMS'), desc: tr('ডিভাইসে পাঞ্চ বা মোবাইল চেক-ইনের সাথে সাথেই অভিভাবকের কাছে SMS পৌঁছে যাবে।', 'Instant SMS alerts to parents on every biometric punch or mobile check-in.'), caption: 'Attendance & SMS Preview', image_url: '' },
+        { tab: tr('ফি-র রসিদ ও মেমো', 'Fee Invoice'), title: tr('লেজার-ফ্রেন্ডলি ইনভয়েস ও রসিদ', 'Laser-Friendly Fee Invoices'), desc: tr('A4 বা A5 সাইজে পরিষ্কার সাদা-কালো ফি আদায়ের রসিদ ও স্বাক্ষরসহ প্রিন্ট।', 'Clean black-and-white A4/A5 fee receipts with dynamic authorized signatures.'), caption: 'Fee Receipt Preview', image_url: '' },
     ];
     const showcaseTabs = (() => {
         const parsed = safeJson(settings.showcase_tabs_json, []);
@@ -187,9 +191,9 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
 
     // 3 Onboarding Steps (with real screenshot slots)
     const defaultSteps = [
-        { step: '01', title: 'ডেমো দেখুন ও বুক করুন', desc: 'লাইভ ডেমো পরীক্ষা করুন অথবা ফর্ম পূরণ করে আপনার প্রতিষ্ঠানের ধরন জানান।', image_url: '' },
-        { step: '02', title: 'নিজস্ব ডোমেইন ও আলাদা ডাটাবেজ', desc: 'আপনার প্রতিষ্ঠানের ডোমেইনে আলাদা সুরক্ষিত ডাটাবেজ ও লোগো-কালার সেটআপ করা হবে।', image_url: '' },
-        { step: '03', title: 'লাইভ ড্যাশবোর্ডে কাজ শুরু', desc: 'স্টাফ ট্রেনিং ও ডেডিকেটেড সাপোর্টসহ দ্রুত আপনার প্রতিষ্ঠান ডিজিটালভাবে চালু করুন।', image_url: '' },
+        { step: '01', title: tr('ডেমো দেখুন ও বুক করুন', 'Explore Demo & Book'), desc: tr('লাইভ ডেমো পরীক্ষা করুন অথবা ফর্ম পূরণ করে আপনার প্রতিষ্ঠানের ধরন জানান।', 'Try the live demo or submit your institution details to book a guided walkthrough.'), image_url: '' },
+        { step: '02', title: tr('নিজস্ব ডোমেইন ও আলাদা ডাটাবেজ', 'Custom Domain & Isolated DB'), desc: tr('আপনার প্রতিষ্ঠানের ডোমেইনে আলাদা সুরক্ষিত ডাটাবেজ ও লোগো-কালার সেটআপ করা হবে।', 'We configure your own domain, isolated database, logo & brand theme.'), image_url: '' },
+        { step: '03', title: tr('লাইভ ড্যাশবোর্ডে কাজ শুরু', 'Go Live with Training'), desc: tr('স্টাফ ট্রেনিং ও ডেডিকেটেড সাপোর্টসহ দ্রুত আপনার প্রতিষ্ঠান ডিজিটালভাবে চালু করুন।', 'Launch smoothly with staff training and dedicated ongoing support.'), image_url: '' },
     ];
     const onboardingSteps = (() => {
         const parsed = safeJson(settings.onboarding_steps_json, []);
@@ -262,31 +266,31 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
             <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white py-12 sm:py-18">
                 <div className="container mx-auto px-4 max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                     <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
-                        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-indigo-200 text-xs font-extrabold">
-                            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                            <span>{cleanBrand(settings.hero_badge_bn) || 'স্কুল, কলেজ, কিন্ডারগার্টেন ও মাদ্রাসার জন্য — কোনো সংখ্যার লিমিট নেই'}</span>
+                        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-indigo-200 text-sm font-extrabold">
+                            <Sparkles className="w-4 h-4 text-amber-400" />
+                            <span>{tr(cleanBrand(settings.hero_badge_bn) || 'স্কুল, কলেজ, কিন্ডারগার্টেন ও মাদ্রাসার জন্য — কোনো সংখ্যার লিমিট নেই', cleanBrand(settings.hero_badge_en) || 'For Schools, Colleges, Kindergartens & Madrasahs — No User Limits')}</span>
                         </span>
 
                         <h1 className="text-3xl sm:text-5xl font-black leading-tight tracking-tight">
-                            {cleanBrand(settings.hero_title_bn) || 'স্কুল, কলেজ, কিন্ডারগার্টেন ও মাদ্রাসা — সব এক সফটওয়্যারে'}
+                            {tr(cleanBrand(settings.hero_title_bn) || 'স্কুল, কলেজ, কিন্ডারগার্টেন ও মাদ্রাসা — সব এক সফটওয়্যারে', cleanBrand(settings.hero_title_en) || 'School, College, Kindergarten & Madrasah — All in One Platform')}
                         </h1>
 
-                        <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                            {cleanBrand(settings.hero_subtitle_bn) || 'অটো রুটিন, হাজিরা ও SMS, অনলাইন ভর্তি ও পেমেন্ট গেটওয়ে এবং হিসাব-নিকাশ — সবকিছু চলবে আপনার নিজের ডোমেইনে।'}
+                        <p className="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                            {tr(cleanBrand(settings.hero_subtitle_bn) || 'অটো রুটিন, হাজিরা ও SMS, অনলাইন ভর্তি ও পেমেন্ট গেটওয়ে এবং হিসাব-নিকাশ — সবকিছু চলবে আপনার নিজের ডোমেইনে।', cleanBrand(settings.hero_subtitle_en) || 'Auto class routine, attendance & SMS, online admission with 5 payment gateways, and complete accounts — on your own domain.')}
                         </p>
 
                         <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
                             <button
                                 type="button"
                                 onClick={() => openBooking()}
-                                className="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm shadow-lg inline-flex items-center gap-2 transition"
+                                className="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-base shadow-lg inline-flex items-center gap-2 transition"
                             >
                                 <CalendarCheck className="w-4 h-4" />
                                 <span>{tr('বুক ডেমো', 'Book Demo')}</span>
                             </button>
                             <a
                                 href="#demos"
-                                className="px-6 py-3.5 rounded-2xl border border-white/30 hover:bg-white/10 text-white font-extrabold text-sm inline-flex items-center gap-2 transition"
+                                className="px-6 py-3.5 rounded-2xl border border-white/30 hover:bg-white/10 text-white font-extrabold text-base inline-flex items-center gap-2 transition"
                             >
                                 <ExternalLink className="w-4 h-4" />
                                 <span>{tr('ডেমো দেখুন', 'View Demo')}</span>
@@ -303,7 +307,7 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                         key={i}
                                         type="button"
                                         onClick={() => setActiveHeroTab(i)}
-                                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${
+                                        className={`px-3.5 py-2 rounded-xl text-sm font-extrabold transition ${
                                             activeHeroTab === i ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20'
                                         }`}
                                     >
@@ -328,8 +332,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                             )}
                                         </div>
                                         <div className="px-1 space-y-1">
-                                            <h3 className="font-extrabold text-base text-white">{cur.title}</h3>
-                                            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{cur.desc}</p>
+                                            <h3 className="font-extrabold text-lg text-white">{cur.title}</h3>
+                                            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">{cur.desc}</p>
                                         </div>
                                     </div>
                                 );
@@ -345,21 +349,21 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                     {stats.map((s, idx) => (
                         <div key={idx} className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-md/30 space-y-1">
                             <p className="text-2xl sm:text-3xl font-black text-indigo-700 tabular-nums">{s.value}</p>
-                            <p className="text-sm font-extrabold text-slate-900">{s.label_bn || s.label}</p>
-                            <p className="text-xs text-slate-500">{s.desc || tr('সব প্রতিষ্ঠানে সমান সুবিধা', 'Same power for every institution')}</p>
+                            <p className="text-base font-extrabold text-slate-900">{tObj(s, 'label_bn', 'label_en', s.label) || s.label}</p>
+                            <p className="text-sm text-slate-500">{s.desc || tr('সব প্রতিষ্ঠানে সমান সুবিধা', 'Same power for every institution')}</p>
                         </div>
                     ))}
                 </div>
-                <div className="rounded-2xl bg-indigo-50 border border-indigo-200 px-5 py-3 text-center text-xs sm:text-sm font-extrabold text-indigo-950">
-                    কোনো সংখ্যার লিমিট নাই — শিক্ষার্থী, শিক্ষক বা স্টাফ যতই বাড়ুক না কেন, মাসিক বা বার্ষিক দাম বাড়বে না।
+                <div className="rounded-2xl bg-indigo-50 border border-indigo-200 px-5 py-3.5 text-center text-sm sm:text-base font-extrabold text-indigo-950">
+                    {tr('কোনো সংখ্যার লিমিট নাই — শিক্ষার্থী, শিক্ষক বা স্টাফ যতই বাড়ুক না কেন, মাসিক বা বার্ষিক দাম বাড়বে না।', 'No student, teacher, or staff limits — your monthly or annual price never increases as you grow.')}
                 </div>
             </section>
 
             {/* 1.4 Institution Types: কিন্ডারগার্টেন, স্কুল, কলেজ, মাদ্রাসা */}
             <section id="institution-types" className="py-14 container mx-auto px-4 max-w-7xl">
                 <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-                    <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-xs">কোন কোন প্রতিষ্ঠান ম্যানেজ করা যাবে</span>
-                    <h2 className="text-2xl sm:text-4xl font-black text-slate-900">আপনার প্রতিষ্ঠানের ধরন অনুযায়ী সম্পূর্ণ সমাধান</h2>
+                    <span className="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-sm">{tr('কোন কোন প্রতিষ্ঠান ম্যানেজ করা যাবে', 'Institutions We Serve')}</span>
+                    <h2 className="text-2xl sm:text-4xl font-black text-slate-900">{tr('আপনার প্রতিষ্ঠানের ধরন অনুযায়ী সম্পূর্ণ সমাধান', 'Tailored Solutions for Every Institution')}</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                     {institutionTypes.map((inst, idx) => (
@@ -370,19 +374,19 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                 ) : (
                                     <div className="w-full h-full bg-gradient-to-br from-slate-900 to-indigo-950 flex flex-col items-center justify-center text-white p-4 text-center">
                                         <GraduationCap className="w-8 h-8 text-indigo-300 mb-1" />
-                                        <span className="font-black text-sm">{inst.type}</span>
+                                        <span className="font-black text-base">{inst.type}</span>
                                     </div>
                                 )}
                             </div>
                             <div className="p-5 flex-1 flex flex-col justify-between space-y-3 text-left">
-                                <div className="space-y-2">
-                                    <h3 className="text-lg font-black text-slate-900">{inst.type}</h3>
-                                    <p className="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-1.5 rounded-xl">{inst.problem}</p>
-                                    <p className="text-sm text-slate-600 leading-relaxed">{inst.solution}</p>
+                                <div className="space-y-2.5">
+                                    <h3 className="text-xl font-black text-slate-900">{inst.type}</h3>
+                                    <p className="text-sm font-bold text-rose-700 bg-rose-50 px-3 py-2 rounded-xl">{inst.problem}</p>
+                                    <p className="text-base text-slate-600 leading-relaxed">{inst.solution}</p>
                                 </div>
-                                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-extrabold">
-                                    <Link href={`/${inst.guide_slug || 'guide'}`} className="text-indigo-600 hover:underline">বিস্তারিত জানুন →</Link>
-                                    <button type="button" onClick={() => openBooking('', inst.type)} className="text-slate-700 hover:text-indigo-600">ডেমো দেখুন</button>
+                                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-sm font-extrabold">
+                                    <Link href={`/${inst.guide_slug || 'guide'}`} className="text-indigo-600 hover:underline">{tr('বিস্তারিত জানুন →', 'Learn More →')}</Link>
+                                    <button type="button" onClick={() => openBooking('', inst.type)} className="text-slate-700 hover:text-indigo-600">{tr('ডেমো দেখুন', 'Book Demo')}</button>
                                 </div>
                             </div>
                         </div>
@@ -394,8 +398,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
             <section id="software-showcase" className="py-14 bg-white border-y border-slate-200/80">
                 <div className="container mx-auto px-4 max-w-7xl space-y-8">
                     <div className="text-center max-w-2xl mx-auto space-y-2">
-                        <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-xs">লাইভ প্যানেল প্রিভিউ</span>
-                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">Software-টা দেখুন</h2>
+                        <span className="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-sm">{tr('লাইভ প্যানেল প্রিভিউ', 'Live Panel Preview')}</span>
+                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">{tr('Software-টা দেখুন', 'See the Software in Action')}</h2>
                     </div>
 
                     <div className="flex flex-wrap justify-center gap-2">
@@ -404,7 +408,7 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                 key={i}
                                 type="button"
                                 onClick={() => setActiveShowcase(i)}
-                                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+                                className={`px-4 py-2 rounded-xl text-sm sm:text-base font-extrabold transition ${
                                     activeShowcase === i ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                                 }`}
                             >
@@ -424,17 +428,17 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                         ) : (
                                             <div className="text-center text-slate-300 p-8 space-y-2">
                                                 <ImageIcon className="w-10 h-10 mx-auto text-indigo-300" />
-                                                <p className="font-bold text-sm text-white">{cur.title}</p>
-                                                <p className="text-xs text-slate-400">বড় স্ক্রিনশট /zhadmin থেকে আপলোড করুন</p>
+                                                <p className="font-bold text-base text-white">{cur.title}</p>
+                                                <p className="text-sm text-slate-400">বড় স্ক্রিনশট /zhadmin থেকে আপলোড করুন</p>
                                             </div>
                                         )}
                                     </div>
-                                    {cur.caption && <p className="text-xs text-slate-500 text-center font-semibold">{cur.caption}</p>}
+                                    {cur.caption && <p className="text-sm text-slate-500 text-center font-semibold">{cur.caption}</p>}
                                 </div>
                                 <div className="lg:col-span-4 space-y-3 text-left">
-                                    <span className="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-extrabold inline-block">{cur.tab}</span>
-                                    <h3 className="text-xl sm:text-2xl font-black text-slate-900">{cur.title}</h3>
-                                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{cur.desc}</p>
+                                    <span className="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-sm font-extrabold inline-block">{cur.tab}</span>
+                                    <h3 className="text-2xl font-black text-slate-900">{cur.title}</h3>
+                                    <p className="text-base sm:text-lg text-slate-600 leading-relaxed">{cur.desc}</p>
                                 </div>
                             </div>
                         );
@@ -445,8 +449,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
             {/* 1.6 Features Section (Top 4 Large + Remaining Small, Left-Aligned, 2-3 Brand Colors) */}
             <section id="features" className="py-14 container mx-auto px-4 max-w-7xl space-y-8">
                 <div className="text-center max-w-2xl mx-auto space-y-2">
-                    <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-xs">সকল প্রয়োজনীয় মডিউল</span>
-                    <h2 className="text-2xl sm:text-4xl font-black text-slate-900">কেন আপনার প্রতিষ্ঠানের জন্য {brandName} সেরা?</h2>
+                    <span className="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-sm">{tr('সকল প্রয়োজনীয় মডিউল', 'Core Modules')}</span>
+                    <h2 className="text-2xl sm:text-4xl font-black text-slate-900">{tr(`কেন আপনার প্রতিষ্ঠানের জন্য ${brandName} সেরা?`, `Why ${brandName} Fits Your Institution`)}</h2>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -462,8 +466,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                         <Icon className="w-5 h-5" />
                                     </div>
                                     <div className="space-y-1.5">
-                                        <h3 className="font-extrabold text-base sm:text-lg text-slate-900">{cleanBrand(f.title_bn)}</h3>
-                                        <p className="text-sm text-slate-600 leading-relaxed">{cleanBrand(f.desc_bn)}</p>
+                                        <h3 className="font-extrabold text-lg sm:text-xl text-slate-900">{tObj(f, 'title_bn', 'title_en')}</h3>
+                                        <p className="text-base text-slate-600 leading-relaxed">{tObj(f, 'desc_bn', 'desc_en')}</p>
                                     </div>
                                 </div>
                             </div>
@@ -480,8 +484,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                     <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
                                         <Icon className="w-5 h-5" />
                                     </div>
-                                    <h3 className="font-extrabold text-base text-slate-900">{cleanBrand(f.title_bn)}</h3>
-                                    <p className="text-sm text-slate-600 leading-relaxed">{cleanBrand(f.desc_bn)}</p>
+                                    <h3 className="font-extrabold text-lg text-slate-900">{tObj(f, 'title_bn', 'title_en')}</h3>
+                                    <p className="text-base text-slate-600 leading-relaxed">{tObj(f, 'desc_bn', 'desc_en')}</p>
                                 </div>
                             );
                         })}
@@ -493,8 +497,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
             <section className="py-14 bg-slate-950 text-white">
                 <div className="container mx-auto px-4 max-w-7xl space-y-8">
                     <div className="text-center max-w-2xl mx-auto space-y-2">
-                        <span className="px-3 py-1 rounded-full bg-white/10 text-indigo-200 font-extrabold text-xs">সহজ শুরু</span>
-                        <h2 className="text-2xl sm:text-4xl font-black">কীভাবে শুরু করবেন</h2>
+                        <span className="px-3.5 py-1 rounded-full bg-white/10 text-indigo-200 font-extrabold text-sm">{tr('সহজ শুরু', 'Easy Onboarding')}</span>
+                        <h2 className="text-2xl sm:text-4xl font-black">{tr('কীভাবে শুরু করবেন', 'How to Get Started')}</h2>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {onboardingSteps.map((st, idx) => (
@@ -505,14 +509,14 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                     ) : (
                                         <div className="text-center text-slate-400 p-4">
                                             <Rocket className="w-7 h-7 mx-auto text-indigo-600 mb-1" />
-                                            <span className="text-xs font-bold">ধাপ {st.step} স্ক্রিনশট (/zhadmin)</span>
+                                            <span className="text-sm font-bold">ধাপ {st.step} স্ক্রিনশট (/zhadmin)</span>
                                         </div>
                                     )}
                                 </div>
                                 <div className="space-y-1.5">
-                                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-mono font-extrabold text-xs">STEP {st.step}</span>
-                                    <h3 className="text-lg font-extrabold text-slate-900">{st.title}</h3>
-                                    <p className="text-sm text-slate-600 leading-relaxed">{st.desc}</p>
+                                    <span className="inline-block px-3 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-mono font-extrabold text-xs">STEP {st.step}</span>
+                                    <h3 className="text-xl font-extrabold text-slate-900">{st.title}</h3>
+                                    <p className="text-base text-slate-600 leading-relaxed">{st.desc}</p>
                                 </div>
                             </div>
                         ))}
@@ -524,8 +528,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
             <section id="demos" className="py-14 bg-slate-100/70 border-y border-slate-200/80">
                 <div className="container mx-auto px-4 max-w-7xl space-y-8">
                     <div className="text-center max-w-2xl mx-auto space-y-2">
-                        <span className="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-xs">লাইভ ডেমো</span>
-                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">লাইভ সফটওয়্যার ঘুরে দেখুন</h2>
+                        <span className="px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-sm">{tr('লাইভ ডেমো', 'Live Demo')}</span>
+                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">{tr('লাইভ সফটওয়্যার ঘুরে দেখুন', 'Explore the Live Software')}</h2>
                     </div>
 
                     <div className={`grid gap-6 ${liveDemos.length === 1 ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}`}>
@@ -553,16 +557,16 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                 </div>
                                 <div className="p-5 flex-1 flex flex-col justify-between space-y-3 text-left">
                                     <div>
-                                        <h3 className="font-black text-lg text-slate-900 group-hover:text-indigo-600 transition">{dm.title_bn}</h3>
-                                        {dm.desc_bn && <p className="text-sm text-slate-600 mt-1">{dm.desc_bn}</p>}
+                                        <h3 className="font-black text-xl text-slate-900 group-hover:text-indigo-600 transition">{tObj(dm, 'title_bn', 'title_en')}</h3>
+                                        {(dm.desc_bn || dm.desc_en) && <p className="text-base text-slate-600 mt-1">{tObj(dm, 'desc_bn', 'desc_en')}</p>}
                                     </div>
                                     <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
                                         <div className="flex flex-wrap gap-1.5">
                                             {['Admin', 'শিক্ষক', 'শিক্ষার্থী'].map((p) => (
-                                                <span key={p} className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">{p} প্যানেল</span>
+                                                <span key={p} className="px-3 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">{p} প্যানেল</span>
                                             ))}
                                         </div>
-                                        <span className="text-xs font-extrabold text-indigo-600 inline-flex items-center gap-1">লাইভ দেখুন <ExternalLink className="w-3.5 h-3.5" /></span>
+                                        <span className="text-sm font-extrabold text-indigo-600 inline-flex items-center gap-1">লাইভ দেখুন <ExternalLink className="w-4 h-4" /></span>
                                     </div>
                                 </div>
                             </a>
@@ -571,17 +575,17 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                         {liveDemos.length === 1 && (
                             <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-dashed border-indigo-300 flex flex-col justify-between space-y-5 text-left">
                                 <div className="space-y-3">
-                                    <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold inline-block">আরও থিম আসছে</span>
-                                    <h3 className="text-xl font-black text-slate-900">গাইডসহ পার্সোনাল ডেমো বুক করুন</h3>
-                                    <p className="text-sm text-slate-600 leading-relaxed">
+                                    <span className="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-sm font-extrabold inline-block">আরও থিম আসছে</span>
+                                    <h3 className="text-2xl font-black text-slate-900">গাইডসহ পার্সোনাল ডেমো বুক করুন</h3>
+                                    <p className="text-base text-slate-600 leading-relaxed">
                                         বর্তমানে জেনারেল ও মাদ্রাসা থিম প্রস্তুত রয়েছে এবং কিন্ডারগার্টেনসহ নতুন থিমের কাজ চলছে। আমাদের টিমের কাছ থেকে সরাসরি আপনার প্রতিষ্ঠানের উপযোগী ডেমো বুঝে নিন।
                                     </p>
                                 </div>
                                 <div className="flex flex-wrap gap-3">
-                                    <button type="button" onClick={() => openBooking()} className="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">
+                                    <button type="button" onClick={() => openBooking()} className="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold">
                                         বুক ডেমো
                                     </button>
-                                    <Link href="/guide" className="px-5 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-extrabold">
+                                    <Link href="/guide" className="px-5 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-sm font-extrabold">
                                         গাইড পড়ুন →
                                     </Link>
                                 </div>
@@ -594,8 +598,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
             {/* 1.9 Comparison (BEFORE Pricing) */}
             <section className="py-14 container mx-auto px-4 max-w-6xl space-y-8">
                 <div className="text-center max-w-2xl mx-auto space-y-2">
-                    <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-xs">পার্থক্য দেখুন</span>
-                    <h2 className="text-2xl sm:text-4xl font-black text-slate-900">হাতে লেখা খাতা বনাম {brandName}</h2>
+                        <span className="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-sm">{tr('পার্থক্য দেখুন', 'See the Difference')}</span>
+                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">{tr(`হাতে লেখা খাতা বনাম ${brandName}`, `Paper Registers vs ${brandName}`)}</h2>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="bg-white rounded-3xl p-6 border border-rose-200 space-y-4 text-left">
@@ -603,11 +607,11 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                             {settings.comparison_old_image ? (
                                 <img src={settings.comparison_old_image} alt="কাগজ-খাতা পদ্ধতি" loading="lazy" className="w-full h-full object-cover" />
                             ) : (
-                                <span className="text-xs font-bold text-rose-500">পুরনো খাতা-রেজিস্টার ছবি (/zhadmin)</span>
+                                <span className="text-sm font-bold text-rose-500">পুরনো খাতা-রেজিস্টার ছবি (/zhadmin)</span>
                             )}
                         </div>
-                        <h3 className="text-lg font-black text-rose-800">পুরনো খাতা ও রেজিস্টার পদ্ধতি</h3>
-                        <ul className="space-y-2 text-sm text-slate-600 list-disc pl-5">
+                        <h3 className="text-xl font-black text-rose-800">পুরনো খাতা ও রেজিস্টার পদ্ধতি</h3>
+                        <ul className="space-y-2.5 text-base text-slate-600 list-disc pl-5">
                             <li>হাজিরা খাতায় লেখা ও অভিভাবকদের আলাদাভাবে জানানো সময়সাপেক্ষ</li>
                             <li>বকেয়া ফি ও খরচের হিসাব মেলানো কঠিন, ভুল হওয়ার ঝুঁকি</li>
                             <li>পুরনো তথ্য বা ব্যাকআপ নষ্ট হওয়ার ভয়</li>
@@ -622,8 +626,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                 <span className="text-xs font-bold text-indigo-600">মোবাইল SMS ও ড্যাশবোর্ড ছবি (/zhadmin)</span>
                             )}
                         </div>
-                        <h3 className="text-lg font-black text-indigo-900">{brandName} ডিজিটাল পদ্ধতি</h3>
-                        <ul className="space-y-2 text-sm text-slate-700">
+                        <h3 className="text-xl font-black text-indigo-900">{brandName} ডিজিটাল পদ্ধতি</h3>
+                        <ul className="space-y-2.5 text-base text-slate-700">
                             <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-1" /> <span>হাজিরার সাথে সাথেই অভিভাবকের মোবাইলে অটো SMS</span></li>
                             <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-1" /> <span>প্রতিটি টাকা, বকেয়া ও অ্যাকাউন্টের নিখুঁত হিসাব</span></li>
                             <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-1" /> <span>প্রতিদিন Google Drive-এ অটোমেটিক নিরাপদ ব্যাকআপ</span></li>
@@ -636,8 +640,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
             <section id="pricing" className="py-14 bg-white border-y border-slate-200/80">
                 <div className="container mx-auto px-4 max-w-6xl space-y-8">
                     <div className="text-center max-w-2xl mx-auto space-y-2">
-                        <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-xs">সহজ ও স্বচ্ছ মূল্য</span>
-                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">সব সার্ভিস এক প্যাকেজে — কোনো লিমিট নেই</h2>
+                        <span className="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-sm">{tr('সহজ ও স্বচ্ছ মূল্য', 'Simple & Transparent Pricing')}</span>
+                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">{tr('সব সার্ভিস এক প্যাকেজে — কোনো লিমিট নেই', 'All Modules in One Plan — Zero Limits')}</h2>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
@@ -649,13 +653,13 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                     <span className="text-4xl font-black text-slate-900">৳2,000</span>
                                     <span className="text-sm font-bold text-slate-500"> / মাস</span>
                                 </div>
-                                <ul className="space-y-2 text-sm text-slate-700 pt-2">
+                                <ul className="space-y-2.5 text-base text-slate-700 pt-2">
                                     <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-1" /> <span>শিক্ষার্থী, শিক্ষক ও স্টাফের কোনো লিমিট নেই</span></li>
                                     <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-1" /> <span>সব মূল মডিউল, ওয়েবসাইট ও অনলাইন ভর্তি</span></li>
                                     <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-1" /> <span>নিজস্ব ডোমেইন ও আলাদা ডাটাবেজ</span></li>
                                 </ul>
                             </div>
-                            <button type="button" onClick={() => openBooking('Monthly')} className="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm transition">
+                            <button type="button" onClick={() => openBooking('Monthly')} className="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-base transition">
                                 মাসিক প্যাকেজ নিন
                             </button>
                         </div>
@@ -666,16 +670,16 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                 <span className="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black">সেরা অফার • ২ মাস ছাড়</span>
                                 <div>
                                     <span className="text-4xl font-black text-white">৳20,000</span>
-                                    <span className="text-sm font-bold text-indigo-200"> / বছর</span>
-                                    <p className="text-xs text-indigo-200 mt-1 font-bold">মাসে গড়ে মাত্র ৳1,667/মাস</p>
+                                    <span className="text-base font-bold text-indigo-200"> / বছর</span>
+                                    <p className="text-sm text-indigo-200 mt-1 font-bold">মাসে গড়ে মাত্র ৳1,667/মাস</p>
                                 </div>
-                                <ul className="space-y-2 text-sm text-indigo-100 pt-2">
+                                <ul className="space-y-2.5 text-base text-indigo-100 pt-2">
                                     <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-1" /> <span>মাসিক প্যাকেজের সব সুবিধা</span></li>
                                     <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-1" /> <span>একসাথে ২ মাসের (৳4,000) সরাসরি সাশ্রয়</span></li>
                                     <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-1" /> <span>অগ্রাধিকারভিত্তিক সাপোর্ট ও সেটআপ</span></li>
                                 </ul>
                             </div>
-                            <button type="button" onClick={() => openBooking('Yearly')} className="w-full py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-sm transition">
+                            <button type="button" onClick={() => openBooking('Yearly')} className="w-full py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-base transition">
                                 বার্ষিক প্যাকেজ নিন
                             </button>
                         </div>
@@ -687,18 +691,18 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                 <div>
                                     <span className="text-2xl font-black text-slate-900">{settings.ai_price_note || 'আলাদা খরচ (শুধু নিলে)'}</span>
                                 </div>
-                                <ul className="space-y-2 text-sm text-slate-700 pt-2">
+                                <ul className="space-y-2.5 text-base text-slate-700 pt-2">
                                     <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-1" /> <span>AI ছাড়াও পুরো সফটওয়্যার স্বাভাবিকভাবে চলবে</span></li>
                                     <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-1" /> <span>শুধুমাত্র AI ব্যবহার করতে চাইলে ক্রেডিট নেওয়া যাবে</span></li>
                                 </ul>
                             </div>
-                            <button type="button" onClick={() => openBooking('AI Add-on')} className="w-full py-3 rounded-2xl border border-indigo-600 text-indigo-700 hover:bg-indigo-50 font-extrabold text-sm transition">
+                            <button type="button" onClick={() => openBooking('AI Add-on')} className="w-full py-3 rounded-2xl border border-indigo-600 text-indigo-700 hover:bg-indigo-50 font-extrabold text-base transition">
                                 বিস্তারিত জানুন
                             </button>
                         </div>
                     </div>
 
-                    <div className="text-center text-xs text-slate-500 space-y-1">
+                    <div className="text-center text-sm text-slate-500 space-y-1">
                         <p>{settings.sms_cost_note || 'SMS ও ডোমেইন/সেটআপ চার্জ সম্পর্কিত বিস্তারিত তথ্য যোগাযোগ করলে জানানো হবে।'}</p>
                         {settings.setup_cost_note && <p>{settings.setup_cost_note}</p>}
                     </div>
@@ -709,8 +713,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
             {testimonials.length > 0 && (
                 <section id="reviews" className="py-14 container mx-auto px-4 max-w-7xl space-y-8">
                     <div className="text-center max-w-2xl mx-auto space-y-2">
-                        <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-xs">গ্রাহকদের মতামত</span>
-                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">প্রতিষ্ঠান প্রধানরা কী বলছেন</h2>
+                        <span className="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-sm">{tr('গ্রাহকদের মতামত', 'Testimonials')}</span>
+                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">{tr('প্রতিষ্ঠান প্রধানরা কী বলছেন', 'What Institution Heads Say')}</h2>
                     </div>
                     <div className="flex flex-wrap justify-center gap-5">
                         {testimonials.map((tm, idx) => (
@@ -718,18 +722,18 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                 <div className="flex items-center gap-1 text-amber-400">
                                     {[1, 2, 3, 4, 5].map((s) => <Star key={s} className="w-4 h-4 fill-amber-400" />)}
                                 </div>
-                                <p className="text-sm text-slate-700 leading-relaxed">“{cleanBrand(tm.quote_bn)}”</p>
+                                <p className="text-base text-slate-700 leading-relaxed">“{tObj(tm, 'quote_bn', 'quote_en')}”</p>
                                 <div className="flex items-center gap-3 pt-2 border-t border-slate-100">
                                     {tm.image_url ? (
-                                        <img src={tm.image_url} alt={tm.name_bn} className="w-11 h-11 rounded-full object-cover border border-slate-200 shrink-0" />
+                                        <img src={tm.image_url} alt={tObj(tm, 'name_bn', 'name_en')} className="w-11 h-11 rounded-full object-cover border border-slate-200 shrink-0" />
                                     ) : (
                                         <div className="w-11 h-11 rounded-full bg-indigo-100 text-indigo-700 font-black flex items-center justify-center shrink-0">
-                                            {(tm.name_bn || 'U').slice(0, 1)}
+                                            {(tObj(tm, 'name_bn', 'name_en') || 'U').slice(0, 1)}
                                         </div>
                                     )}
                                     <div className="min-w-0">
-                                        <p className="font-extrabold text-sm text-slate-900 truncate">{tm.name_bn}</p>
-                                        <p className="text-xs text-slate-500 truncate">{tm.role_bn}{tm.district ? ` • ${tm.district}` : ''}</p>
+                                        <p className="font-extrabold text-base text-slate-900 truncate">{tObj(tm, 'name_bn', 'name_en')}</p>
+                                        <p className="text-sm text-slate-500 truncate">{tObj(tm, 'role_bn', 'role_en')}{tm.district ? ` • ${tm.district}` : ''}</p>
                                     </div>
                                 </div>
                             </div>
@@ -742,8 +746,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
             <section id="guides" className="py-14 bg-white border-y border-slate-200/80">
                 <div className="container mx-auto px-4 max-w-7xl space-y-8">
                     <div className="text-center max-w-2xl mx-auto space-y-2">
-                        <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-xs">গাইড ও নির্দেশিকা</span>
-                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">সফটওয়্যার ও প্রতিষ্ঠান পরিচালনা গাইড</h2>
+                        <span className="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-sm">{tr('গাইড ও নির্দেশিকা', 'Guides & Resources')}</span>
+                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">{tr('সফটওয়্যার ও প্রতিষ্ঠান পরিচালনা গাইড', 'Software & Institution Guides')}</h2>
                     </div>
 
                     {latestGuides.length > 0 ? (
@@ -756,22 +760,22 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                         ) : (
                                             <div className="w-full h-full bg-slate-900 flex items-center justify-center text-indigo-300"><BookOpen className="w-9 h-9" /></div>
                                         )}
-                                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 text-white text-[11px] font-extrabold">{g.category}</span>
+                                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 text-white text-xs font-extrabold">{g.category}</span>
                                     </div>
                                     <div className="p-5 flex-1 flex flex-col justify-between space-y-2">
-                                        <h3 className="font-extrabold text-base text-slate-900 group-hover:text-indigo-600 transition">{g.title}</h3>
-                                        {g.excerpt && <p className="text-sm text-slate-600 line-clamp-2">{g.excerpt}</p>}
-                                        <span className="text-xs font-extrabold text-indigo-600 inline-flex items-center gap-1 pt-2">বিস্তারিত পড়ুন <ArrowRight className="w-3.5 h-3.5" /></span>
+                                        <h3 className="font-extrabold text-lg text-slate-900 group-hover:text-indigo-600 transition">{g.title}</h3>
+                                        {g.excerpt && <p className="text-base text-slate-600 line-clamp-2">{g.excerpt}</p>}
+                                        <span className="text-sm font-extrabold text-indigo-600 inline-flex items-center gap-1 pt-2">বিস্তারিত পড়ুন <ArrowRight className="w-4 h-4" /></span>
                                     </div>
                                 </Link>
                             ))}
                         </div>
                     ) : (
-                        <p className="text-center text-sm text-slate-500">গাইড লেখাগুলো অ্যাডমিন থেকে প্রকাশিত হলে এখানে দেখাবে।</p>
+                        <p className="text-center text-base text-slate-500">গাইড লেখাগুলো অ্যাডমিন থেকে প্রকাশিত হলে এখানে দেখাবে।</p>
                     )}
 
                     <div className="text-center">
-                        <Link href="/guide" className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm transition">
+                        <Link href="/guide" className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base transition">
                             <span>সব গাইড দেখুন</span>
                             <ArrowRight className="w-4 h-4" />
                         </Link>
@@ -783,8 +787,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
             {faqs.length > 0 && (
                 <section id="faq" className="py-14 container mx-auto px-4 max-w-6xl space-y-8">
                     <div className="text-center max-w-2xl mx-auto space-y-2">
-                        <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-xs">সাধারণ প্রশ্নোত্তর</span>
-                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">আপনার মনে থাকা কিছু প্রশ্ন</h2>
+                        <span className="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-extrabold text-sm">{tr('সাধারণ প্রশ্নোত্তর', 'FAQ')}</span>
+                        <h2 className="text-2xl sm:text-4xl font-black text-slate-900">{tr('আপনার মনে থাকা কিছু প্রশ্ন', 'Frequently Asked Questions')}</h2>
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -794,14 +798,14 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                     <button
                                         type="button"
                                         onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-                                        className="w-full px-5 py-4 text-left font-extrabold text-sm sm:text-base text-slate-900 flex items-center justify-between gap-3"
+                                        className="w-full px-5 py-4 text-left font-extrabold text-base sm:text-lg text-slate-900 flex items-center justify-between gap-3"
                                     >
-                                        <span>{cleanBrand(fq.q_bn)}</span>
+                                        <span>{tObj(fq, 'q_bn', 'q_en')}</span>
                                         {openFaq === idx ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
                                     </button>
                                     {openFaq === idx && (
-                                        <div className="px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                                            {cleanBrand(fq.a_bn)}
+                                        <div className="px-5 pb-4 text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                                            {tObj(fq, 'a_bn', 'a_en')}
                                         </div>
                                     )}
                                 </div>
@@ -809,13 +813,13 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                         </div>
 
                         <div className="lg:col-span-5 lg:sticky lg:top-20 bg-slate-950 text-white rounded-3xl p-6 space-y-4 text-left">
-                            <h3 className="text-lg font-black">আরও প্রশ্ন আছে?</h3>
-                            <p className="text-sm text-slate-300 leading-relaxed">সরাসরি কথা বলে আপনার প্রতিষ্ঠানের চাহিদা ও সেটআপ সম্পর্কে জেনে নিন।</p>
+                            <h3 className="text-xl font-black">{tr('আরও প্রশ্ন আছে?', 'Still Have Questions?')}</h3>
+                            <p className="text-base text-slate-300 leading-relaxed">{tr('সরাসরি কথা বলে আপনার প্রতিষ্ঠানের চাহিদা ও সেটআপ সম্পর্কে জেনে নিন।', 'Talk to us directly to discuss your institution needs and setup.')}</p>
                             <div className="space-y-2.5 pt-1">
-                                <a href={whatsappUrl} target="_blank" rel="noreferrer" className="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center gap-2">
-                                    <MessageCircle className="w-4 h-4" /> <span>WhatsApp করুন</span>
+                                <a href={whatsappUrl} target="_blank" rel="noreferrer" className="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-base flex items-center justify-center gap-2">
+                                    <MessageCircle className="w-4 h-4" /> <span>{tr('WhatsApp করুন', 'Chat on WhatsApp')}</span>
                                 </a>
-                                <a href={phoneHref} className="w-full py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-sm flex items-center justify-center gap-2">
+                                <a href={phoneHref} className="w-full py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-base flex items-center justify-center gap-2">
                                     <Phone className="w-4 h-4" /> <span>{phone}</span>
                                 </a>
                             </div>
@@ -839,7 +843,7 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                             </div>
                         )}
 
-                        <form onSubmit={handleLeadSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <form onSubmit={handleLeadSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-base">
                             <div>
                                 <label className="block font-bold text-slate-700 mb-1">আপনার নাম *</label>
                                 <input type="text" required value={leadForm.name} onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold" />
@@ -879,11 +883,11 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                 <label className="block font-bold text-slate-700 mb-1">বার্তা (ঐচ্ছিক)</label>
                                 <textarea rows={2} value={leadForm.message} onChange={(e) => setLeadForm({ ...leadForm, message: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 font-semibold" />
                             </div>
-                            <button type="submit" disabled={submitting} className="sm:col-span-2 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition">
+                            <button type="submit" disabled={submitting} className="sm:col-span-2 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base flex items-center justify-center gap-2 shadow-md transition">
                                 <Send className="w-4 h-4" />
                                 <span>{submitting ? 'পাঠানো হচ্ছে...' : 'ডেমো বুকিং কনফার্ম করুন'}</span>
                             </button>
-                            <p className="sm:col-span-2 text-center text-xs text-slate-500 font-semibold">
+                            <p className="sm:col-span-2 text-center text-sm text-slate-500 font-semibold">
                                 {settings.form_assurance_text || 'ডেমো সম্পূর্ণ ফ্রি — কোনো অপ্রয়োজনীয় কল বা স্প্যাম করা হবে না।'}
                             </p>
                         </form>

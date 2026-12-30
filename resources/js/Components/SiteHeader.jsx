@@ -55,7 +55,7 @@ export default function SiteHeader({
                     )}
                 </Link>
 
-                <nav className="hidden lg:flex items-center gap-5 text-sm font-extrabold text-slate-700 whitespace-nowrap">
+                <nav className="hidden lg:flex items-center gap-6 text-base font-black text-slate-800 whitespace-nowrap">
                     <a href={navHref('#institution-types')} className="hover:text-indigo-600 transition">{tr('প্রতিষ্ঠান', 'Institutions')}</a>
                     <a href={navHref('#features')} className="hover:text-indigo-600 transition">{tr('ফিচারসমূহ', 'Features')}</a>
                     <a href={navHref('#demos')} className="hover:text-indigo-600 transition">{tr('ডেমো', 'Demo')}</a>
@@ -73,20 +73,11 @@ export default function SiteHeader({
                                 target="_blank"
                                 rel="noreferrer"
                                 title="WhatsApp"
-                                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold transition"
+                                className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-extrabold transition"
                             >
                                 <MessageCircle className="w-3.5 h-3.5" />
                                 <span className="hidden xl:inline">WhatsApp</span>
                             </a>
-                            {setLang && (
-                                <button
-                                    type="button"
-                                    onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
-                                    className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 transition"
-                                >
-                                    {lang === 'bn' ? 'EN' : 'বাংলা'}
-                                </button>
-                            )}
                         </>
                     )}
 
@@ -97,14 +88,14 @@ export default function SiteHeader({
                     >
                         <Phone className="w-4 h-4 text-indigo-600 shrink-0" />
                         {!scrolled && (
-                            <span className="hidden md:inline text-xs font-black tabular-nums whitespace-nowrap">{phone}</span>
+                            <span className="hidden md:inline text-sm font-black tabular-nums whitespace-nowrap">{phone}</span>
                         )}
                     </a>
 
                     {!scrolled && (
                         <a
                             href={navHref('#demos')}
-                            className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-indigo-200 text-indigo-700 hover:bg-indigo-50 text-xs font-extrabold transition whitespace-nowrap"
+                            className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-indigo-200 text-indigo-700 hover:bg-indigo-50 text-sm font-extrabold transition whitespace-nowrap"
                         >
                             <ExternalLink className="w-3.5 h-3.5" />
                             <span>{tr('ডেমো দেখুন', 'View Demo')}</span>
@@ -114,7 +105,7 @@ export default function SiteHeader({
                     <button
                         type="button"
                         onClick={() => (onBookDemo ? onBookDemo() : (window.location.href = '/#book-demo'))}
-                        className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow-xs transition whitespace-nowrap"
                     >
                         <CalendarCheck className="w-3.5 h-3.5 shrink-0" />
                         <span>{tr('বুক ডেমো', 'Book Demo')}</span>
@@ -132,7 +123,7 @@ export default function SiteHeader({
             </div>
 
             {mobileMenu && (
-                <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1.5 text-sm font-bold text-slate-800">
+                <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1.5 text-base font-bold text-slate-800">
                     <a href={navHref('#institution-types')} onClick={() => setMobileMenu(false)} className="block py-1.5">{tr('প্রতিষ্ঠান', 'Institutions')}</a>
                     <a href={navHref('#features')} onClick={() => setMobileMenu(false)} className="block py-1.5">{tr('ফিচারসমূহ', 'Features')}</a>
                     <a href={navHref('#demos')} onClick={() => setMobileMenu(false)} className="block py-1.5">{tr('ডেমো', 'Demo')}</a>
