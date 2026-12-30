@@ -274,28 +274,80 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
             <SiteHeader settings={settings} lang={lang} setLang={setLang} onBookDemo={() => openBooking()} isHome />
 
             {/* 1.2 Hero Section */}
-            <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white py-12 sm:py-16">
-                <div className="container mx-auto px-4 max-w-7xl space-y-8 sm:space-y-10">
-                    {/* Top Full-Width Centered Badge & Main Title */}
-                    <div className="text-center max-w-5xl mx-auto space-y-4">
-                        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-indigo-200 text-sm font-extrabold">
-                            <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-                            <span>{tr(cleanBrand(settings.hero_badge_bn) || 'স্কুল, কলেজ, কিন্ডারগার্টেন ও মাদ্রাসার জন্য — কোনো সংখ্যার লিমিট নেই', cleanBrand(settings.hero_badge_en) || 'For Schools, Colleges, Kindergartens & Madrasahs — No User Limits')}</span>
-                        </span>
+            <section className="relative overflow-hidden lg:bg-gradient-to-br lg:from-slate-950 lg:via-indigo-950 lg:to-slate-900 text-white lg:py-16">
+                {/* Desktop Full-Hero Background Image + Transparent Dark Overlay */}
+                {settings.hero_image && (
+                    <div aria-hidden="true" className="hidden lg:block absolute inset-0 pointer-events-none">
+                        <img
+                            src={settings.hero_image}
+                            alt=""
+                            className="w-full h-full object-cover object-center"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-indigo-950/80 to-slate-950/90" />
+                    </div>
+                )}
 
-                        <h1 className="text-3xl sm:text-5xl font-black leading-tight tracking-tight">
-                            {tr(cleanBrand(settings.hero_title_bn) || 'স্কুল, কলেজ, কিন্ডারগার্টেন ও মাদ্রাসা — সব এক সফটওয়্যারে', cleanBrand(settings.hero_title_en) || 'School, College, Kindergarten & Madrasah — All in One Platform')}
-                        </h1>
+                <div className="lg:container lg:mx-auto lg:px-4 lg:max-w-7xl relative z-10 lg:space-y-10">
+                    {/* Mobile: Badge + Title + Subtitle + CTAs inside Hero Image; Desktop: Top Full-Width Centered Badge & Title */}
+                    <div className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 px-4 pt-10 pb-12 lg:p-0 lg:bg-none">
+                        {settings.hero_image && (
+                            <div aria-hidden="true" className="lg:hidden absolute inset-0 pointer-events-none">
+                                <img
+                                    src={settings.hero_image}
+                                    alt=""
+                                    className="w-full h-full object-cover object-center"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-indigo-950/80 to-slate-950/90" />
+                            </div>
+                        )}
+
+                        <div className="relative z-10 space-y-6">
+                            {/* Centered Badge & Main Title */}
+                            <div className="text-center max-w-5xl mx-auto space-y-4">
+                                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-indigo-200 text-sm font-extrabold">
+                                    <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+                                    <span>{tr(cleanBrand(settings.hero_badge_bn) || 'স্কুল, কলেজ, কিন্ডারগার্টেন ও মাদ্রাসার জন্য — কোনো সংখ্যার লিমিট নেই', cleanBrand(settings.hero_badge_en) || 'For Schools, Colleges, Kindergartens & Madrasahs — No User Limits')}</span>
+                                </span>
+
+                                <h1 className="text-3xl sm:text-5xl font-black leading-tight tracking-tight">
+                                    {tr(cleanBrand(settings.hero_title_bn) || 'স্কুল, কলেজ, কিন্ডারগার্টেন ও মাদ্রাসা — সব এক সফটওয়্যারে', cleanBrand(settings.hero_title_en) || 'School, College, Kindergarten & Madrasah — All in One Platform')}
+                                </h1>
+                            </div>
+
+                            {/* Mobile-only Subtitle + CTAs (stays inside Hero Image on mobile) */}
+                            <div className="lg:hidden space-y-5 text-center max-w-xl mx-auto">
+                                <p className="text-lg text-slate-200 leading-relaxed">
+                                    {tr(cleanBrand(settings.hero_subtitle_bn) || 'অটো রুটিন, হাজিরা ও SMS, অনলাইন ভর্তি ও পেমেন্ট গেটওয়ে এবং হিসাব-নিকাশ — সবকিছু চলবে আপনার নিজের ডোমেইনে।', cleanBrand(settings.hero_subtitle_en) || 'Auto class routine, attendance & SMS, online admission with 5 payment gateways, and complete accounts — on your own domain.')}
+                                </p>
+                                <div className="flex flex-wrap items-center justify-center gap-3">
+                                    <button
+                                        type="button"
+                                        onClick={() => openBooking()}
+                                        className="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-base shadow-lg inline-flex items-center gap-2 transition"
+                                    >
+                                        <CalendarCheck className="w-4 h-4" />
+                                        <span>{tr('বুক ডেমো', 'Book Demo')}</span>
+                                    </button>
+                                    <a
+                                        href="#demos"
+                                        className="px-6 py-3.5 rounded-2xl border border-white/30 hover:bg-white/10 text-white font-extrabold text-base inline-flex items-center gap-2 transition"
+                                    >
+                                        <ExternalLink className="w-4 h-4" />
+                                        <span>{tr('ডেমো দেখুন', 'View Demo')}</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
-                    {/* 50/50 Split: Subtitle + CTAs Left, Auto-Cycling 4-Tab Card Right */}
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                        <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
-                            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                    {/* Desktop 50/50 Split + Mobile Outside-Hero 4-Tab Card */}
+                    <div className="bg-slate-50 px-4 pt-6 pb-12 lg:bg-transparent lg:p-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                        <div className="hidden lg:block lg:col-span-6 space-y-6 text-left">
+                            <p className="text-lg sm:text-xl text-slate-200 leading-relaxed max-w-xl">
                                 {tr(cleanBrand(settings.hero_subtitle_bn) || 'অটো রুটিন, হাজিরা ও SMS, অনলাইন ভর্তি ও পেমেন্ট গেটওয়ে এবং হিসাব-নিকাশ — সবকিছু চলবে আপনার নিজের ডোমেইনে।', cleanBrand(settings.hero_subtitle_en) || 'Auto class routine, attendance & SMS, online admission with 5 payment gateways, and complete accounts — on your own domain.')}
                             </p>
 
-                            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                            <div className="flex flex-wrap items-center justify-start gap-3">
                                 <button
                                     type="button"
                                     onClick={() => openBooking()}
@@ -314,12 +366,12 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                             </div>
                         </div>
 
-                        {/* Right: 4 Auto-Cycling Interactive Tabs (pause on hover or click) */}
+                        {/* Right (Desktop) / Below Hero Image (Mobile): 4 Auto-Cycling Interactive Tabs */}
                         <div className="lg:col-span-6">
                             <div
                                 onMouseEnter={() => setHeroHovering(true)}
                                 onMouseLeave={() => setHeroHovering(false)}
-                                className="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-4"
+                                className="bg-slate-900 lg:bg-white/10 lg:backdrop-blur-md border border-slate-800 lg:border-white/15 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-4"
                             >
                                 <div className="flex flex-wrap gap-1.5 border-b border-white/10 pb-3">
                                     {heroTabs.map((t, i) => (

@@ -61,6 +61,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {}, guide
         hero_title_en: settings.hero_title_en || '',
         hero_subtitle_bn: settings.hero_subtitle_bn || '',
         hero_subtitle_en: settings.hero_subtitle_en || '',
+        hero_image: settings.hero_image || '',
         youtube_video_url: settings.youtube_video_url || '',
         main_video_file: settings.main_video_file || '',
         video_title_bn: settings.video_title_bn || '',

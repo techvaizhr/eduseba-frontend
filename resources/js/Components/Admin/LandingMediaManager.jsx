@@ -24,6 +24,30 @@ export default function LandingMediaManager({
 
     return (
         <div className="space-y-6">
+            {/* Hero Background Image */}
+            <div className="bg-white rounded-2xl p-6 border border-slate-200 space-y-3">
+                <h2 className="font-extrabold text-base text-slate-900">হিরো ব্যাকগ্রাউন্ড ইমেজ (স্বচ্ছ ডার্ক ওভারলেসহ)</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                    <div className="space-y-2">
+                        <input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => uploadMediaFile(e.target.files?.[0], 'hero_bg', (url) => setForm({ ...form, hero_image: url }))}
+                            className={inputCls}
+                        />
+                        {uploadingIdx === 'hero_bg' && <span className="text-xs text-indigo-600 font-bold">আপলোড হচ্ছে...</span>}
+                        {form.hero_image && (
+                            <button type="button" onClick={() => setForm({ ...form, hero_image: '' })} className="text-xs font-bold text-rose-600 hover:underline">
+                                ছবি সরিয়ে দিন
+                            </button>
+                        )}
+                    </div>
+                    {form.hero_image && (
+                        <img src={form.hero_image} alt="Hero Background" className="h-28 w-full rounded-xl border object-cover" />
+                    )}
+                </div>
+            </div>
+
             {/* Stats Strip (4 cards) */}
             <div className="bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
                 <h2 className="font-extrabold text-base text-slate-900">পরিসংখ্যান কার্ড (Stats — ৪টি কার্ড ও সাব-টাইটেল)</h2>
