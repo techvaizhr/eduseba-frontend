@@ -18,7 +18,11 @@ import {
     Globe,
     Menu,
     X,
+    BookOpen,
+    Image as ImageIcon,
 } from 'lucide-react';
+import GuideManager from '../../Components/Admin/GuideManager';
+import LandingMediaManager from '../../Components/Admin/LandingMediaManager';
 
 const safeJson = (raw, fallback = []) => {
     try {
@@ -29,7 +33,7 @@ const safeJson = (raw, fallback = []) => {
     }
 };
 
-export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
+export default function Dashboard({ settings = {}, leads = [], stats = {}, guides = [], guideCategories = [] }) {
     const { auth, flash = {} } = usePage().props;
     const [tab, setTab] = useState('leads');
     const [mobileNav, setMobileNav] = useState(false);
@@ -37,7 +41,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
     const [uploadingIdx, setUploadingIdx] = useState(null);
 
     const [form, setForm] = useState({
-        brand_name: settings.brand_name || 'EduSheba',
+        brand_name: settings.brand_name || 'EduSeba',
         brand_tagline_bn: settings.brand_tagline_bn || '',
         brand_tagline_en: settings.brand_tagline_en || '',
         primary_color: settings.primary_color || '#4f46e5',
@@ -81,6 +85,20 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
         show_testimonials: settings.show_testimonials ?? '1',
         show_faq: settings.show_faq ?? '1',
         show_contact: settings.show_contact ?? '1',
+        comparison_old_image: settings.comparison_old_image || '',
+        comparison_new_image: settings.comparison_new_image || '',
+        ai_price_note: settings.ai_price_note || '',
+        sms_cost_note: settings.sms_cost_note || '',
+        setup_cost_note: settings.setup_cost_note || '',
+        form_assurance_text: settings.form_assurance_text || '',
+        page_about_title: settings.page_about_title || '',
+        page_about_body: settings.page_about_body || '',
+        page_contact_title: settings.page_contact_title || '',
+        page_contact_body: settings.page_contact_body || '',
+        page_privacy_title: settings.page_privacy_title || '',
+        page_privacy_body: settings.page_privacy_body || '',
+        page_terms_title: settings.page_terms_title || '',
+        page_terms_body: settings.page_terms_body || '',
     });
 
     const [logoFile, setLogoFile] = useState(null);
@@ -93,6 +111,10 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
     const [faqsList, setFaqsList] = useState(() => safeJson(settings.faqs_json, []));
     const [testimonialsList, setTestimonialsList] = useState(() => safeJson(settings.testimonials_json, []));
     const [extraVideos, setExtraVideos] = useState(() => safeJson(settings.extra_videos_json, []));
+    const [heroTabs, setHeroTabs] = useState(() => safeJson(settings.hero_tabs_json, []));
+    const [institutionTypes, setInstitutionTypes] = useState(() => safeJson(settings.institution_types_json, []));
+    const [showcaseTabs, setShowcaseTabs] = useState(() => safeJson(settings.showcase_tabs_json, []));
+    const [onboardingSteps, setOnboardingSteps] = useState(() => safeJson(settings.onboarding_steps_json, []));
     const [demosList, setDemosList] = useState(() => {
         const parsed = safeJson(settings.demos_json, []);
         if (parsed.length > 0) return parsed;
@@ -149,6 +171,10 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
             testimonials_json: JSON.stringify(testimonialsList),
             extra_videos_json: JSON.stringify(extraVideos),
             demos_json: JSON.stringify(demosList),
+            hero_tabs_json: JSON.stringify(heroTabs),
+            institution_types_json: JSON.stringify(institutionTypes),
+            showcase_tabs_json: JSON.stringify(showcaseTabs),
+            onboarding_steps_json: JSON.stringify(onboardingSteps),
         };
         if (logoFile) payload.brand_logo = logoFile;
         if (faviconFile) payload.brand_favicon = faviconFile;
@@ -169,6 +195,8 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
         { id: 'demos', label: 'ডেমো গ্যালারি', icon: ExternalLink },
         { id: 'features', label: 'ফিচার ও প্যাকেজ', icon: CreditCard },
         { id: 'reviews', label: 'রিভিউ ও FAQ', icon: Sparkles },
+        { id: 'guides', label: 'গাইড ম্যানেজার', icon: BookOpen },
+        { id: 'media_pages', label: 'স্ক্রিনশট ও পেজ', icon: ImageIcon },
         { id: 'seo', label: 'SEO ও Google', icon: Globe },
         { id: 'account', label: 'অ্যাডমিন অ্যাকাউন্ট', icon: User },
     ];
@@ -304,6 +332,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                                     <div className="flex flex-wrap items-center gap-2">
                                                         <span className="font-extrabold text-sm text-slate-900">{l.name}</span>
                                                         {l.institution_name && <span className="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-bold">{l.institution_name}</span>}
+                                                        {l.institution_type && <span className="px-2 py-0.5 rounded-lg bg-teal-50 text-teal-700 font-bold">{l.institution_type}</span>}
                                                         {l.plan_interest && <span className="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold">{l.plan_interest}</span>}
                                                     </div>
                                                     <p className="font-mono font-bold text-slate-600">
@@ -619,7 +648,7 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 space-y-4">
                                 <div className="flex items-center justify-between">
                                     <h2 className="font-extrabold text-sm">কাস্টমার রিভিউ — টেক্সট, ছবি ও ভিডিও ({testimonialsList.length})</h2>
-                                    <button type="button" onClick={() => setTestimonialsList([...testimonialsList, { name_bn: '', name_en: '', role_bn: '', role_en: '', quote_bn: '', quote_en: '', image_url: '', youtube_url: '', video_url: '' }])} className="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-sm font-bold inline-flex items-center gap-1">
+                                    <button type="button" onClick={() => setTestimonialsList([...testimonialsList, { name_bn: '', name_en: '', role_bn: '', role_en: '', district: '', quote_bn: '', quote_en: '', image_url: '', youtube_url: '', video_url: '' }])} className="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-sm font-bold inline-flex items-center gap-1">
                                         <Plus className="w-3.5 h-3.5" /><span>রিভিউ যোগ</span>
                                     </button>
                                 </div>
@@ -628,7 +657,10 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                         <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5 text-sm">
                                             <div className="flex justify-between"><span className="font-bold text-indigo-600">রিভিউ #{idx + 1}</span><button type="button" onClick={() => setTestimonialsList(testimonialsList.filter((_, i) => i !== idx))} className="text-rose-500"><Trash2 className="w-4 h-4" /></button></div>
                                             <input type="text" value={tm.name_bn} onChange={(e) => { const n = [...testimonialsList]; n[idx].name_bn = e.target.value; setTestimonialsList(n); }} placeholder="নাম" className={inputCls} />
-                                            <input type="text" value={tm.role_bn} onChange={(e) => { const n = [...testimonialsList]; n[idx].role_bn = e.target.value; setTestimonialsList(n); }} placeholder="প্রতিষ্ঠান ও পদবি" className={inputCls} />
+                                            <div className="grid grid-cols-2 gap-2">
+                                                <input type="text" value={tm.role_bn} onChange={(e) => { const n = [...testimonialsList]; n[idx].role_bn = e.target.value; setTestimonialsList(n); }} placeholder="প্রতিষ্ঠান ও পদবি" className={inputCls} />
+                                                <input type="text" value={tm.district || ''} onChange={(e) => { const n = [...testimonialsList]; n[idx].district = e.target.value; setTestimonialsList(n); }} placeholder="জেলা (যেমন: রাজশাহী)" className={inputCls} />
+                                            </div>
                                             <textarea rows={2} value={tm.quote_bn} onChange={(e) => { const n = [...testimonialsList]; n[idx].quote_bn = e.target.value; setTestimonialsList(n); }} placeholder="মতামত..." className={inputCls} />
                                             <div className="grid grid-cols-2 gap-2">
                                                 <div><label className="text-sm font-bold text-slate-600">ছবি আপলোড</label><input type="file" accept="image/*" onChange={(e) => uploadMediaFile(e.target.files?.[0], `tm_img_${idx}`, (url) => { const n = [...testimonialsList]; n[idx].image_url = url; setTestimonialsList(n); })} className={inputCls} /></div>
@@ -695,6 +727,36 @@ export default function Dashboard({ settings = {}, leads = [], stats = {} }) {
                                 <span>{saving ? 'সেভ হচ্ছে...' : 'SEO ও Google সেটিংস সেভ করুন'}</span>
                             </button>
                         </form>
+                    )}
+
+                    {/* TAB: GUIDES */}
+                    {tab === 'guides' && (
+                        <GuideManager
+                            guides={guides}
+                            categories={guideCategories}
+                            uploadMediaFile={uploadMediaFile}
+                            uploadingIdx={uploadingIdx}
+                        />
+                    )}
+
+                    {/* TAB: MEDIA & PAGES */}
+                    {tab === 'media_pages' && (
+                        <LandingMediaManager
+                            form={form}
+                            setForm={setForm}
+                            heroTabs={heroTabs}
+                            setHeroTabs={setHeroTabs}
+                            institutionTypes={institutionTypes}
+                            setInstitutionTypes={setInstitutionTypes}
+                            showcaseTabs={showcaseTabs}
+                            setShowcaseTabs={setShowcaseTabs}
+                            onboardingSteps={onboardingSteps}
+                            setOnboardingSteps={setOnboardingSteps}
+                            uploadMediaFile={uploadMediaFile}
+                            uploadingIdx={uploadingIdx}
+                            saveAllSettings={saveAllSettings}
+                            saving={saving}
+                        />
                     )}
 
                     {/* TAB 7: ADMIN ACCOUNT */}

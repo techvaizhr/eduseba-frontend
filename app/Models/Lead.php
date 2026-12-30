@@ -9,6 +9,7 @@ class Lead extends Model
     protected $fillable = [
         'name',
         'institution_name',
+        'institution_type',
         'phone',
         'email',
         'student_count',
