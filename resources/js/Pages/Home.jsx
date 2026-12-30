@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import SiteHeader from '@/Components/SiteHeader';
 import SiteFooter from '@/Components/SiteFooter';
@@ -60,6 +60,8 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
     const { flash = {}, errors = {} } = usePage().props;
     const [lang, setLang] = useState('bn');
     const [activeHeroTab, setActiveHeroTab] = useState(0);
+    const [heroPaused, setHeroPaused] = useState(false);
+    const [heroHovering, setHeroHovering] = useState(false);
     const [activeShowcase, setActiveShowcase] = useState(0);
     const [openFaq, setOpenFaq] = useState(0);
     const [bookModalOpen, setBookModalOpen] = useState(false);
@@ -110,6 +112,14 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
         const parsed = safeJson(settings.hero_tabs_json, []);
         return parsed.length > 0 ? parsed : defaultHeroTabs;
     })();
+
+    useEffect(() => {
+        if (heroPaused || heroHovering || heroTabs.length <= 1) return;
+        const id = setInterval(() => {
+            setActiveHeroTab((prev) => (prev + 1) % heroTabs.length);
+        }, 3500);
+        return () => clearInterval(id);
+    }, [heroPaused, heroHovering, heroTabs.length]);
 
     // Stats Cards
     const defaultStats = [
@@ -264,86 +274,99 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
             <SiteHeader settings={settings} lang={lang} setLang={setLang} onBookDemo={() => openBooking()} isHome />
 
             {/* 1.2 Hero Section */}
-            <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white py-12 sm:py-18">
-                <div className="container mx-auto px-4 max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                    <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
-                        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-indigo-200 text-sm font-extrabold">
-                            <Sparkles className="w-4 h-4 text-amber-400" />
+            <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white py-12 sm:py-16">
+                <div className="container mx-auto px-4 max-w-7xl space-y-8 sm:space-y-10">
+                    {/* Top Full-Width Centered Badge & Main Title */}
+                    <div className="text-center max-w-5xl mx-auto space-y-4">
+                        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-indigo-200 text-sm font-extrabold">
+                            <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
                             <span>{tr(cleanBrand(settings.hero_badge_bn) || 'স্কুল, কলেজ, কিন্ডারগার্টেন ও মাদ্রাসার জন্য — কোনো সংখ্যার লিমিট নেই', cleanBrand(settings.hero_badge_en) || 'For Schools, Colleges, Kindergartens & Madrasahs — No User Limits')}</span>
                         </span>
 
                         <h1 className="text-3xl sm:text-5xl font-black leading-tight tracking-tight">
                             {tr(cleanBrand(settings.hero_title_bn) || 'স্কুল, কলেজ, কিন্ডারগার্টেন ও মাদ্রাসা — সব এক সফটওয়্যারে', cleanBrand(settings.hero_title_en) || 'School, College, Kindergarten & Madrasah — All in One Platform')}
                         </h1>
-
-                        <p className="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                            {tr(cleanBrand(settings.hero_subtitle_bn) || 'অটো রুটিন, হাজিরা ও SMS, অনলাইন ভর্তি ও পেমেন্ট গেটওয়ে এবং হিসাব-নিকাশ — সবকিছু চলবে আপনার নিজের ডোমেইনে।', cleanBrand(settings.hero_subtitle_en) || 'Auto class routine, attendance & SMS, online admission with 5 payment gateways, and complete accounts — on your own domain.')}
-                        </p>
-
-                        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-                            <button
-                                type="button"
-                                onClick={() => openBooking()}
-                                className="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-base shadow-lg inline-flex items-center gap-2 transition"
-                            >
-                                <CalendarCheck className="w-4 h-4" />
-                                <span>{tr('বুক ডেমো', 'Book Demo')}</span>
-                            </button>
-                            <a
-                                href="#demos"
-                                className="px-6 py-3.5 rounded-2xl border border-white/30 hover:bg-white/10 text-white font-extrabold text-base inline-flex items-center gap-2 transition"
-                            >
-                                <ExternalLink className="w-4 h-4" />
-                                <span>{tr('ডেমো দেখুন', 'View Demo')}</span>
-                            </a>
-                        </div>
                     </div>
 
-                    {/* Right: 4 Interactive Tabs with Real Screenshot Slots */}
-                    <div className="lg:col-span-6">
-                        <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-4">
-                            <div className="flex flex-wrap gap-1.5 border-b border-white/10 pb-3">
-                                {heroTabs.map((t, i) => (
-                                    <button
-                                        key={i}
-                                        type="button"
-                                        onClick={() => setActiveHeroTab(i)}
-                                        className={`px-3.5 py-2 rounded-xl text-sm font-extrabold transition ${activeHeroTab === i ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20'
-                                            }`}
-                                    >
-                                        {t.tab}
-                                    </button>
-                                ))}
-                            </div>
+                    {/* 50/50 Split: Subtitle + CTAs Left, Auto-Cycling 4-Tab Card Right */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                        <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
+                            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                                {tr(cleanBrand(settings.hero_subtitle_bn) || 'অটো রুটিন, হাজিরা ও SMS, অনলাইন ভর্তি ও পেমেন্ট গেটওয়ে এবং হিসাব-নিকাশ — সবকিছু চলবে আপনার নিজের ডোমেইনে।', cleanBrand(settings.hero_subtitle_en) || 'Auto class routine, attendance & SMS, online admission with 5 payment gateways, and complete accounts — on your own domain.')}
+                            </p>
 
-                            {(() => {
-                                const cur = heroTabs[activeHeroTab] || heroTabs[0];
-                                return (
-                                    <div className="space-y-3">
-                                        {cur.image_url ? (
-                                            <div className="aspect-video rounded-2xl overflow-hidden bg-slate-900/90 border border-white/10">
-                                                <img src={cur.image_url} alt={cur.alt || `${cur.title} — স্কুল ম্যানেজমেন্ট সফটওয়্যার ${brandName}`} className="w-full h-full object-cover object-top" />
-                                            </div>
-                                        ) : (
-                                            <div className="rounded-2xl bg-slate-900/80 border border-white/10 p-6 sm:p-8 flex items-start gap-4">
-                                                <div className="w-12 h-12 rounded-2xl bg-indigo-600/30 border border-indigo-400/40 text-indigo-300 flex items-center justify-center shrink-0">
-                                                    <Sparkles className="w-6 h-6" />
+                            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                                <button
+                                    type="button"
+                                    onClick={() => openBooking()}
+                                    className="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-base shadow-lg inline-flex items-center gap-2 transition"
+                                >
+                                    <CalendarCheck className="w-4 h-4" />
+                                    <span>{tr('বুক ডেমো', 'Book Demo')}</span>
+                                </button>
+                                <a
+                                    href="#demos"
+                                    className="px-6 py-3.5 rounded-2xl border border-white/30 hover:bg-white/10 text-white font-extrabold text-base inline-flex items-center gap-2 transition"
+                                >
+                                    <ExternalLink className="w-4 h-4" />
+                                    <span>{tr('ডেমো দেখুন', 'View Demo')}</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        {/* Right: 4 Auto-Cycling Interactive Tabs (pause on hover or click) */}
+                        <div className="lg:col-span-6">
+                            <div
+                                onMouseEnter={() => setHeroHovering(true)}
+                                onMouseLeave={() => setHeroHovering(false)}
+                                className="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-4"
+                            >
+                                <div className="flex flex-wrap gap-1.5 border-b border-white/10 pb-3">
+                                    {heroTabs.map((t, i) => (
+                                        <button
+                                            key={i}
+                                            type="button"
+                                            onClick={() => {
+                                                setActiveHeroTab(i);
+                                                setHeroPaused(true);
+                                            }}
+                                            className={`px-3.5 py-2 rounded-xl text-sm font-extrabold transition ${activeHeroTab === i ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20'
+                                                }`}
+                                        >
+                                            {t.tab}
+                                        </button>
+                                    ))}
+                                </div>
+
+                                {(() => {
+                                    const cur = heroTabs[activeHeroTab] || heroTabs[0];
+                                    return (
+                                        <div className="space-y-3">
+                                            {cur.image_url ? (
+                                                <div className="aspect-video rounded-2xl overflow-hidden bg-slate-900/90 border border-white/10">
+                                                    <img src={cur.image_url} alt={cur.alt || `${cur.title} — স্কুল ম্যানেজমেন্ট সফটওয়্যার ${brandName}`} className="w-full h-full object-cover object-top" />
                                                 </div>
-                                                <div className="space-y-1.5 text-left">
+                                            ) : (
+                                                <div className="rounded-2xl bg-slate-900/80 border border-white/10 p-6 sm:p-8 flex items-start gap-4">
+                                                    <div className="w-12 h-12 rounded-2xl bg-indigo-600/30 border border-indigo-400/40 text-indigo-300 flex items-center justify-center shrink-0">
+                                                        <Sparkles className="w-6 h-6" />
+                                                    </div>
+                                                    <div className="space-y-1.5 text-left">
+                                                        <h3 className="font-extrabold text-lg text-white">{cur.title}</h3>
+                                                        <p className="text-sm sm:text-base text-slate-300 leading-relaxed">{cur.desc}</p>
+                                                    </div>
+                                                </div>
+                                            )}
+                                            {cur.image_url && (
+                                                <div className="px-1 space-y-1">
                                                     <h3 className="font-extrabold text-lg text-white">{cur.title}</h3>
                                                     <p className="text-sm sm:text-base text-slate-300 leading-relaxed">{cur.desc}</p>
                                                 </div>
-                                            </div>
-                                        )}
-                                        {cur.image_url && (
-                                            <div className="px-1 space-y-1">
-                                                <h3 className="font-extrabold text-lg text-white">{cur.title}</h3>
-                                                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">{cur.desc}</p>
-                                            </div>
-                                        )}
-                                    </div>
-                                );
-                            })()}
+                                            )}
+                                        </div>
+                                    );
+                                })()}
+                            </div>
                         </div>
                     </div>
                 </div>
