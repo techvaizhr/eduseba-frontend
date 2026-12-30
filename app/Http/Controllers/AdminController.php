@@ -86,6 +86,7 @@ class AdminController extends Controller
         'footer_text_bn', 'footer_text_en', 'seo_title', 'seo_description', 'seo_keywords',
         'google_analytics_id', 'google_tag_manager_id', 'google_search_console_verification',
         'google_verification_filename', 'facebook_pixel_id',
+        'hero_image',
         'page_about_title', 'page_about_body',
         'page_contact_title', 'page_contact_body',
         'page_privacy_title', 'page_privacy_body',
@@ -115,7 +116,7 @@ class AdminController extends Controller
         }
 
         foreach (self::ALLOWED_KEYS as $key) {
-            if ($request->has($key)) {
+            if ($request->has($key) && ! $request->hasFile($key)) {
                 SiteSetting::set($key, $request->input($key));
             }
         }

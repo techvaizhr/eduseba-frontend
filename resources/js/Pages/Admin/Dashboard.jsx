@@ -667,8 +667,17 @@ export default function Dashboard({ settings = {}, leads = [], stats = {}, guide
                                                 />
                                                 {uploadingIdx === `demo_img_${idx}` && <span className="text-indigo-600 font-bold block mt-1">ইমেজ আপলোড হচ্ছে...</span>}
                                                 {dm.image_url && (
-                                                    <div className="mt-2 relative rounded-xl overflow-hidden border border-slate-200 bg-white aspect-video">
-                                                        <img src={dm.image_url} alt={dm.title_bn || 'Demo preview'} className="w-full h-full object-cover object-top" />
+                                                    <div className="mt-2 space-y-1.5">
+                                                        <div className="relative rounded-xl overflow-hidden border border-slate-200 bg-white aspect-video">
+                                                            <img src={dm.image_url} alt={dm.title_bn || 'Demo preview'} className="w-full h-full object-cover object-top" />
+                                                        </div>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => { const n = [...demosList]; n[idx].image_url = ''; setDemosList(n); }}
+                                                            className="text-xs font-bold text-rose-600 hover:underline"
+                                                        >
+                                                            ছবি সরিয়ে দিন
+                                                        </button>
                                                     </div>
                                                 )}
                                             </div>

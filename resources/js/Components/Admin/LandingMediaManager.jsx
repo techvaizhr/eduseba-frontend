@@ -74,7 +74,14 @@ export default function LandingMediaManager({
                             <input type="text" value={ht.alt || ''} onChange={(e) => { const n = [...heroTabs]; n[idx].alt = e.target.value; setHeroTabs(n); }} placeholder="ছবির Alt টেক্সট (বাংলায়)" className={inputCls} />
                             <input type="file" accept="image/*" onChange={(e) => uploadMediaFile(e.target.files?.[0], `ht_${idx}`, (url) => { const n = [...heroTabs]; n[idx].image_url = url; setHeroTabs(n); })} className={inputCls} />
                             {uploadingIdx === `ht_${idx}` && <span className="text-xs text-indigo-600 font-bold">আপলোড হচ্ছে...</span>}
-                            {ht.image_url && <img src={ht.image_url} alt={ht.alt || ht.tab} className="h-24 rounded-xl border object-cover" />}
+                            {ht.image_url && (
+                                <div className="flex items-center gap-3">
+                                    <img src={ht.image_url} alt={ht.alt || ht.tab} className="h-24 rounded-xl border object-cover" />
+                                    <button type="button" onClick={() => { const n = [...heroTabs]; n[idx].image_url = ''; setHeroTabs(n); }} className="text-xs font-bold text-rose-600 hover:underline">
+                                        ছবি সরিয়ে দিন
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>
@@ -93,7 +100,14 @@ export default function LandingMediaManager({
                             <input type="text" value={it.alt || ''} onChange={(e) => { const n = [...institutionTypes]; n[idx].alt = e.target.value; setInstitutionTypes(n); }} placeholder="ছবির Alt টেক্সট (বাংলায়)" className={inputCls} />
                             <input type="file" accept="image/*" onChange={(e) => uploadMediaFile(e.target.files?.[0], `inst_${idx}`, (url) => { const n = [...institutionTypes]; n[idx].image_url = url; setInstitutionTypes(n); })} className={inputCls} />
                             {uploadingIdx === `inst_${idx}` && <span className="text-xs text-indigo-600 font-bold">আপলোড হচ্ছে...</span>}
-                            {it.image_url && <img src={it.image_url} alt={it.alt || it.type} className="h-24 rounded-xl border object-cover" />}
+                            {it.image_url && (
+                                <div className="flex items-center gap-3">
+                                    <img src={it.image_url} alt={it.alt || it.type} className="h-24 rounded-xl border object-cover" />
+                                    <button type="button" onClick={() => { const n = [...institutionTypes]; n[idx].image_url = ''; setInstitutionTypes(n); }} className="text-xs font-bold text-rose-600 hover:underline">
+                                        ছবি সরিয়ে দিন
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>
@@ -112,7 +126,14 @@ export default function LandingMediaManager({
                             <input type="text" value={sc.caption || ''} onChange={(e) => { const n = [...showcaseTabs]; n[idx].caption = e.target.value; setShowcaseTabs(n); }} placeholder="ছবির ক্যাপশন" className={inputCls} />
                             <input type="file" accept="image/*" onChange={(e) => uploadMediaFile(e.target.files?.[0], `sc_${idx}`, (url) => { const n = [...showcaseTabs]; n[idx].image_url = url; setShowcaseTabs(n); })} className={inputCls} />
                             {uploadingIdx === `sc_${idx}` && <span className="text-xs text-indigo-600 font-bold">আপলোড হচ্ছে...</span>}
-                            {sc.image_url && <img src={sc.image_url} alt={sc.alt || sc.tab} className="h-24 rounded-xl border object-cover" />}
+                            {sc.image_url && (
+                                <div className="flex items-center gap-3">
+                                    <img src={sc.image_url} alt={sc.alt || sc.tab} className="h-24 rounded-xl border object-cover" />
+                                    <button type="button" onClick={() => { const n = [...showcaseTabs]; n[idx].image_url = ''; setShowcaseTabs(n); }} className="text-xs font-bold text-rose-600 hover:underline">
+                                        ছবি সরিয়ে দিন
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>
@@ -130,7 +151,14 @@ export default function LandingMediaManager({
                             <input type="text" value={st.alt || ''} onChange={(e) => { const n = [...onboardingSteps]; n[idx].alt = e.target.value; setOnboardingSteps(n); }} placeholder="ছবির Alt টেক্সট" className={inputCls} />
                             <input type="file" accept="image/*" onChange={(e) => uploadMediaFile(e.target.files?.[0], `ob_${idx}`, (url) => { const n = [...onboardingSteps]; n[idx].image_url = url; setOnboardingSteps(n); })} className={inputCls} />
                             {uploadingIdx === `ob_${idx}` && <span className="text-xs text-indigo-600 font-bold">আপলোড হচ্ছে...</span>}
-                            {st.image_url && <img src={st.image_url} alt={st.alt || st.title} className="h-20 rounded-xl border object-cover" />}
+                            {st.image_url && (
+                                <div className="flex items-center gap-3">
+                                    <img src={st.image_url} alt={st.alt || st.title} className="h-20 rounded-xl border object-cover" />
+                                    <button type="button" onClick={() => { const n = [...onboardingSteps]; n[idx].image_url = ''; setOnboardingSteps(n); }} className="text-xs font-bold text-rose-600 hover:underline">
+                                        ছবি সরিয়ে দিন
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>
@@ -139,12 +167,26 @@ export default function LandingMediaManager({
                     <div className="space-y-2">
                         <label className={labelCls}>তুলনা — পুরনো খাতা/রেজিস্টার ছবি</label>
                         <input type="file" accept="image/*" onChange={(e) => uploadMediaFile(e.target.files?.[0], 'cmp_old', (url) => setForm({ ...form, comparison_old_image: url }))} className={inputCls} />
-                        {form.comparison_old_image && <img src={form.comparison_old_image} alt="পুরনো খাতা পদ্ধতি" className="h-20 rounded-xl border object-cover" />}
+                        {form.comparison_old_image && (
+                            <div className="flex items-center gap-3">
+                                <img src={form.comparison_old_image} alt="পুরনো খাতা পদ্ধতি" className="h-20 rounded-xl border object-cover" />
+                                <button type="button" onClick={() => setForm({ ...form, comparison_old_image: '' })} className="text-xs font-bold text-rose-600 hover:underline">
+                                    ছবি সরিয়ে দিন
+                                </button>
+                            </div>
+                        )}
                     </div>
                     <div className="space-y-2">
                         <label className={labelCls}>তুলনা — মোবাইল SMS ও ড্যাশবোর্ড ছবি</label>
                         <input type="file" accept="image/*" onChange={(e) => uploadMediaFile(e.target.files?.[0], 'cmp_new', (url) => setForm({ ...form, comparison_new_image: url }))} className={inputCls} />
-                        {form.comparison_new_image && <img src={form.comparison_new_image} alt="EduSeba ডিজিটাল পদ্ধতি" className="h-20 rounded-xl border object-cover" />}
+                        {form.comparison_new_image && (
+                            <div className="flex items-center gap-3">
+                                <img src={form.comparison_new_image} alt="EduSeba ডিজিটাল পদ্ধতি" className="h-20 rounded-xl border object-cover" />
+                                <button type="button" onClick={() => setForm({ ...form, comparison_new_image: '' })} className="text-xs font-bold text-rose-600 hover:underline">
+                                    ছবি সরিয়ে দিন
+                                </button>
+                            </div>
+                        )}
                     </div>
                     <div><label className={labelCls}>AI অ্যাড-অন দাম নোট</label><input type="text" value={form.ai_price_note} onChange={(e) => setForm({ ...form, ai_price_note: e.target.value })} placeholder="আলাদা খরচ (শুধু নিলে)" className={inputCls} /></div>
                     <div><label className={labelCls}>SMS খরচ নোট</label><input type="text" value={form.sms_cost_note} onChange={(e) => setForm({ ...form, sms_cost_note: e.target.value })} className={inputCls} /></div>

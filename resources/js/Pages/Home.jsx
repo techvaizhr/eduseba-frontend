@@ -283,7 +283,7 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                             alt=""
                             className="w-full h-full object-cover object-center"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-indigo-950/80 to-slate-950/90" />
+                        <div className="absolute inset-0 bg-gradient-to-br from-slate-950/60 via-indigo-950/50 to-slate-950/65" />
                     </div>
                 )}
 
@@ -297,7 +297,7 @@ export default function Home({ settings = {}, latestGuides = [], seo = {} }) {
                                     alt=""
                                     className="w-full h-full object-cover object-center"
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-indigo-950/80 to-slate-950/90" />
+                                <div className="absolute inset-0 bg-gradient-to-br from-slate-950/60 via-indigo-950/50 to-slate-950/65" />
                             </div>
                         )}
 
